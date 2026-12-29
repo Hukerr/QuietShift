@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>QuietShift 0.6 · 四项任务交接实测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202621);background:var(--background,#fff);
+ font:14px/1.5 var(--font-sans,"Segoe UI","Microsoft YaHei UI",sans-serif);font-variant-numeric:tabular-nums}
+main{display:grid;gap:16px;padding:12px 0}
+header,.mode,.control,.line,.ident{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.mode,.line{justify-content:space-between}
+h2,p{margin:0} h2{font-size:19px;font-weight:630;letter-spacing:.01em}
+.meta,footer,.tag{color:var(--muted-foreground,#626d67);font-size:12px}
+.meta{letter-spacing:.06em;margin-bottom:3px}
+.tag{font-size:13px;display:flex;align-items:center;gap:7px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--chart-2,#168267)}
+button{border:1px solid var(--border,#d7ddd9);border-radius:var(--radius,8px);
+ background:var(--card,#fff);color:var(--card-foreground,#213328);font:inherit;font-size:13px;cursor:pointer;
+ min-height:34px;padding:6px 8px;line-height:1.3}
+button:hover{background:var(--accent,#edf3ee);color:var(--accent-foreground,#183f30)}
+button[aria-pressed="true"],#play{color:var(--primary-foreground,#fff);background:var(--primary,#234a3c);border-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring,#237557);outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(4,1fr) repeat(2,1.5fr) repeat(2,1.15fr);gap:6px}
+.panel{background:var(--muted,#f3f6f4);border-radius:var(--radius,12px);padding:16px;display:grid;gap:15px}
+#mode{font-size:15px}
+#time{font-family:var(--font-mono,Consolas,monospace);font-size:15px}
+#message{color:var(--muted-foreground,#54625b);font-size:13px}
+#bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.track{height:8px;border-radius:5px;background:var(--border,#dae3de);overflow:hidden;margin-top:7px}
+.fill{height:100%;background:var(--tone);border-radius:5px}
+.task b{font-size:13px;font-weight:550}.task span{font-size:13px}
+.control{flex-wrap:nowrap;gap:10px}
+input{width:100%;accent-color:var(--primary,#234a3c);cursor:pointer;margin:0}
+#play{min-width:72px}
+#num{text-align:right;white-space:nowrap;color:var(--muted-foreground,#59635e);font-size:12px}
+aside{padding-left:15px;border-left:3px solid var(--chart-1,#3b79c7)}
+#excerpt{font-size:14px;height:64px;line-height:21px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--border,#dee7e1);padding-top:10px}
+@media(max-width:690px){nav{grid-template-columns:repeat(4,1fr)}.line{gap:5px}h2{font-size:17px} header{gap:7px}}
+@media(max-width:480px){#bars{grid-template-columns:1fr;gap:11px}main{gap:12px}.mode{gap:6px}
+button{padding:5px 3px;font-size:12px}#play{min-width:60px}}
+</style></head>
+<body><main>
+<header><div><div class="meta">QUIETSHIFT 0.6　·　WINDOWS 实测</div><h2>从第 1 版到第 4 版，四项任务仍在执行</h2></div>
+<span class="tag" id="worker"></span></header>
+<nav aria-label="事件定位" id="timeline"></nav>
+<div class="panel">
+<div><div class="mode"><strong id="mode"></strong><span id="time"></span></div><div id="message"></div></div>
+<div id="bars"></div>
+</div>
+<div class="control"><button type="button" id="play">播放</button>
+<input id="step" type="range" min="0" step="1" aria-label="选择实测采样点"><span id="num"></span></div>
+<aside><div class="meta" id="source"></div><div id="excerpt" tabindex="0"></div></aside>
+<footer id="footer"></footer>
+</main>
+<script>
+'use strict';
+const {worker, points, windows, frames, events} = [[proof]];
+const $ = id => document.getElementById(id);
+const names = ['第 1 版','第 2 版','第 3 版','第 4 版','退出后','重开前','已接回','完成'];
+const labels = ['模型回答','文件下载','文件上传','视频导出'];
+const colors = ['#3679bd','#13876e','#b56528','#8362bc'];
+const step = $('step');
+step.max = frames.length - 1;
+$('worker').textContent = '工作进程 ' + worker + ' 全程不变';
+const first = frames[points[4]], second = frames[points[5]];
+const seconds = n => (n/1000).toFixed(3);
+const gap = seconds(second[0] - first[0]);
+$('footer').textContent = (frames.length-2) + ' 次界面采样与 2 次 SQLite 只读查询。滑杆按采样点排列，播放按实测时间推进。模型、下载、上传各请求 1 次。';
+const controls = names.map((name,i) => {
+ const btn = document.createElement('button');
+ btn.textContent = name;
+ btn.onclick = () => choose(points[i]);
+ $('timeline').append(btn);
+ return btn;
+});
+const bars = labels.map((label,i) => {
+ const box = document.createElement('div');
+ box.className = 'task';
+ box.style.setProperty('--tone','var(--chart-'+(i+1)+','+colors[i]+')');
+ box.innerHTML = '<div class="line"><b></b><span></span></div><div class="track"><div class="fill"></div></div>';
+ box.querySelector('b').textContent = label;
+ $('bars').append(box);
+ return [box.querySelector('span'),box.querySelector('.fill')];
+});
+function format(k,n) {
+ if (k===0) return n+' / '+events[0].length+' 段';
+ if (k===3) return n+' / 480 帧';
+ return (n/1048576).toFixed(2)+' / 128 MiB';
+}
+function paint(i) {
+ step.value = i;
+ const [ms,r,...seq] = frames[i];
+ const closed = r < 0;
+ const stage = closed ? 3-r : i===frames.length-1 ? 7 : r===4 ? 6 : r;
+ controls.forEach((b,n)=>b.setAttribute('aria-pressed', String(n===stage)));
+ $('time').textContent = seconds(ms) + ' 秒';
+ $('num').textContent = (i+1)+' / '+frames.length;
+ if (closed) {
+  $('mode').textContent = '编辑器与启动器均已退出';
+  $('message').textContent = '间隔 '+gap+' 秒的两次查询中，回答从 '+first[2]+' 段增至 '+second[2]+' 段，文件传输与导出也在继续。';
+ } else {
+  const [version,pid,supervisor] = windows[r];
+  $('mode').textContent = '第 '+version+' 版 · '+(stage===7?'四项任务完成':r===4?'重开后已接回':'编辑器运行中');
+  $('message').textContent = '窗口进程 '+pid+'　启动器 '+supervisor+(r===4?'　沿用原有任务':'');
+ }
+ seq.forEach((n,k) => {
+  const value = k===0 ? n : events[k][n-1] || 0;
+  bars[k][0].textContent = format(k,value);
+  bars[k][1].style.width = 100 * value / (k===0 ? events[k].length : events[k].at(-1)) + '%';
+ });
+ $('source').textContent = (closed?'按数据库游标还原':'界面已显示的回复')+'　·　Qwen2.5 本地推理';
+ const out = $('excerpt');
+ out.textContent = events[0].slice(0,seq[0]).join('') || '等待第一段回复…';
+ out.scrollTop = out.scrollHeight;
+}
+let timer = 0;
+function stop(){ clearTimeout(timer); timer=0; $('play').textContent='播放'; }
+function choose(i){ stop(); paint(i); }
+step.oninput = () => choose(+step.value);
+function advance() {
+ let i = +step.value;
+ if (i>=frames.length-1) return stop();
+ timer = setTimeout(()=>{ paint(i+1); advance(); },Math.max(1,frames[i+1][0]-frames[i][0]));
+}
+$('play').onclick = () => {
+ if (timer) return stop();
+ if (+step.value===frames.length-1) paint(0);
+ $('play').textContent='暂停';
+ advance();
+};
+paint(points[5]);
+</script></body></html>

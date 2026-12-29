@@ -1,0 +1,5 @@
+{
+  "name": "quietshift-tasks-example",
+  "private": true,
+  "scripts": { "start": "node example.cjs" }
+}

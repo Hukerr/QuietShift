@@ -1,0 +1,23 @@
+{
+  "name": "quietshift-electron",
+  "version": "0.6.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Cooperative signed Electron handover for a sandboxed single-window app.",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "files": [
+    "*.cjs",
+    "index.d.ts",
+    "desktop",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "quietshift": "^0.6.0",
+    "electron": ">=38"
+  }
+}

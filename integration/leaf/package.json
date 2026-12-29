@@ -1,0 +1,9 @@
+{
+  "name": "leaf-markdown",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "44.8.0" },
+  "files": ["main.cjs", "index.html", "editor.js", "paper.css", "vendor/markdown-it.umd.min.js", "vendor/LICENSE"]
+}

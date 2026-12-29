@@ -1,0 +1,991 @@
+{
+  "node": "v24.22.3",
+  "standalone": "npm start",
+  "electron": "44.8.0",
+  "npmPackages": {
+    "quietshift-0.6.0.tgz": "b502a2ddc7c06f29837ea326eaf914244680221ec9db8c36a35828a59632828c",
+    "quietshift-electron-0.6.0.tgz": "4f3f539d68c6342aa51f797824230a7568d0893ac8007cdc3b1550f53a87bed8"
+  },
+  "installMs": 1583,
+  "initMs": 938,
+  "previewMs": 6085,
+  "onboardingMs": 8605,
+  "hookLines": 26,
+  "startLines": 20,
+  "changedOriginals": 0,
+  "originals": {
+    "editor.js": "848cd826037aece6c2c38d2e1f422b5a2e6b0819431f9d52e16c8cf7f42cc604",
+    "index.html": "2a099576452fc8fcceea7662811570733885299feebede58a9002e5fdd728c1f",
+    "main.cjs": "22c664d0f7e9c39bf63d433d26b50c1a118987bbc3fa0040b3eb83b1396f3bcc",
+    "package.json": "9ead4a21836eab7b441020fa5d3a8d671b0c42a72136a9093509aaa3ba3fb577",
+    "paper.css": "85c93af92dd899684003af5cf0a049f3d1712d9b523b86fd98b7f00ceeed6b62",
+    "vendor/LICENSE": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "vendor/markdown-it.umd.min.js": "159c396ab8f3058ee9b7a831c42e9baecf325af16c099de6a632c642ced1e77c"
+  },
+  "desktop": "isolated",
+  "trace": [
+    {
+      "ms": 1500,
+      "event": "idle",
+      "pid": 74192,
+      "version": 1,
+      "trial": null
+    },
+    {
+      "ms": 1676,
+      "event": "queued",
+      "type": "queued",
+      "version": 2,
+      "offline": false
+    },
+    {
+      "ms": 1683,
+      "event": "queued",
+      "type": "queued",
+      "version": 3,
+      "offline": false
+    },
+    {
+      "ms": 1689,
+      "event": "queued",
+      "type": "queued",
+      "version": 4,
+      "offline": false
+    },
+    {
+      "ms": 1695,
+      "event": "queued",
+      "type": "queued",
+      "version": 5,
+      "offline": false
+    },
+    {
+      "ms": 1704,
+      "event": "queued",
+      "type": "queued",
+      "version": 6,
+      "offline": false
+    },
+    {
+      "ms": 1709,
+      "event": "queued",
+      "type": "queued",
+      "version": 7,
+      "offline": false
+    },
+    {
+      "ms": 1715,
+      "event": "queued",
+      "type": "queued",
+      "version": 8,
+      "offline": false
+    },
+    {
+      "ms": 1721,
+      "event": "queued",
+      "type": "queued",
+      "version": 9,
+      "offline": false
+    },
+    {
+      "ms": 1727,
+      "event": "queued",
+      "type": "queued",
+      "version": 10,
+      "offline": false
+    },
+    {
+      "ms": 1732,
+      "event": "queued",
+      "type": "queued",
+      "version": 11,
+      "offline": false
+    },
+    {
+      "ms": 1735,
+      "event": "signature-rejected",
+      "version": 12,
+      "highestVersion": 11
+    },
+    {
+      "ms": 2107,
+      "event": "selected",
+      "type": "selected",
+      "version": 11
+    },
+    {
+      "ms": 2107,
+      "event": "preparing",
+      "pid": 74192,
+      "version": 1,
+      "trial": null
+    },
+    {
+      "ms": 2410,
+      "event": "waiting",
+      "pid": 74192,
+      "version": 1,
+      "trial": 11
+    },
+    {
+      "ms": 3196,
+      "event": "prewarmed",
+      "windows": [
+        {
+          "hwnd": 722696,
+          "focused": false,
+          "active": false,
+          "foreground": false,
+          "pid": 43028,
+          "visible": false,
+          "rect": [
+            1125,
+            506,
+            2715,
+            1585
+          ],
+          "minimized": false,
+          "maximized": false
+        },
+        {
+          "hwnd": 133360,
+          "focused": true,
+          "active": true,
+          "foreground": false,
+          "pid": 74192,
+          "visible": true,
+          "rect": [
+            1125,
+            506,
+            2715,
+            1585
+          ],
+          "minimized": false,
+          "maximized": false
+        }
+      ]
+    },
+    {
+      "ms": 5298,
+      "event": "minimized-and-ime-blocked",
+      "pid": 74192
+    },
+    {
+      "ms": 6535,
+      "event": "last-input",
+      "pid": 74192,
+      "keys": 10,
+      "edits": [
+        "4505ede7ee7bc51d09cdb8cca659fcb6531e47f555913d5c4470467641c9a870",
+        "1963f2781d654cdca56bbe1c90efb3c0b19ca174ae2a6185f5d97d747695e09c",
+        "64508c1528ed9d12daf4fa8d75183e414213efd1032aba696021edb06615a237",
+        "f9bcf53ef18da1ee8d79fd03d158071242e8638f38d2161f475d9e3999dbd36b",
+        "761f147d387e58bf903d4164f003999e378d8a58d5550d8b795830910a3ee8eb",
+        "93eb09d34e5c16a376a3f5fb1d5170f8ad432ae8dbbfdcbf1708b6fbb56dc3ce",
+        "38138a0471ed8fd72bb04c15784816455b59789b368f4b7beeb1aa8d377506d2",
+        "951de5c396e3cac2970646fb1ffc47f71f04d2a4284867362dfaa0d05e6f3400",
+        "088d60a7c1d2e245099e8943cd5872d948e83a39dc1f601137cfe5f3e23e3a15",
+        "bc4c32e55edc83e3bd1f901dfa92d0ef27fc4abae72b56b63495de0c57a5f9e0"
+      ],
+      "sha256": "bc4c32e55edc83e3bd1f901dfa92d0ef27fc4abae72b56b63495de0c57a5f9e0",
+      "start": 324,
+      "end": 353,
+      "direction": "backward",
+      "scroll": 721.3333129882812,
+      "preview": 492
+    },
+    {
+      "ms": 7048,
+      "event": "switching",
+      "pid": 74192,
+      "version": 1,
+      "trial": 11
+    },
+    {
+      "ms": 7081,
+      "event": "observing",
+      "pid": 43028,
+      "version": 11,
+      "trial": 11
+    },
+    {
+      "ms": 8650,
+      "event": "idle",
+      "pid": 43028,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 8650,
+      "event": "activated",
+      "type": "activated",
+      "version": 11
+    },
+    {
+      "ms": 8868,
+      "event": "verified-transfer",
+      "from": 74192,
+      "to": 43028,
+      "rect": [
+        1125,
+        506,
+        2715,
+        1585
+      ],
+      "idleMs": 513,
+      "handoverMs": 33,
+      "window": {
+        "hwnd": 722696,
+        "focused": true,
+        "active": true,
+        "foreground": false,
+        "pid": 43028,
+        "visible": true,
+        "rect": [
+          1125,
+          506,
+          2715,
+          1585
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "sha256": "bc4c32e55edc83e3bd1f901dfa92d0ef27fc4abae72b56b63495de0c57a5f9e0",
+      "start": 324,
+      "end": 353,
+      "direction": "backward",
+      "scroll": 721.3333129882812,
+      "preview": 492,
+      "stats": "8740 B"
+    },
+    {
+      "ms": 12897,
+      "event": "old-job-finished",
+      "version": 1,
+      "pid": 74192,
+      "result": {
+        "total": 3909,
+        "rows": 161,
+        "edition": "第 1 版"
+      }
+    },
+    {
+      "ms": 13125,
+      "event": "queued",
+      "type": "queued",
+      "version": 12,
+      "offline": false
+    },
+    {
+      "ms": 13491,
+      "event": "selected",
+      "type": "selected",
+      "version": 12
+    },
+    {
+      "ms": 13491,
+      "event": "preparing",
+      "pid": 43028,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 13805,
+      "event": "switching",
+      "pid": 43028,
+      "version": 11,
+      "trial": 12
+    },
+    {
+      "ms": 13862,
+      "event": "observing",
+      "pid": 15936,
+      "version": 12,
+      "trial": 12
+    },
+    {
+      "ms": 14006,
+      "event": "kill-trial",
+      "pid": 15936,
+      "sha256": "6eab35afeff9e3f9e3e6902e18555c3ed0deae81f86e5f824d2463f71e18e2e7"
+    },
+    {
+      "ms": 14121,
+      "event": "recovering",
+      "pid": 15936,
+      "version": 12,
+      "trial": 12
+    },
+    {
+      "ms": 14237,
+      "event": "idle",
+      "pid": 43028,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 14237,
+      "event": "quarantined",
+      "type": "quarantined",
+      "version": 12
+    },
+    {
+      "ms": 14237,
+      "event": "error",
+      "message": "Host 12 closed the channel"
+    },
+    {
+      "ms": 14374,
+      "event": "rollback-verified",
+      "pid": 43028,
+      "sha256": "6eab35afeff9e3f9e3e6902e18555c3ed0deae81f86e5f824d2463f71e18e2e7",
+      "hwnd": 722696
+    },
+    {
+      "ms": 14478,
+      "event": "closed",
+      "pid": 43028,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 14837,
+      "event": "idle",
+      "pid": 5880,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 14847,
+      "event": "queued",
+      "type": "queued",
+      "version": 13,
+      "offline": false
+    },
+    {
+      "ms": 15210,
+      "event": "selected",
+      "type": "selected",
+      "version": 13
+    },
+    {
+      "ms": 15210,
+      "event": "preparing",
+      "pid": 5880,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 15510,
+      "event": "switching",
+      "pid": 5880,
+      "version": 11,
+      "trial": 13
+    },
+    {
+      "ms": 15540,
+      "event": "observing",
+      "pid": 47540,
+      "version": 13,
+      "trial": 13
+    },
+    {
+      "ms": 15795,
+      "event": "recovering",
+      "pid": 47540,
+      "version": 13,
+      "trial": 13
+    },
+    {
+      "ms": 15813,
+      "event": "idle",
+      "pid": 5880,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 15813,
+      "event": "quarantined",
+      "type": "quarantined",
+      "version": 13
+    },
+    {
+      "ms": 15813,
+      "event": "error",
+      "message": "Host rejected health"
+    },
+    {
+      "ms": 15957,
+      "event": "health-rejected",
+      "pid": 5880,
+      "version": 11
+    },
+    {
+      "ms": 16072,
+      "event": "closed",
+      "pid": 5880,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 16428,
+      "event": "idle",
+      "pid": 33992,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 16628,
+      "event": "error",
+      "message": "terminated"
+    },
+    {
+      "ms": 16895,
+      "event": "queued",
+      "type": "queued",
+      "version": 14,
+      "offline": false
+    },
+    {
+      "ms": 17398,
+      "event": "selected",
+      "type": "selected",
+      "version": 14
+    },
+    {
+      "ms": 17398,
+      "event": "preparing",
+      "pid": 33992,
+      "version": 11,
+      "trial": null
+    },
+    {
+      "ms": 17711,
+      "event": "switching",
+      "pid": 33992,
+      "version": 11,
+      "trial": 14
+    },
+    {
+      "ms": 17747,
+      "event": "observing",
+      "pid": 27876,
+      "version": 14,
+      "trial": 14
+    },
+    {
+      "ms": 18306,
+      "event": "idle",
+      "pid": 27876,
+      "version": 14,
+      "trial": null
+    },
+    {
+      "ms": 18306,
+      "event": "activated",
+      "type": "activated",
+      "version": 14
+    },
+    {
+      "ms": 18428,
+      "event": "https-recovered",
+      "sent": [
+        "interrupted",
+        200,
+        304
+      ],
+      "pid": 27876,
+      "version": 14,
+      "maximized": true,
+      "sha256": "b5d422be396d87bf5f75abec4a2b9d1e5e27f106b354608b18ce1a8a7e94fe18"
+    },
+    {
+      "ms": 18662,
+      "event": "closed",
+      "pid": 27876,
+      "version": 14,
+      "trial": null
+    },
+    {
+      "ms": 19047,
+      "event": "idle",
+      "pid": 51788,
+      "version": 14,
+      "trial": null
+    },
+    {
+      "ms": 19180,
+      "event": "offline-restart",
+      "version": 14,
+      "pid": 51788,
+      "maximized": true
+    },
+    {
+      "ms": 19300,
+      "event": "closed",
+      "pid": 51788,
+      "version": 14,
+      "trial": null
+    },
+    {
+      "ms": 25371,
+      "event": "generated-launcher",
+      "version": 2,
+      "pid": 4492
+    },
+    {
+      "ms": 31446,
+      "event": "cli-local",
+      "from": 20396,
+      "pid": 77884,
+      "version": 2,
+      "build": "37924c748cd71bcdc039eabcb3719d976336b15be0dc3c9924652d0c9584d173",
+      "sha256": "14264c51e31968cd3878b342660211087ece81441dcd271fb7039adb544f98d7",
+      "cached": "14264c51e31968cd3878b342660211087ece81441dcd271fb7039adb544f98d7",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEArsRLeFI2PNUnbfXS22Xqy/d6mC80BkDEMKKmf6a46EM=\n-----END PUBLIC KEY-----\n",
+      "signature": "CD4e+Dn3xzOFrGnTUvtlPx11APAcuIY11eg6cU3E5LPK9WZD8vzG00tDD0VpwXjFnwLh8SaZD6KqEqAoX4RgDg=="
+    },
+    {
+      "ms": 32168,
+      "event": "cli-publish",
+      "appId": "local.leaf-markdown.win32.x64",
+      "version": 2,
+      "previous": null,
+      "bytes": 156615,
+      "changed": true,
+      "sha256": "3891d65f4937983f41edd1c4b14c364a0b52cf7ba1a5eb1be01aabbb458ccb61",
+      "restoredFrom": null,
+      "build": "b7795446366d7afd57ad18b3382ffcb29fd042bcc2a16451a4554b7e1783aa1d",
+      "signed": "3891d65f4937983f41edd1c4b14c364a0b52cf7ba1a5eb1be01aabbb458ccb61",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEOef7bgF2EuThv3MNFoR5GVlVyDIvp/uqgfJWVn/MsM=\n-----END PUBLIC KEY-----\n",
+      "signature": "Liskrey8zbqLwQeDQUwNHQGW9tul4PWEbEcBlkL+dgPt4vm34N3JU2zdkD75GhLuhbMN4ErWaBgMWh8X184AAA=="
+    },
+    {
+      "ms": 32779,
+      "event": "cli-queued",
+      "version": 2
+    },
+    {
+      "ms": 33187,
+      "event": "cli-selected",
+      "version": 2
+    },
+    {
+      "ms": 33666,
+      "event": "cli-edit",
+      "version": 2,
+      "pid": 17156,
+      "hidden": 30816,
+      "hwnd": 1771940,
+      "sha256": "8e221ef19e6969d3d36023f7a9df15097adf21c12847d62b5df005eb1cb19373",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130
+    },
+    {
+      "ms": 34296,
+      "event": "cli-switching",
+      "version": 1,
+      "pid": 17156
+    },
+    {
+      "ms": 34334,
+      "event": "cli-observing",
+      "version": 2,
+      "pid": 30816
+    },
+    {
+      "ms": 34864,
+      "event": "cli-activated",
+      "version": 2
+    },
+    {
+      "ms": 35015,
+      "event": "cli-confirmed",
+      "version": 2,
+      "supervisor": 21184,
+      "pid": 30816,
+      "hwnd": 1771940,
+      "focused": true,
+      "rect": [
+        1125,
+        506,
+        2715,
+        1585
+      ],
+      "sha256": "8e221ef19e6969d3d36023f7a9df15097adf21c12847d62b5df005eb1cb19373",
+      "feature": "bytes",
+      "stats": "5210 B",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130,
+      "cached": "3891d65f4937983f41edd1c4b14c364a0b52cf7ba1a5eb1be01aabbb458ccb61"
+    },
+    {
+      "ms": 35392,
+      "event": "cli-publish",
+      "appId": "local.leaf-markdown.win32.x64",
+      "version": 3,
+      "previous": 2,
+      "bytes": 156603,
+      "changed": true,
+      "sha256": "da36c5351dda195afbda5906433fba63b3e8a7ff047f19806983673de82b35c9",
+      "restoredFrom": null,
+      "build": "05c9809b6376838d2d4aa849ec6a163b9d98e5686fab6881567555c61cc8bcb6",
+      "signed": "da36c5351dda195afbda5906433fba63b3e8a7ff047f19806983673de82b35c9",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEOef7bgF2EuThv3MNFoR5GVlVyDIvp/uqgfJWVn/MsM=\n-----END PUBLIC KEY-----\n",
+      "signature": "J4xxd3DiDAdmlmPE5SstjBxQNRl+9P6UeICS9FN67+9F0JtPLmHoJFfhFoLWUkvG6AYbDiSN6BQp1ywIqXT9Dg=="
+    },
+    {
+      "ms": 35629,
+      "event": "cli-queued",
+      "version": 3
+    },
+    {
+      "ms": 36040,
+      "event": "cli-selected",
+      "version": 3
+    },
+    {
+      "ms": 36618,
+      "event": "cli-edit",
+      "version": 3,
+      "pid": 30816,
+      "hidden": 75892,
+      "hwnd": 657634,
+      "sha256": "031681a105b59768873255f6d8cc8f01f7f907cc147d2498e71589f56788cdef",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130
+    },
+    {
+      "ms": 37347,
+      "event": "cli-switching",
+      "version": 2,
+      "pid": 30816
+    },
+    {
+      "ms": 37381,
+      "event": "cli-observing",
+      "version": 3,
+      "pid": 75892
+    },
+    {
+      "ms": 37920,
+      "event": "cli-activated",
+      "version": 3
+    },
+    {
+      "ms": 38043,
+      "event": "cli-confirmed",
+      "version": 3,
+      "supervisor": 21184,
+      "pid": 75892,
+      "hwnd": 657634,
+      "focused": true,
+      "rect": [
+        1125,
+        506,
+        2715,
+        1585
+      ],
+      "sha256": "031681a105b59768873255f6d8cc8f01f7f907cc147d2498e71589f56788cdef",
+      "feature": "lines",
+      "stats": "112 行",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130,
+      "cached": "da36c5351dda195afbda5906433fba63b3e8a7ff047f19806983673de82b35c9"
+    },
+    {
+      "ms": 38360,
+      "event": "cli-publish",
+      "appId": "local.leaf-markdown.win32.x64",
+      "version": 4,
+      "previous": 3,
+      "bytes": 156615,
+      "changed": true,
+      "sha256": "1b64e9d1ee424da73a225ea6a8e892543c0eac666037275c3ad82ca22fb26a2c",
+      "restoredFrom": 2,
+      "build": "08b1723a717ed6b6c8f514a76417dd5f45efaf242e49db3c1a156e8bbe52c2b4",
+      "signed": "1b64e9d1ee424da73a225ea6a8e892543c0eac666037275c3ad82ca22fb26a2c",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEOef7bgF2EuThv3MNFoR5GVlVyDIvp/uqgfJWVn/MsM=\n-----END PUBLIC KEY-----\n",
+      "signature": "5wYxKr4w9uMKO6WAISi8FPr3MgZRIcWI5NP1odjFN2S0MFfI1/GVNftSPY5TJSJXsiL8HyNtG9GhQOW6ObLGAw=="
+    },
+    {
+      "ms": 38367,
+      "event": "cli-queued",
+      "version": 4
+    },
+    {
+      "ms": 38770,
+      "event": "cli-selected",
+      "version": 4
+    },
+    {
+      "ms": 39261,
+      "event": "cli-edit",
+      "version": 4,
+      "pid": 75892,
+      "hidden": 13760,
+      "hwnd": 6557616,
+      "sha256": "13f92d859a3259ac0757ea868db04c9020f36307c9351851cda4a601f2eb9d5a",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130
+    },
+    {
+      "ms": 39894,
+      "event": "cli-switching",
+      "version": 3,
+      "pid": 75892
+    },
+    {
+      "ms": 39930,
+      "event": "cli-observing",
+      "version": 4,
+      "pid": 13760
+    },
+    {
+      "ms": 40458,
+      "event": "cli-activated",
+      "version": 4
+    },
+    {
+      "ms": 40610,
+      "event": "cli-confirmed",
+      "version": 4,
+      "supervisor": 21184,
+      "pid": 13760,
+      "hwnd": 6557616,
+      "focused": true,
+      "rect": [
+        1125,
+        506,
+        2715,
+        1585
+      ],
+      "sha256": "13f92d859a3259ac0757ea868db04c9020f36307c9351851cda4a601f2eb9d5a",
+      "feature": "bytes",
+      "stats": "5260 B",
+      "start": 9,
+      "end": 18,
+      "direction": "backward",
+      "scroll": 210,
+      "preview": 130,
+      "cached": "1b64e9d1ee424da73a225ea6a8e892543c0eac666037275c3ad82ca22fb26a2c"
+    },
+    {
+      "ms": 40743,
+      "event": "cli-history",
+      "statuses": [
+        {
+          "method": "GET",
+          "status": 200,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 2
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 3
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        },
+        {
+          "method": "GET",
+          "status": 304,
+          "version": 4
+        }
+      ],
+      "releases": [
+        {
+          "version": 1,
+          "sha256": "a6b27c011354dd12d7b16d506f4d689024bff62a6db003dc3ed6b3f10dc8f468",
+          "bytes": 156267,
+          "local": true,
+          "archived": false,
+          "live": false
+        },
+        {
+          "version": 2,
+          "sha256": "3891d65f4937983f41edd1c4b14c364a0b52cf7ba1a5eb1be01aabbb458ccb61",
+          "bytes": 156615,
+          "local": true,
+          "archived": true,
+          "live": false
+        },
+        {
+          "version": 3,
+          "sha256": "da36c5351dda195afbda5906433fba63b3e8a7ff047f19806983673de82b35c9",
+          "bytes": 156603,
+          "local": true,
+          "archived": true,
+          "live": false
+        },
+        {
+          "version": 4,
+          "sha256": "1b64e9d1ee424da73a225ea6a8e892543c0eac666037275c3ad82ca22fb26a2c",
+          "bytes": 156615,
+          "local": true,
+          "archived": true,
+          "live": true
+        }
+      ],
+      "live": 4,
+      "next": 5
+    }
+  ]
+}

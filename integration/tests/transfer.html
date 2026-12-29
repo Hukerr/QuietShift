@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>QuietShift · 500 MiB 更新实测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#172c32);font:14px/1.55 var(--font-sans,"Segoe UI","Microsoft YaHei",sans-serif);font-variant-numeric:tabular-nums;--local:var(--chart-2,#10796a);--net:var(--chart-4,#ed9230);--dim:var(--muted-foreground,#526568);--line:var(--border,#d7e0de)}
+body>*{margin-block:0 12px}
+small,footer,#hint{color:var(--dim);font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--background,#fff);color:inherit;border-radius:var(--radius,8px);padding:7px 12px;font:inherit;cursor:pointer;min-height:34px}
+button:hover{background:var(--accent,#e7f2ee);color:var(--accent-foreground,#143b39)}
+button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#144740);border-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring,#046f60);outline-offset:2px}
+h1{font-size:19px;font-weight:650;letter-spacing:-.02em}
+#metrics{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;border-block:1px solid var(--line);padding-block:10px}
+b{font-size:clamp(18px,3.4vw,26px);font-weight:620;letter-spacing:-.025em;line-height:1.35;display:block}
+#legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin-bottom:6px}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--local);margin-right:5px}
+#legend span:nth-child(2):before{background:var(--net)}
+#legend small{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(74,1fr);gap:2px;cursor:crosshair;margin-bottom:7px}
+i{background:var(--local);height:clamp(5px,.95vw,10px);border-radius:1px;opacity:.67}
+i.net{background:var(--net);opacity:1}
+i.active{outline:2px solid var(--foreground,#0b302e);outline-offset:1px;opacity:1;z-index:1}
+#choose{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+input{flex:1 1 auto;min-width:0;accent-color:var(--local);cursor:pointer}
+#choose button{padding:4px 9px;font-size:12px}
+output{display:block;font-size:13px;overflow-wrap:anywhere}
+#notes{line-height:1.7}
+footer{border-top:1px solid var(--line);padding-block:8px;margin-bottom:0}
+@media(max-width:550px){#grid{grid-template-columns:repeat(37,1fr);gap:1px}i{height:4px}#metrics{grid-template-columns:1fr 1fr}#metrics div:first-child{grid-column:1/-1}nav button{font-size:12px;flex:1 0 auto;padding:6px}#legend small{width:100%}}
+</style>
+<h1>500 MiB 资源库的更新记录</h1>
+<nav aria-label="传输场景"><button aria-pressed="true">改 200 KiB 代码</button><button>进程中断后续传</button><button>下载中发布 v4</button></nav>
+<section id="metrics" aria-live="polite">
+ <div><small>本轮 HTTPS 响应体</small><b id="wire"></b></div>
+ <div><small>准备更新</small><b id="stage"></b></div>
+ <div><small>窗口交接</small><b id="time"></b></div>
+</section>
+<div id="legend"><span id="cached"></span><span id="download"></span><small>每格代表一个块，大小各异</small></div>
+<div id="grid" aria-hidden="true"></div>
+<div id="choose"><small id="index"></small><input type="range" min="1" value="1" aria-label="按顺序查看资源块"><button id="jump">定位下载块</button></div>
+<output></output>
+<p id="notes"></p>
+<footer>QuietShift 0.6.0 · Windows x64 · Electron 44.8.0 · 单次本机 HTTPS 实测<br><span id="hint"></span>　响应体不含 HTTP 头和 TLS 开销。交接计时从开始切换到进入观察期。</footer>
+<script>
+'use strict';
+const proof = [[receipts]];
+const one = selector => document.querySelector(selector);
+const set = (selector, text) => { one(selector).textContent = text; };
+const num = n => n.toLocaleString('en-US');
+const bytes = n => num(n)+' B';
+const grid = one('#grid'), slider = one('input'), buttons = document.querySelectorAll('nav button');
+let current, selected;
+function inspect(i) {
+  const [file, offset, size, net] = current.blocks[i];
+  selected?.classList.remove('active');
+  selected = grid.children[i];
+  selected.classList.add('active');
+  slider.value = i+1;
+  set('#index', num(i+1)+' / '+num(current.blocks.length));
+  set('output', file+' · 文件偏移 '+bytes(offset)+' · 块长 '+bytes(size)+' · '+(net? '本次接收 '+ bytes(net):'本地完整复用')+
+    (net&&net<size?' · 已有 '+bytes(size-net):''));
+}
+function choose(i) {
+  const r = current = proof.panels[i], received = r.blocks.filter(b => b[3]).length;
+  buttons.forEach((b,n) => b.setAttribute('aria-pressed',String(i===n)));
+  set('#wire', bytes(r.network+r.envelope));
+  set('#stage',(r.stage/1000).toFixed(3)+' 秒');
+  set('#time',r.ms+' 毫秒');
+  set('#cached','复用整块 '+num(r.blocks.length-received));
+  set('#download','网络读取 '+num(received)+' 块');
+  slider.max = r.blocks.length;
+  grid.replaceChildren(...r.blocks.map((entry,n) => {
+    const cell = document.createElement('i');
+    if(entry[3]) cell.className = 'net';
+    cell.dataset.index = n;
+    return cell;
+  }));
+  inspect(r.first);
+  const left = bytes(r.network)+' 资源和 '+bytes(r.envelope)+' 签名清单。';
+  set('#notes', [
+    '第 1 版切到第 2 版。仅请求 feature.js 的一个新块。本次收到 '+left+'相对无缓存的 '+bytes(proof.cold)+'，响应体减少 '+(100-100*(r.network+r.envelope)/proof.cold).toFixed(2)+'%。',
+    '第 8 个块写入 '+bytes(proof.prefix)+' 后，测试强制终止下载进程。重开时清单命中 304，首个块请求返回 206，只补后缀。上方只统计重启后的流量。两次合计 '+bytes(proof.cold)+'。',
+    '在资源库中改写 200 KiB。重试时，第 3 版的一个新块仍在传输，第 4 版已发布。第 4 版复用刚收到的块，窗口从第 2 版直接交给第 4 版。本次收到 '+left+'前一次故障注入的 '+bytes(proof.rejected)+' 坏块及其清单另计。'
+  ][i]);
+  set('#hint','进程 '+r.old+' → '+r.new+'。');
+}
+buttons.forEach((b,n) => b.onclick = () => choose(n));
+slider.oninput = () => inspect(Number(slider.value)-1);
+grid.onclick = e => { if(e.target.dataset.index!==undefined) inspect(Number(e.target.dataset.index)); };
+one('#jump').onclick = () => inspect(current.first);
+choose(0);
+</script>
+</html>

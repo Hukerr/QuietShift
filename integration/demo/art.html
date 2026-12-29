@@ -1,0 +1,17 @@
+<aside id="art" aria-label="长任务">
+  <canvas id="artPreview" width="320" height="180" aria-label="正在绘制的湖光帆影"></canvas>
+  <div class="artBody">
+    <div class="artLine"><strong>湖光帆影</strong><span class="format">PNG · 1920 × 1080</span>
+      <span id="artPercent">准备中</span></div>
+    <progress id="artMeter" max="1080" value="0" aria-label="绘制行数"></progress>
+    <div class="artLine artHelp"><span id="artState" role="status">正在连接后台任务</span>
+      <span id="artPid" title="升级和重开窗口时，查看此进程号是否保持一致"></span></div>
+  </div>
+  <button id="artOpen" disabled>查看原图</button>
+</aside>
+<dialog id="artModal" aria-label="湖光帆影原图">
+  <img id="artImage" alt="湖光帆影，夕阳下的一叶帆船">
+  <div><strong>湖光帆影</strong><span id="artSize"></span>
+  <a id="artSave" download="湖光帆影.png">保存 PNG</a>
+  <button id="artClose" autofocus>返回</button></div>
+</dialog>

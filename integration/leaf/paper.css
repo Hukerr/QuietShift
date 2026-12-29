@@ -1,0 +1,35 @@
+* { box-sizing:border-box; }
+:root { color:#27332d; font:14px 'Segoe UI','Microsoft YaHei UI',sans-serif; background:#faf9f5; }
+body { height:100vh; margin:0; display:grid; grid-template-rows:68px minmax(0,1fr) 40px; }
+header, footer, .brand, nav, section>h2 { display:flex; align-items:center; }
+header,footer { padding:0 25px; gap:20px; }
+header { border-bottom:1px solid #e0dfd7; }
+.brand { gap:9px; }
+.brand strong { letter-spacing:.1em; font:600 19px SimSun,serif; }
+.brand span,small { font:600 10px 'Segoe UI',sans-serif; color:#798278; letter-spacing:.16em; }
+.name { border-left:1px solid #d6d7cf; padding-left:20px; color:#62685d; }
+nav { margin-left:auto; gap:4px; }
+button { cursor:pointer; border:0; border-radius:6px; padding:8px 12px; background:transparent; font:inherit; color:#385447; }
+button:hover { background:#e6ebe2; }
+button:focus-visible { outline:2px solid #638373; }
+#copy { background:#284e43; color:#fff; padding:9px 18px; font-size:13px; }
+#copy:hover { background:#406857; }
+main { display:grid; grid-template-columns:1fr 1fr; }
+section { min-width:0; min-height:0; display:grid; grid-template-rows:54px 1fr; }
+section+section { background:white; border-left:1px solid #e0dfd7; }
+section>h2 { margin:0 28px; font:500 13px 'Microsoft YaHei UI',sans-serif; color:#496458; gap:12px; border-bottom:1px solid #efeee8; }
+textarea, article { display:block; width:100%; height:100%; padding:20px 28px 36px; overflow:auto; color:inherit; overflow-wrap:anywhere; scrollbar-width:thin; scrollbar-color:#d3d8d0 transparent; }
+textarea { resize:none; border:0; outline:0; background:transparent; font:15px/1.95 Consolas,'Microsoft YaHei',monospace; caret-color:#185641; }
+::selection { background:#c9e5d5; color:#1d4434; }
+article { line-height:1.85; font-size:15px; }
+article h1,article h2 { font-family:'Noto Serif SC',SimSun,serif; line-height:1.4; }
+article h1 { margin:0 0 .65em; font-size:28px; }
+article h2 { margin:1.3em 0 .55em; font-size:21px; }
+article ul { padding-left:1.35em; }
+article li::marker { color:#5e8773; }
+article blockquote { border-left:3px solid #87aa94; margin:1.25em 0; padding:10px 16px; color:#3c654f; background:#f3f7f2; }
+article blockquote p { margin:0; }
+pre { overflow:auto; }
+footer { background:#f1f2eb; color:#606e64; font-size:12px; border-top:1px solid #e0dfd7; }
+#hint { margin-left:auto; }
+#edition { color:#275340; border-left:1px solid #cad6ce; padding-left:20px; }

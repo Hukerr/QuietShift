@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>折页 · Markdown</title>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+<path fill="#284e43" d="M3 3h16l10 10v16H3z"/><path fill="#9dc9a7" d="M19 3v10h10z"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M9 16h13M9 21h9"/></svg>
+<strong>折页</strong><span>LEAF</span></div>
+<div class="name">手稿.md</div>
+<nav aria-label="格式"><button data-open="## " title="小标题">H2</button><button data-open="**" data-close="**" title="粗体"><b>B</b></button><button data-open="> " title="引用">❞</button><button data-open="- " title="列表">☷</button></nav>
+<button id="copy">复制全文</button></header>
+<main>
+<section><h2>原稿 <small>MARKDOWN</small></h2>
+<textarea aria-label="文稿" id="draft" spellcheck="false" maxlength="60000" autofocus># 雨后，去河边
+
+下午四点，阵雨刚停。屋檐还在滴水，街角的面包店已经亮了灯。
+
+> 带上小本子，沿着河慢慢走。
+
+## 出门清单
+
+- 一支 **铅笔** 和一张旧地图
+- 随身听，电池还有一半
+- 给桥下那只黑猫带一包小鱼干
+
+## 在桥上
+
+风把水面的云吹散了。回来的时候，记得去买一束雏菊。
+</textarea></section>
+<section><h2>预览 <small>PREVIEW</small></h2><article id="preview"></article></section>
+</main>
+<footer><span id="position"></span><span id="count"></span><span id="hint" role="status">临时草稿 · 关闭前请复制保存</span><span id="edition">第 1 版</span></footer>
+<script src="vendor/markdown-it.umd.min.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
