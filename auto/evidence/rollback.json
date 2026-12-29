@@ -1,0 +1,179 @@
+{
+  "mode": "crash",
+  "events": [
+    {
+      "at": 227,
+      "host": {
+        "pid": 21344,
+        "version": 1000000000001,
+        "framework": "tauri",
+        "origin": 1000000000001
+      }
+    },
+    {
+      "at": 569,
+      "phase": "idle",
+      "pid": 21344,
+      "version": 1000000000001
+    },
+    {
+      "at": 2700,
+      "published": true
+    },
+    {
+      "at": 2856,
+      "stats": {
+        "phase": "verified",
+        "version": 2000000000001,
+        "offline": false,
+        "manifestBytes": 1569,
+        "totalBytes": 7600128,
+        "verifiedBytes": 7600128,
+        "reusedBytes": 273918,
+        "resumedBytes": 0,
+        "downloadedBytes": 0,
+        "localBytes": 7326210,
+        "requests": 0
+      }
+    },
+    {
+      "at": 2857,
+      "release": "queued"
+    },
+    {
+      "at": 3773,
+      "release": "selected"
+    },
+    {
+      "at": 3773,
+      "phase": "preparing",
+      "pid": 21344,
+      "version": 1000000000001
+    },
+    {
+      "at": 3911,
+      "host": {
+        "pid": 36220,
+        "version": 2000000000001,
+        "framework": "tauri",
+        "origin": 2000000000001
+      }
+    },
+    {
+      "at": 4185,
+      "phase": "waiting",
+      "pid": 21344,
+      "version": 1000000000001
+    },
+    {
+      "at": 5857,
+      "phase": "switching",
+      "pid": 21344,
+      "version": 1000000000001
+    },
+    {
+      "at": 5878,
+      "phase": "observing",
+      "pid": 36220,
+      "version": 2000000000001
+    },
+    {
+      "at": 6395,
+      "phase": "recovering",
+      "pid": 36220,
+      "version": 2000000000001
+    },
+    {
+      "at": 6497,
+      "phase": "idle",
+      "pid": 21344,
+      "version": 1000000000001
+    },
+    {
+      "at": 6497,
+      "release": "quarantined"
+    },
+    {
+      "at": 6498,
+      "error": "Host 2000000000001 closed the channel"
+    },
+    {
+      "at": 8257,
+      "phase": "closed",
+      "pid": 21344,
+      "version": 1000000000001
+    }
+  ],
+  "before": {
+    "hwnd": 8589974,
+    "active": true,
+    "focus": 19207076,
+    "pid": 21344,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "after": {
+    "hwnd": 726056,
+    "active": true,
+    "focus": 3216358,
+    "pid": 36220,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "old": {
+    "active": true,
+    "extra": "",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 25,
+      "start": 25,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。",
+      "top": 0
+    },
+    "status": "可以继续写，停笔一秒后自动切换",
+    "version": "1.0"
+  },
+  "handover": {
+    "active": true,
+    "extra": "25 字  ·  1 段",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 25,
+      "start": 25,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。",
+      "top": 0
+    },
+    "status": "新版正在检查运行状态",
+    "version": "2.0"
+  },
+  "final": {
+    "active": true,
+    "extra": "",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 27,
+      "start": 27,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。好。",
+      "top": 0
+    },
+    "status": "新版出现异常，已自动恢复 1.0",
+    "version": "1.0"
+  }
+}

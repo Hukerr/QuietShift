@@ -1,0 +1,289 @@
+{
+  "events": [
+    {
+      "at": 4122,
+      "status": "published",
+      "tag": "v1.0.0",
+      "sha256": "e9418ee38c7e00eef90c9ceb13c98cab4fcbcc340cfc334ccf20e79eff42b182"
+    },
+    {
+      "at": 4330,
+      "pid": 34856,
+      "serial": 1000000000001
+    },
+    {
+      "at": 9445,
+      "status": "published",
+      "tag": "v2.0.0",
+      "sha256": "b205a7128230dee67744a3f6c1829e33150e673193ea7d8ac0b78a3f7fdc3e01"
+    },
+    {
+      "at": 9452,
+      "error": "Invalid bundle signature"
+    },
+    {
+      "at": 9834,
+      "stats": {
+        "phase": "verified",
+        "version": 2000000000001,
+        "offline": false,
+        "manifestBytes": 1569,
+        "totalBytes": 7600128,
+        "verifiedBytes": 7600128,
+        "reusedBytes": 273918,
+        "resumedBytes": 0,
+        "downloadedBytes": 7326210,
+        "localBytes": 0,
+        "requests": 16
+      }
+    },
+    {
+      "at": 9836,
+      "event": "queued"
+    },
+    {
+      "at": 10653,
+      "event": "selected"
+    },
+    {
+      "at": 10797,
+      "pid": 15200,
+      "serial": 2000000000001
+    },
+    {
+      "at": 12097,
+      "event": "activated"
+    },
+    {
+      "at": 12849,
+      "event": "offline"
+    },
+    {
+      "at": 13009,
+      "pid": 39796,
+      "serial": 2000000000001
+    },
+    {
+      "at": 13394,
+      "error": "fetch failed"
+    }
+  ],
+  "calls": [
+    {
+      "at": 4809,
+      "kind": "manifest",
+      "status": 200,
+      "size": 1902
+    },
+    {
+      "at": 5127,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 9452,
+      "kind": "corrupted",
+      "status": 200,
+      "size": 1675
+    },
+    {
+      "at": 9721,
+      "kind": "manifest",
+      "status": 200,
+      "size": 1675
+    },
+    {
+      "at": 9728,
+      "kind": "resource",
+      "status": 200,
+      "size": 341309
+    },
+    {
+      "at": 9735,
+      "kind": "resource",
+      "status": 200,
+      "size": 1048576
+    },
+    {
+      "at": 9755,
+      "kind": "resource",
+      "status": 200,
+      "size": 590867
+    },
+    {
+      "at": 9763,
+      "kind": "resource",
+      "status": 200,
+      "size": 293356
+    },
+    {
+      "at": 9768,
+      "kind": "resource",
+      "status": 200,
+      "size": 148859
+    },
+    {
+      "at": 9772,
+      "kind": "resource",
+      "status": 200,
+      "size": 479555
+    },
+    {
+      "at": 9777,
+      "kind": "resource",
+      "status": 200,
+      "size": 769487
+    },
+    {
+      "at": 9785,
+      "kind": "resource",
+      "status": 200,
+      "size": 233896
+    },
+    {
+      "at": 9789,
+      "kind": "resource",
+      "status": 200,
+      "size": 207434
+    },
+    {
+      "at": 9793,
+      "kind": "resource",
+      "status": 200,
+      "size": 411373
+    },
+    {
+      "at": 9798,
+      "kind": "resource",
+      "status": 200,
+      "size": 252658
+    },
+    {
+      "at": 9804,
+      "kind": "resource",
+      "status": 200,
+      "size": 623172
+    },
+    {
+      "at": 9810,
+      "kind": "resource",
+      "status": 200,
+      "size": 167660
+    },
+    {
+      "at": 9814,
+      "kind": "resource",
+      "status": 200,
+      "size": 1048576
+    },
+    {
+      "at": 9822,
+      "kind": "resource",
+      "status": 200,
+      "size": 133386
+    },
+    {
+      "at": 9826,
+      "kind": "resource",
+      "status": 200,
+      "size": 576046
+    },
+    {
+      "at": 9834,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 10141,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 10451,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 10800,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 11115,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 11425,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 11734,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    },
+    {
+      "at": 12046,
+      "kind": "manifest",
+      "status": 304,
+      "size": 0
+    }
+  ],
+  "before": {
+    "hwnd": 35787494,
+    "active": true,
+    "focus": 58200040,
+    "pid": 34856,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "after": {
+    "hwnd": 791622,
+    "active": true,
+    "focus": 1512240,
+    "pid": 15200,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "typed": {
+    "direction": "forward",
+    "end": 22,
+    "start": 22,
+    "text": "周末去看海，记得带上相机。风很轻。今晚出发。",
+    "top": 0
+  },
+  "restored": {
+    "direction": "forward",
+    "end": 22,
+    "start": 22,
+    "text": "周末去看海，记得带上相机。风很轻。今晚出发。",
+    "top": 0
+  },
+  "cold": {
+    "pid": 39796,
+    "version": "2.0"
+  }
+}

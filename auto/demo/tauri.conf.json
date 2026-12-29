@@ -1,0 +1,14 @@
+{
+  "productName": "QuietShift Notes",
+  "version": "1.0.0",
+  "identifier": "app.quietshift.auto.notes",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["icon.ico"] }
+}

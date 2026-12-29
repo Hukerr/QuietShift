@@ -1,0 +1,9 @@
+# Signed fixtures and reproducible archives depend on the original bytes.
+* -text whitespace=cr-at-eol
+# A blank line terminates the final SSE event. Retain the upstream notice byte-for-byte.
+*.sse whitespace=cr-at-eol,-blank-at-eof
+pilot/upstream/LICENSE whitespace=cr-at-eol,-blank-at-eof
+*.ico binary
+*.png binary
+*.wasm binary
+*.zip binary

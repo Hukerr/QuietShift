@@ -1,0 +1,169 @@
+{
+  "mode": "photo",
+  "events": [
+    {
+      "at": 260,
+      "host": {
+        "pid": 51360,
+        "version": 1000000000001,
+        "framework": "tauri",
+        "origin": 1000000000001
+      }
+    },
+    {
+      "at": 647,
+      "phase": "idle",
+      "pid": 51360,
+      "version": 1000000000001
+    },
+    {
+      "at": 2781,
+      "published": true
+    },
+    {
+      "at": 2969,
+      "stats": {
+        "phase": "verified",
+        "version": 2000000000001,
+        "offline": false,
+        "manifestBytes": 1569,
+        "totalBytes": 7600128,
+        "verifiedBytes": 7600128,
+        "reusedBytes": 273918,
+        "resumedBytes": 0,
+        "downloadedBytes": 0,
+        "localBytes": 7326210,
+        "requests": 0
+      }
+    },
+    {
+      "at": 2971,
+      "release": "queued"
+    },
+    {
+      "at": 3877,
+      "release": "selected"
+    },
+    {
+      "at": 3878,
+      "phase": "preparing",
+      "pid": 51360,
+      "version": 1000000000001
+    },
+    {
+      "at": 4014,
+      "host": {
+        "pid": 7912,
+        "version": 2000000000001,
+        "framework": "tauri",
+        "origin": 2000000000001
+      }
+    },
+    {
+      "at": 4274,
+      "phase": "waiting",
+      "pid": 51360,
+      "version": 1000000000001
+    },
+    {
+      "at": 6000,
+      "phase": "switching",
+      "pid": 51360,
+      "version": 1000000000001
+    },
+    {
+      "at": 6020,
+      "phase": "observing",
+      "pid": 7912,
+      "version": 2000000000001
+    },
+    {
+      "at": 7428,
+      "phase": "idle",
+      "pid": 7912,
+      "version": 2000000000001
+    },
+    {
+      "at": 7428,
+      "release": "activated"
+    },
+    {
+      "at": 8404,
+      "phase": "closed",
+      "pid": 7912,
+      "version": 2000000000001
+    }
+  ],
+  "before": {
+    "hwnd": 26415824,
+    "active": true,
+    "focus": 34673196,
+    "pid": 51360,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "after": {
+    "hwnd": 22549408,
+    "active": true,
+    "focus": 3084914,
+    "pid": 7912,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "old": {
+    "active": true,
+    "extra": "",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 25,
+      "start": 25,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。",
+      "top": 0
+    },
+    "status": "可以继续写，停笔一秒后自动切换",
+    "version": "1.0"
+  },
+  "handover": {
+    "active": true,
+    "extra": "25 字  ·  1 段",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 25,
+      "start": 25,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。",
+      "top": 0
+    },
+    "status": "新版正在检查运行状态",
+    "version": "2.0"
+  },
+  "final": {
+    "active": true,
+    "extra": "27 字  ·  1 段",
+    "focus": true,
+    "state": {
+      "direction": "forward",
+      "end": 27,
+      "start": 27,
+      "text": "周末去看海，记得带上相机。还有一本书。带上一束花。好。",
+      "top": 0
+    },
+    "status": "更新完成，接着写吧",
+    "version": "2.0"
+  }
+}

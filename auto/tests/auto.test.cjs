@@ -1,0 +1,207 @@
+'use strict';
+const {test} = require('node:test');
+const a = require('node:assert/strict');
+const {execFileSync,execFile} = require('node:child_process');
+const asyncFile = require('node:util').promisify(execFile);
+const os = require('node:os'), fs = require('node:fs'), path = require('node:path');
+const lib = path.resolve(__dirname,'../quietshift-auto');
+const {serial,releaseTag,readBase} = require(lib);
+const {verified,sha} = require(lib+'/common.cjs');
+const {parseEvent} = require(lib+'/github.cjs');
+const read = p => fs.readFileSync(p,'utf8');
+const parse = p => JSON.parse(read(p));
+function fixture(t, kind='python') {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(),'qs 自动 '));
+  t.after(()=>fs.rmSync(d,{recursive:true,force:true,maxRetries:5}));
+  const root = path.join(d,'client');
+  const key = path.join(d,'key.pem');
+  const origin = path.join(d,'origin.git');
+  const install = path.join(d,'my app');
+  const feed = path.join(d,'public');
+  fs.mkdirSync(root);
+  const dir = path.join(root,'quietshift-auto');
+  fs.cpSync(lib,dir,{recursive:true});
+  const env = {...process.env, HOME:d, USERPROFILE:d, GIT_CONFIG_NOSYSTEM:'1', GIT_CONFIG_GLOBAL:path.join(d,'no-config'),
+    GIT_TERMINAL_PROMPT:'0', GIT_ALLOW_PROTOCOL:'file', GIT_AUTHOR_NAME:'Test',GIT_AUTHOR_EMAIL:'user@example.org',
+    GIT_COMMITTER_NAME:'Test',GIT_COMMITTER_EMAIL:'user@example.org'};
+  delete env.QUIETSHIFT_SIGNING_KEY;
+  const opts = {cwd:root,env,stdio:['ignore','pipe','pipe'],windowsHide:true};
+  const cmd = (...args)=>JSON.parse(execFileSync(process.execPath,['quietshift-auto',...args],opts));
+  const git = (...args)=>execFileSync('git',args,opts).toString().trim();
+  const entry = kind==='python'?'main.py':kind==='electron'?'index.cjs':'main.exe';
+  const p = path.join(root,entry);
+  fs.writeFileSync(p,'# example program, release 1\n');
+  if (kind==='electron') {
+    fs.writeFileSync(path.join(root,'package.json'),JSON.stringify({main:entry,files:[entry,'index.html']}));
+    fs.writeFileSync(path.join(root,'index.html'),'<body>Demo</body>');
+  }
+  const setup = (destination='quite/app',k=key)=>cmd('init',destination,'--key',k,...(kind==='electron'?[]:['--kind',kind,'--entry',entry]));
+  const config = ()=>parse(path.join(root,'quietshift.auto.json'));
+  const release = tag => cmd('release',tag,feed,'--key',key);
+  const bundle = tag => cmd('bundle',tag,install,'--key',key);
+  function repo(){
+    setup();
+    git('init','--bare',origin);
+    git('init','--initial-branch=main');git('add','--all');git('commit','-m','Initial source');
+    git('remote','add','origin',origin);
+  }
+  function publish(tag, patch={},override={}) {
+    const file = path.join(d,tag+'.json');
+    fs.writeFileSync(file, JSON.stringify({action:'published',repository:{full_name:'quite/app',private:false},
+      release:{tag_name:tag,prerelease:false,draft:false,...patch}}));
+    return asyncFile(process.execPath,['quietshift-auto','github'],{...opts,env:{...env,
+      GITHUB_EVENT_NAME:'release',GITHUB_REPOSITORY:'quite/app',GITHUB_EVENT_PATH:file,
+      GITHUB_REF:'refs/tags/'+tag,GITHUB_SHA:git('rev-parse','HEAD'),
+      QUIETSHIFT_SIGNING_KEY:read(key),...override}}).then(r=>JSON.parse(r.stdout));
+  }
+  const head = 'refs/heads/quietshift-updates';
+  function verifyRemote(version) {
+    const cat = name=>execFileSync('git',['--git-dir='+origin,'show',head+':'+name],opts);
+    const raw=cat('latest.qsu');
+    const record=verified(raw,config());
+    a.equal(record.version,serial(version));
+    const image=JSON.parse(record.body);
+    for(const [name,file] of image.entries) {
+      if(name===image.page)continue;
+      const chunks=file.blocks.map(([n,h])=>{
+        const block=cat('blocks/'+h+'.qsb');
+        a.equal(sha(block),h);a.equal(block.length,n);
+        return block;
+      });
+      a.equal(sha(Buffer.concat(chunks)),file.sha256);
+    }
+    return record;
+  }
+  return {d,root,dir,key,p,feed,origin,install,git,cmd,setup,config,bundle,release,repo,publish,verifyRemote,head};
+}
+
+test('canonical tags order by numeric SemVer and forbid prerelease labels',()=>{
+  const tags = ['0.0.0','0.0.1','0.2.0','0.10.0','1.0.0','1.999999.999999','2.0.0','2026.12.28'];
+  let last = 0;
+  for (const tag of tags) {
+    a(serial(tag)>last);
+    last = serial(tag);
+    a.equal(releaseTag(last),'v'+tag);
+    a.equal(serial('v'+tag),last);
+  }
+  for(const tag of ['vv1.0.0','v01.2.3','1.2.3-beta','1.2.3; echo','1.2','1.1000000.0','9999.0.0','1.0.A']) {
+    a.throws(()=>serial(tag));
+  }
+});
+
+for (const kind of ['electron','tauri','python']) test(kind+' image, offline base and signed block feed',t=>{
+  const f = fixture(t,kind);
+  const url='https://example.org/my-app/latest.qsu';
+  a.equal(f.setup(url).url,url);
+  a(!fs.existsSync(path.join(f.root,'.github')));
+  const start=f.bundle('v1.0.0');
+  const {baseFile,tag}=readBase(f.install);
+  a.equal(tag,'v1.0.0');
+  const check = ()=>verified(fs.readFileSync(path.join(f.feed,'latest.qsu')),f.config(),path.join(f.feed,'blocks'));
+  a.equal(f.release('v1.0.0').sha256,start.sha256);
+  a.equal(check().tag,tag);
+  a.equal(f.release('1.0.0').status,'unchanged');
+  fs.appendFileSync(f.p,'# second\n');
+  a.throws(()=>f.release('v1.0.0'),/标签/);
+  a.equal(check().hash,start.sha256);
+  const next=f.release('v1.1.0');
+  a.equal(f.release('v1.0.9').status,'older');
+  a.equal(check().hash,next.sha256);
+  a.notEqual(check().hash,start.sha256);
+  fs.appendFileSync(baseFile,'corrupted');
+  a.throws(()=>readBase(f.install),/校验/);
+  const alt=path.join(f.d,'bad.pem');
+  fs.writeFileSync(alt,'not a key');
+  a.throws(()=>f.cmd('release','v1.2.0',f.feed,'--key',alt));
+  a.equal(check().hash,next.sha256);
+  fs.copyFileSync(f.key,f.p);
+  a.throws(()=>f.release('v2.0.0'),kind==='electron' ? /Electron 文件清单/ : /private key/i);
+  a.equal(check().hash,next.sha256);
+  for(const dir of [f.install,f.feed,f.root]) {
+    const files=fs.readdirSync(dir,{recursive:true}).filter(n=>fs.statSync(path.join(dir,n)).isFile());
+    for(const name of files)if(path.join(dir,name)!==f.p) a(!fs.readFileSync(path.join(dir,name)).includes(read(f.key).trim()));
+  }
+});
+
+test('setup never overwrites existing workflow, config or private files',t=>{
+  const f=fixture(t);
+  const file=path.join(f.root,'.github/workflows/quietshift.yml');
+  fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,'other');
+  a.throws(()=>f.setup());
+  a.equal(read(file),'other');
+  fs.unlinkSync(file);
+  a.throws(()=>f.setup('quite/app',path.join(f.root,'demo.key')));
+  a.throws(()=>f.setup('https://server.invalid/not-an-update'));
+  a.throws(()=>f.setup('http://server.invalid/latest.qsu'));
+  a.throws(()=>f.setup('owner/../other'));
+  const config=f.setup();
+  const privateBytes=read(f.key);
+  a(!JSON.stringify(config).includes(privateBytes.split('\n')[1]));
+  a.throws(()=>f.setup());
+  a.equal(read(f.key),privateBytes);
+  const script=read(file);
+  a.match(script,/types: \[published\]/);
+  a.match(script,/github.event.release.prerelease == false/);
+  a.match(script,/run: node quietshift-auto github/);
+  a.match(script,/actions\/checkout@[a-f0-9]{40}/);
+  a.match(script,/actions\/setup-node@[a-f0-9]{40}/);
+  a(!script.includes('__RUNNER__'));
+  a.equal(config.url,'https://raw.githubusercontent.com/quite/app/quietshift-updates/latest.qsu');
+});
+
+test('a plain init discovers GitHub from local origin, keeps paths and credentials private',t=>{
+  for (const origin of ['git@github.com:my-org/Desk.git','https://github.com/my-org/Desk/',
+    'ssh://git@github.com/my-org/Desk.git']) {
+    const f=fixture(t,'electron');
+    f.git('init','--initial-branch=main');
+    f.git('remote','add','origin',origin);
+    const info=f.cmd('init');
+    a.equal(info.id,'app.my-org.desk');
+    a.equal(info.url,'https://raw.githubusercontent.com/my-org/Desk/quietshift-updates/latest.qsu');
+    a.equal(f.config().repository,'my-org/Desk');
+    a.equal(info.keyFile,path.join(f.d,'.quietshift/auto-signing/app.my-org.desk.pem'));
+    a(fs.existsSync(info.keyFile));
+    a.equal(f.cmd('bundle','v1.0.0',f.install).tag,'v1.0.0');
+    a.equal(readBase(f.install).config.id,info.id);
+  }
+  const f=fixture(t,'electron');
+  f.git('init','--initial-branch=main');
+  f.git('remote','add','origin','https://do-not-copy@github.com/owner/repo.git');
+  a.throws(()=>f.cmd('init'),e=>!String(e).includes('do-not-copy') && /owner\/repo/.test(e.message));
+  a(!fs.existsSync(path.join(f.root,'quietshift.auto.json')));
+});
+
+test('published event -> isolated Git origin -> Ed25519 feed, stale, concurrent and duplicate runs',async t=>{
+  const f=fixture(t);
+  f.repo();
+  a.equal((await f.publish('v2.0.0-beta',{prerelease:true})).status,'skipped');
+  a.equal((await f.publish('v2.0.0',{draft:true})).status,'skipped');
+  a.equal(f.git('ls-remote','origin'),'');
+  const first=await f.publish('v1.0.1');
+  a.equal(first.sha256,f.verifyRemote('1.0.1').hash);
+  a.equal((await f.publish('1.0.1')).status,'unchanged');
+  a.equal((await f.publish('v0.9.9')).status,'older');
+  fs.appendFileSync(f.p,'# new content\n');f.git('commit','-am','second');
+  await a.rejects(f.publish('1.0.1'),/标签/);
+  const both=await Promise.all([f.publish('v1.0.2'),f.publish('v1.0.3')]);
+  a.equal(both[1].status,'published');
+  f.verifyRemote('v1.0.3');
+  a.equal(f.git('status','--porcelain'),'');
+  a.equal(f.git('branch','--show-current'),'main');
+  a.equal(f.git('ls-remote','--heads','origin').split('\n').length,1);
+  const tree=f.git('--git-dir='+f.origin,'ls-tree','-r','--name-only',f.head).split('\n');
+  a(tree.length>=3 && tree.every(n=>/^(?:latest\.qsu|blocks\/[a-f0-9]{64}\.qsb)$/.test(n)));
+  a.throws(()=>parseEvent({action:'edited'},'quite/app'));
+  await a.rejects(f.publish('1.1.0',{},{GITHUB_SHA:'0'.repeat(40)}));
+  await a.rejects(f.publish('1.1.0',{},{GITHUB_REPOSITORY:'other/repo'}));
+  await a.rejects(f.publish('1.1.0',{},{QUIETSHIFT_SIGNING_KEY:''}));
+  f.verifyRemote('v1.0.3');
+});
+
+test('pre-existing unrelated branch stays intact',async t=>{
+  const f=fixture(t);f.repo();
+  f.git('push','origin','HEAD:'+f.head);
+  const old=f.git('ls-remote','origin');
+  await a.rejects(f.publish('1.0.0'),/无关/);
+  a.equal(f.git('ls-remote','origin'),old);
+});

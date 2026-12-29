@@ -1,0 +1,86 @@
+'use strict';
+// Only run on a temporary Windows desktop via integration/tests/isolate.py.
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const assert = require('node:assert/strict');
+const {setTimeout: delay} = require('node:timers/promises');
+const qs = require('../quietshift-auto');
+const root=path.resolve(__dirname,'../..');
+const drivers=path.join(root,'integration/tests');
+const text=name=>fs.readFileSync(path.join(drivers,name+'.js'),'utf8');
+const probe=(pid,web)=>JSON.parse(execFileSync('python',['-B',path.join(root,web?'integration/tests/native.py':
+  'platforms/tests/probe.py'),String(pid)],{env:{...process.env,PYTHONPATH:drivers}}))[0];
+const tag='v1.1.0';
+
+async function test(work,kind) {
+  const web=kind==='electron';
+  const base=path.join(work,kind), project=path.join(base,'source'), key=path.join(base,'issue.pem');
+  const install=path.join(base,'app'), source=path.join(base,'feed/latest.qsu');
+  const runtime=web ? process.env.QS_ELECTRON || path.join(root,'dist/QuietShift-Leaf-0.6.0-win-x64/electron/electron.exe')
+    : process.env.QS_PYTHON || path.join(root,'dist/QuietShift-Assist-0.9.8-win-x64/python/python.exe');
+  fs.mkdirSync(project,{recursive:true});
+  const url='https://example.org/'+kind+'/latest.qsu';
+  let edit;
+  if (web) {
+    fs.cpSync(path.join(root,'integration/leaf'),project,{recursive:true});
+    qs.setup(project,url,{key});
+    const hooks=path.join(project,'quietshift-hooks.source.js');
+    fs.writeFileSync(hooks,fs.readFileSync(hooks,'utf8').replace('    capture() {',text('driver')+'\n    capture() {'));
+    const js=path.join(project,'editor.js'), original=fs.readFileSync(js,'utf8');
+    edit=version=>fs.writeFileSync(js,original+'\n'+text(version===1?'bytes':'lines'));
+  } else {
+    const entry='paper.py';
+    fs.copyFileSync(path.join(root,'platforms/example',entry),path.join(project,entry));
+    qs.setup(project,url,{kind,entry,key});
+    edit=version=>fs.appendFileSync(path.join(project,entry),'\n# revision '+version+'\n');
+  }
+  edit(1);
+  qs.bundle(project,'v1.0.0',install,key);
+  await qs.release(project,'v1.0.0',path.dirname(source),key);
+  const {openAuto}=require(path.join(install,'start.cjs'));
+  const errors=[],events=[];
+  const app=await openAuto(install,{source,runtime,home:path.join(base,'user'),checkInterval:230,
+    idleTime:350,quietMs:180,observeMs:650,onRelease:e=>events.push(e),onError:e=>errors.push(e)});
+  const job=async(op,arg={})=>(await app.job({op,...arg})).result;
+  const busy=value=>web?job('busy',{value}):job('hold',{enabled:value});
+  const until=async condition=>{
+    const start=Date.now();
+    while(!condition()) {
+      if(errors.length) throw errors[0];
+      if(Date.now()-start>18000) throw Error('Timeout in '+kind+' '+app.status().phase);
+      await delay(50);
+    }
+  };
+  try {
+    const pid=app.status().pid,w=probe(pid,web);
+    assert(w.visible && w.active);
+    await busy(true);
+    edit(2);
+    await qs.release(project,tag,path.dirname(source),key);
+    await until(()=>app.status().phase==='waiting');
+    const draft='这个版本在我写东西的时候发布了。 🌱\n'.repeat(web ? 95:2);
+    const state=web ? (await job('write',{text:draft,start:8,end:13,direction:'backward',scroll:171,preview:130})).state :
+      await job('edit',{state:{schema:1,text:draft,start:3,end:8,backward:true}});
+    assert.equal(web?state.draft:state.text,draft);
+    assert.equal(app.status().pid,pid);
+    await busy(false);
+    await until(()=>events.some(e=>e.type==='activated'));
+    const now=app.status();
+    assert.equal(now.version,qs.serial(tag));
+    const after=probe(now.pid,web);
+    assert(after.visible && after.active && now.pid!==pid);
+    assert.deepEqual(w.rect,after.rect);
+    const view=await job(web?'read':'inspect');
+    assert.deepEqual(view.state,state);
+    if(web) assert(view.feature==='lines' && view.focus && view.sandbox && view.enabled);
+    else assert(view.focused && view.active && view.origin===qs.serial(tag));
+    assert.deepEqual(errors,[]);
+    console.log('PASS',kind,pid,'->',now.pid,qs.releaseTag(now.version),'draft, selection, focus, bounds, waiting while busy');
+  } finally {await app.close();}
+}
+async function main() {
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'qs release '));
+  try { for(const kind of ['electron','python']) await test(tmp,kind); }
+  finally { fs.rmSync(tmp,{force:true,recursive:true,maxRetries:5}); }
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

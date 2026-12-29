@@ -1,0 +1,53 @@
+# 开发、验证与仓库结构
+
+新应用从 [Auto 接入指南](docs/getting-started.md) 开始。这个仓库还保留早期组件 SDK、框架适配器、实验程序和各阶段的验证记录。子目录中的版本号对应各自的发布批次。
+
+## 本机验证
+
+在仓库根目录使用 Git 和 Node.js 24.5+ 执行。以下命令使用源码和临时目录，不依赖已有的 `dist/` 或 npm 安装。
+
+```sh
+node --test auto/tests/auto.test.cjs
+node --test tests/node.test.cjs
+node examples/stream.mjs
+```
+
+Auto 测试把发布事件交给真实签发逻辑，通过本地临时 Git 仓库验证版本顺序、并发发布、签名和资源块。测试不会向你的远程仓库写入。组件测试覆盖任务交接和失败恢复。CI 仅申请仓库读取权限。
+
+带图形桌面和 Python 3.11+、Tk 的环境可以运行 `node examples/quickstart/run.cjs --self-test`。Windows 上还可将测试窗口放进单独的桌面。
+
+```powershell
+python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs --self-test
+```
+
+组件 SDK 的 Python 测试需要 `cryptography>=42`。若要在独立的工作副本内构建 0.2.0 安装包，请准备 npm、pip 和 setuptools 70.1+，再执行 `python -B -X utf8 tools/check.py`。此命令会写入本地 `dist/`。
+
+## 找到对应代码
+
+| 路径 | 作用 |
+| --- | --- |
+| [auto/quietshift-auto](auto/quietshift-auto) | **当前默认入口**。完整的可复制 SDK、CLI、安装端和应用发版工作流模板 |
+| [examples/quickstart](examples/quickstart) | 自包含的本机交接例子 |
+| [auto/demo](auto/demo) 与 [studio/tauri](studio/tauri) | Tauri 便笺及 0.7.1 Rust 适配器 |
+| [node](node)、[python](python) 与 [协议](PROTOCOL.md) | 独立的组件级更新器、签名格式和跨语言测试 |
+| [desktop](desktop)、[integration](integration)、[platforms](platforms) | 桌面交接、Electron、传输、任务服务和 Native SDK 的开发与测试 |
+| [studio](studio)、[rc](rc) | 私有管理端和统一入口的早期版本，适合研究灰度和健康回报 |
+| [chat](chat)、[pilot](pilot)、[assist](assist) | AI 对话、已有程序接入、SQLite 与多窗口试验 |
+| [tools/frozen](tools/frozen) | 早期归档使用的首页、忽略规则和独立校验程序。仅用于按原字节复原特定旧版 ZIP |
+
+各阶段的 `VALIDATION.md` 记录当时的机器、输入和测试结果。源码仓库不包含历史 `dist/`、安装器、运行时或模型权重。旧脚本中涉及特定归档、上游运行时、离线编译缓存的命令需要另行准备这些输入。Auto 文件夹已包含它运行所需的 SDK，日常开发无需重建旧包。
+
+## 提交修改
+
+- 说明平台、复现步骤、变更行为和测试命令。涉及窗口接管请验证草稿、输入、焦点和失败路径。涉及更新分发请同时测试旧版本与坏签名。
+- 修改 Auto 时直接运行上述测试。内置 SDK 是可独立分发的快照，修改其他历史目录不会自动更新这份副本。避免覆盖旧版证据。
+- 不要提交密钥、访问令牌、个人配置、构建目录或真实数据。示例和测试只使用合成数据。[安全说明](SECURITY.md)
+
+## 第三方来源
+
+原创代码使用 [MIT](LICENSE)。下列项目保留各自的版权和许可。
+
+- [Markdown-it 许可](integration/leaf/vendor/LICENSE) 和 [Chat 内的副本](chat/ui/vendor/markdown-it.LICENSE)。
+- [简账上游源码](assist/THIRD_PARTY.md) 与[原许可](assist/upstream/LICENSE)。
+- [拾页上游源码](pilot/THIRD_PARTY.md) 与[原许可](pilot/upstream/LICENSE)。
+- [Chat 运行时来源](chat/THIRD_PARTY.md)、[Tcl 许可](platforms/example/Tcl-LICENSE.txt)。制作自己的发行包时须随附实际依赖要求的许可和声明。

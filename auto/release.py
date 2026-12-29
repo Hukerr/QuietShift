@@ -1,0 +1,237 @@
+"""Create three exact allow-listed deliverables. Verify the shipped demo independently of the Node SDK."""
+import argparse
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from cryptography.hazmat.primitives.serialization import load_pem_public_key
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+from demo import ADAPTER, APP, RUNTIME
+from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
+
+
+VERSION = '1.0.0-rc.2'
+STEM = 'quietshift-auto-'+VERSION
+SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
+PROGRAM = '自动更新演示.exe'
+HOSTS = ('a6dd6793774a0c9699d10ddf7919e9cf0c4fb71fa19de061cedbf108794a1501',
+         '83babfff5a3a824ec20a2b00561fc9bf40ad1707018bd3a56f83cfebb762e758')
+PIN = {
+    **RUNTIME, PROGRAM: '44785b0682fc2d439e5bb13ae687cc9f2866be817c930671cec56fd45d6769f0',
+    'licenses/crates.txt': 'e8ae805e7f116025f301fd8150acacd4f5932fb3bd72e870aae6306c0467b4f6',
+}
+KIT_FILES = '.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs start.cjs workflow.yml'
+SOURCES = {
+    '': 'LICENSE .github/README.md',
+    'auto/': 'README.md VALIDATION.md demo.py deps.py release.py shortcut.py',
+    'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
+    'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
+    'auto/evidence/': 'note1.png note2.png success.json rollback.json pipeline.json',
+    'auto/tests/': 'auto.test.cjs notes.cjs other.cjs pipeline.cjs pipeline.py window.py exe.py',
+    'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
+    'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
+    'platforms/': 'example/paper.py tests/probe.py',
+    'dist/': RC+' '+ADAPTER+'.crate',
+}
+
+
+def exact(folder, expected):
+    items = set()
+    for file in folder.rglob('*'):
+        need(not file.is_symlink() and file.resolve() == file.absolute(), 'Unexpected link '+str(file))
+        if not file.is_dir():
+            items.add(file.relative_to(folder).as_posix())
+    need(items == set(expected), f'Unexpected files at {folder} {items ^ set(expected)}')
+
+
+def toolkit():
+    result = {name: read(KIT/name) for name in KIT_FILES.split()}
+    need(json.loads(result['package.json'])['version'] == VERSION, 'SDK version')
+    need(read(ROOT/'LICENSE') == result['LICENSE'], 'License')
+    for name, value in files().items():
+        result['sdk/'+name] = read(KIT/'sdk'/name)
+        need(value == result['sdk/'+name], name)
+    exact(KIT, result)
+    return result
+
+
+def sources(kit):
+    result = {'auto/quietshift-auto/'+k: v for k, v in kit.items()}
+    # The RC2 archive ships its own README and standalone release tool. All SDK files stay live.
+    metadata = {
+        '.github/README.md': '55d269ab75efeb986ca6cd740c8cbc3be803707899a3c011f9b066da33a3d64d',
+        'auto/release.py': '344ac6f62306cd500a10e6dd34b623d65ffdbc5fdc820a2dfcc359ced26c8d0a',
+    } if VERSION == '1.0.0-rc.2' else {}
+    for prefix, names in SOURCES.items():
+        for name in names.split():
+            key = prefix + name
+            if key in metadata:
+                result[key] = read(ROOT/'tools/frozen'/VERSION/(key+'.txt'))
+                need(sha(result[key]) == metadata[key], 'Changed release metadata ' + key)
+            else:
+                result[key] = read(ROOT/key)
+    need(sha(result['dist/'+ADAPTER+'.crate']) ==
+         'b283381d55c930933fc087254d00b6b0f34aaf9d79a1408138a66750c781636a', 'Adapter')
+    return result
+
+
+def portable(app, kit):
+    result = {k: read(app/k) for k in PIN}
+    for name, digest in PIN.items():
+        need(sha(result[name]) == digest, 'Pinned runtime '+name)
+    result['licenses/QuietShift.txt'] = kit['LICENSE']
+    result['run.cjs'] = read(HERE/'demo/run.cjs')
+    for k, v in kit.items():
+        if k.startswith('sdk/') or k in ('start.cjs', 'common.cjs', 'LICENSE'):
+            result['editor/'+k] = v
+    for k, v in result.items():
+        need(read(app/k) == v, k)
+    config = 'editor/quietshift.auto.json'
+    result[config] = read(app/config)
+    info = json.loads(result[config])
+    key = load_pem_public_key(info.pop('publicKey').encode())
+    need(isinstance(key, Ed25519PublicKey), 'Wrong signing key')
+    need(info == dict(format='quietshift/auto/1', id='app.quietshift.notes', kind='tauri',
+                      mode='standard', target='win32-x64', repository=None, url='https://demo.invalid/latest.qsu'),
+         'Wrong client')
+    groups = []
+    for number, (manifest, folder) in enumerate((('editor/base.qsu', 'editor/base.qsapp.blocks'),
+                                                 ('release/latest.qsu', 'release/blocks')), 1):
+        result[manifest] = raw = read(app/manifest)
+        key.verify(raw[:64], raw[64:])
+        magic, app_id, version, body = raw[64:].split(b'\n', 3)
+        serial = number*10**12 + 1
+        need((magic, app_id, version) == (b'quietshift/1', b'app.quietshift.notes', str(serial).encode()), 'Serial')
+        if number == 1:
+            result['editor/base.qsapp'] = read(app/'editor/base.qsapp')
+            need(body == result['editor/base.qsapp'], 'Base application')
+        doc = json.loads(body)
+        ((entry, file),) = doc.pop('entries')
+        need(doc == dict(format='quietshift/native/1', version=serial, origin=serial, framework='tauri',
+                         entry='notes.exe', os='win32', arch='x64') and entry == 'notes.exe', 'Launch policy')
+        chunks = []
+        group = {}
+        for size, digest in file['blocks']:
+            need(re.fullmatch('[0-9a-f]{64}', digest) and 0 < size <= 1048576, 'Block reference')
+            name = folder+'/'+digest+'.qsb'
+            result[name] = chunk = read(app/name)
+            need(sha(chunk) == digest and len(chunk) == size, name)
+            chunks.append(chunk)
+            group[digest] = size
+        exe = b''.join(chunks)
+        need(sha(exe) == file['sha256'] == HOSTS[number-1] and len(exe) == file['size'], 'Host image')
+        header = int.from_bytes(exe[60:64], 'little')
+        need(exe[:2] == b'MZ' and exe[header:header+6] == b'PE\0\0\x64\x86', 'Expected Windows x64')
+        groups.append(group)
+    exact(app, result)
+    common = sum(n for h, n in groups[1].items() if h in groups[0])
+    need(common == 273918 and sum(groups[1].values()) - common == 7326210, 'Incremental payload')
+    return result
+
+
+def receipt():
+    def load(name):
+        return json.loads(read(HERE/'evidence'/(name+'.json')))
+
+    def windows(r):
+        a, b = r['before'], r['after']
+        need(a['rect'] == b['rect'] and a['hwnd'] != b['hwnd'] and a['pid'] != b['pid'] and
+             all(x['active'] and x['focus'] and x['visible'] for x in (a, b)), 'Desktop state')
+        events = r['events']
+        need([e['at'] for e in events] == sorted(e['at'] for e in events), 'Event order')
+        return events
+
+    for name in ('success', 'rollback'):
+        r = load(name)
+        events = windows(r)
+        a, b, c = r['old'], r['handover'], r['final']
+        ok = name == 'success'
+        need(a['state'] == b['state'] and a['state']['end'] == len(a['state']['text']) == 25 and
+             c['state']['text'] == a['state']['text']+'好。' and c['state']['end'] == c['state']['start'] == 27,
+             'Editor contents')
+        need(a['version']=='1.0' and not a['extra'] and b['version']=='2.0' and b['extra'].startswith('25 字')
+             and c['version']==('2.0' if ok else '1.0') and all(x['focus'] and x['active'] for x in (a,b,c)),
+             'Actual feature')
+        need([e['release'] for e in events if 'release' in e] ==
+             ['queued','selected','activated' if ok else 'quarantined'], 'Trial decision')
+        phases = [e for e in events if 'phase' in e]
+        expect = ['idle','preparing','waiting','switching','observing']
+        if not ok:
+            expect.append('recovering')
+        need([e['phase'] for e in phases] == expect+['idle','closed'], 'Activity gate')
+        need(phases[0]['pid'] == r['before']['pid'] and phases[4]['pid'] == r['after']['pid'] and
+             phases[-2]['pid']==r['after' if ok else 'before']['pid'], 'Active process')
+    r = load('pipeline')
+    events = windows(r)
+    need([e['tag'] for e in events if e.get('status')=='published'] == ['v1.0.0','v2.0.0'], 'Releases')
+    need([e['pid'] for e in events if 'pid' in e] == [r[k]['pid'] for k in ('before','after','cold')], 'Processes')
+    need(r['typed']==r['restored'] and r['typed']['text'].endswith('风很轻。今晚出发。') and
+         r['cold']['version']=='2.0', 'Restart')
+    calls = r['calls']
+    index = next(i for i, q in enumerate(calls) if q['kind']=='corrupted')
+    need(any(e.get('error')=='Invalid bundle signature' for e in events)
+         and not any(q['kind']=='resource' for q in calls[:index+2])
+         and calls[index+1]['kind']=='manifest' and calls[index+1]['status']==200
+         and any(q['status']==304 for q in calls), 'Transport')
+    resources = [q['size'] for q in calls if q['kind']=='resource']
+    transfer, = [e['stats'] for e in events if 'stats' in e]
+    need(transfer['downloadedBytes'] == sum(resources) == 7326210 and transfer['requests']==len(resources)==16
+         and transfer['reusedBytes']==273918 and transfer['verifiedBytes']==7600128, 'HTTPS totals')
+    need([e['event'] for e in events if 'event' in e]==['queued','selected','activated','offline'], 'Cold boot')
+    print('PASS input, rollback and Git/HTTPS receipts')
+
+
+def archive(out, label, prefix, items, create):
+    dest = out/(STEM+'-'+label+'.zip')
+    if create:
+        with ZipFile(dest, 'x') as z:
+            for name, value in sorted(items.items()):
+                header = ZipInfo(prefix+'/'+name, (2026, 1, 1, 0, 0, 0))
+                header.create_system = 3
+                header.external_attr = 0o100644 << 16
+                z.writestr(header, value, compress_type=ZIP_DEFLATED, compresslevel=7)
+    with ZipFile(dest) as z:
+        need(z.namelist() == [prefix+'/'+name for name in sorted(items)], 'ZIP entries '+label)
+        for name, value in items.items():
+            need(z.read(prefix+'/'+name) == value, name)
+    print('PASS', label, len(items), 'files')
+    return dest.name
+
+
+def release(out, app, create):
+    out.mkdir(exist_ok=True, parents=True)
+    receipt()
+    kit = toolkit()
+    release_files = [('kit', KIT.name, kit), ('source', 'QuietShift', sources(kit)),
+                     ('win-x64', APP, portable(app, kit))]
+    with TemporaryDirectory(prefix='qs-release-', dir=out) as tmp:
+        check = Path(tmp) if create else out
+        names = [archive(check, label, prefix, items, create) for label, prefix, items in release_files]
+        sums = ''.join(sha(read(check/name))+'  '+name+'\n' for name in names).encode()
+        if create:
+            (check/SUMS).write_bytes(sums)
+            for name in names+[SUMS]:
+                dest = out/name
+                if dest.exists():
+                    need(read(dest) == read(check/name), 'Release exists with different bytes '+name)
+            for name in names+[SUMS]:
+                if not (out/name).exists():
+                    (check/name).rename(out/name)
+        need(read(out/SUMS)==sums, 'Checksum list')
+        print('PASS', SUMS)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('operation', choices=('archive','verify','inspect'))
+    parser.add_argument('--out', type=Path, default=DIST)
+    parser.add_argument('--app', type=Path, default=DIST/APP)
+    args = parser.parse_args()
+    if args.operation=='inspect':
+        receipt()
+        print('PASS signed application',len(portable(args.app.resolve(),toolkit())))
+    else:
+        release(args.out.resolve(),args.app.resolve(),args.operation=='archive')

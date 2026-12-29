@@ -1,0 +1,76 @@
+"""Prepare the offline SDK. Adapt local imports and create runtime-only package metadata from the pinned RC1."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import posixpath
+import re
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+KIT = HERE/'quietshift-auto'
+SDK = KIT/'sdk'
+DIST = ROOT/'dist'
+RC = 'quietshift-rc-1.0.0-rc.1.tgz'
+PIN = '9142db25c33350735390ce3904ebfdce707f32e726c7a29d88f62ce04dfc9e58'
+BRIDGES = ('project.cjs', 'reader.js', 'support.cjs', 'engine/studio/common.cjs')
+
+
+def need(value, why):
+    if not value:
+        raise ValueError(why)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def read(file):
+    need(file.is_file() and file.stat().st_nlink == 1 and file.resolve() == file.absolute(), str(file))
+    return file.read_bytes()
+
+
+def files():
+    archive = DIST/RC
+    need(sha(read(archive)) == PIN, RC)
+    result = {}
+    with tarfile.open(archive) as tgz:
+        for row in tgz:
+            key = row.name.removeprefix('package/')
+            if key not in BRIDGES and not key.startswith('node_modules/'):
+                continue
+            name = key.removeprefix('node_modules/')
+            if (name.endswith(('.d.ts', '.md', '/bin.cjs', '/cli.cjs', '/release.cjs', 'py.typed'))
+                    or '/templates/' in name and not name.endswith('hooks.js')):
+                continue
+            raw = tgz.extractfile(row).read()
+            if name.endswith('/package.json'):
+                info = json.loads(raw)
+                info = {k: info[k] for k in ('name', 'version', 'main', 'engines')}
+                raw = (json.dumps(dict(info, private=True, license='MIT'), indent=2)+'\n').encode()
+            if key.endswith('.cjs'):
+                def local(match):
+                    target = posixpath.relpath(match[2], posixpath.dirname(name) or '.')
+                    return match[1] + (target if target.startswith('.') else './'+target) + "')"
+                raw = re.sub(r"(require(?:\.resolve)?\(')(quietshift[^']*)'\)", local, raw.decode()).encode()
+            result[name] = raw
+    return result
+
+
+def prepare():
+    deps = files()
+    for name, raw in deps.items():
+        out = SDK/name
+        if os.path.lexists(out):
+            need(read(out) == raw, 'Changed SDK file '+name)
+        else:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            need(out.parent.resolve() == out.parent, 'Linked directory')
+            with out.open('xb') as f:
+                f.write(raw)
+    print('PASS pinned offline dependencies', len(deps))
+
+
+if __name__ == '__main__':
+    prepare()

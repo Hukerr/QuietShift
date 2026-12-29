@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>晴笺 · QuietShift</title>
+  <link rel="stylesheet" href="note.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#12675e"/>
+          <circle cx="23" cy="11" r="4.1" fill="#ffe39e"/>
+          <path d="M7 18q5-5 11 0t11 0M7 23.5q5-5 11 0t11 0" stroke="#fffdef" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <b>晴笺</b><span id="version">v1.0</span>
+      </div>
+      <span class="meta">QuietShift <i></i> 自动更新体验</span>
+    </header>
+    <section class="cover">
+      <div class="message" role="status" aria-live="polite">
+        <h1 id="headline">写几个字，等它自己更新</h1>
+        <div id="help">不用点任何按钮，也不用保存。</div>
+      </div>
+    </section>
+    <article>
+      <div class="label">
+        <label for="note">
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l4 4m-2-6 4 4-12 12-5 1 1-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
+          我的便笺
+        </label>
+        <output id="extra"></output>
+      </div>
+      <textarea id="note" maxlength="32000" spellcheck="false" autocomplete="off" placeholder="在这里随便写点什么…">周末去看海，记得带上相机。</textarea>
+    </article>
+    <footer>
+      <div id="stage"><i></i><span id="status">等待开发者发布新版</span></div>
+      <span class="privacy">体验草稿，关闭后清空</span>
+    </footer>
+  </main>
+  <script src="edition.js"></script>
+  <script src="note.js"></script>
+</body>
+</html>
