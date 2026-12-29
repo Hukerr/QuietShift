@@ -52,6 +52,18 @@ node quietshift-auto bundle v1.0.0 ../my-app
 - 工作流监听 `release.published`，忽略草稿和预发布。只推 Git 标签、编辑已有 Release 或替换附件都不会更新。用仓库默认 `GITHUB_TOKEN` 触发的发布通常不会触发另一个工作流。此类流水线应将签发并入原任务，或使用有权触发事件的 GitHub App 令牌。详见 [GitHub 事件规则](https://docs.github.com/actions/using-workflows/triggering-a-workflow)。
 - 更新分支保留历史资源块。GitHub Raw 有缓存和用量限制。大型程序、频繁发版或多目标分发建议使用自己的 HTTPS 服务。
 
+## 报错时，自己决定是否公开
+
+Auto RC3 的启动器会把失败阶段、错误码、版本、回退结果和排查建议写入应用私有目录的 `diagnostics/`，最多保留 60 条。诊断器不会记录或发送原始异常、截图、连接地址、用户输入或密钥。需要继续定位业务崩溃时，请查看宿主自己的日志。
+
+- **只在本机**。直接关闭窗口或选「仅保留本地」。相同故障在当前保留记录中 24 小时内只自动提醒一次。设置 `QUIETSHIFT_NO_PROMPT=1` 关闭弹窗。
+- **愿意反馈**。先看预览。按钮「发送本次报告」使用本机已登录的 `gh` 在 [Hukerr/QuietShift](https://github.com/Hukerr/QuietShift/issues) 创建一条公开 Issue。点网页选项会把摘要放入 GitHub 预填地址，由你最终提交。无需共享令牌。发送失败不会自动重试。
+- **现在试试**。运行 `node quietshift-auto preview`。这是纯演示，不写日志、不联网。Windows 也可双击同目录的「报错弹窗演示.cmd」。
+- **之后再看**。在项目根目录执行 `node quietshift-auto logs` 查看路径、编号和最近错误，执行 `node quietshift-auto report` 重新确认。已安装软件可在安装目录执行 `node start.cjs logs` 或 `node start.cjs report`。命令末尾可指定一条日志编号。
+- **老项目**。保留原公钥、签名私钥和配置，替换整个工具目录，重新打包一次并走可信安装渠道升级启动器。仅发应用更新不会更换旧启动器。
+
+Windows 需要系统 PowerShell 和 WPF，Linux 图形环境需要 zenity，macOS 使用系统对话框。CI 或无可用窗口时仅查看本地记录。自管 Node 启动器可通过 `openAuto` 的 `prompt: false` 和 `onDiagnostic({file, record})` 控制弹窗和接收记录。
+
 ## 现有发布流水线或其他托管平台
 
 首次就使用自己的地址，替换步骤 1 的仓库参数。例如 `node quietshift-auto init https://updates.example.org/editor/latest.qsu --kind python --entry main.py`。不生成 GitHub 工作流。把下列命令加入原有发布任务，版本来自该任务，签名私钥从 CI 的受保护环境变量 `QUIETSHIFT_SIGNING_KEY` 读取。

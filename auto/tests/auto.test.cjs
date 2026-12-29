@@ -21,7 +21,7 @@ function fixture(t, kind='python') {
   fs.mkdirSync(root);
   const dir = path.join(root,'quietshift-auto');
   fs.cpSync(lib,dir,{recursive:true});
-  const env = {...process.env, HOME:d, USERPROFILE:d, GIT_CONFIG_NOSYSTEM:'1', GIT_CONFIG_GLOBAL:path.join(d,'no-config'),
+  const env = {...process.env, HOME:d, USERPROFILE:d, LOCALAPPDATA:d, QUIETSHIFT_NO_PROMPT:'1', GIT_CONFIG_NOSYSTEM:'1', GIT_CONFIG_GLOBAL:path.join(d,'no-config'),
     GIT_TERMINAL_PROMPT:'0', GIT_ALLOW_PROTOCOL:'file', GIT_AUTHOR_NAME:'Test',GIT_AUTHOR_EMAIL:'user@example.org',
     GIT_COMMITTER_NAME:'Test',GIT_COMMITTER_EMAIL:'user@example.org'};
   delete env.QUIETSHIFT_SIGNING_KEY;

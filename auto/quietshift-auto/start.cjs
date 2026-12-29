@@ -1,11 +1,10 @@
 'use strict';
 const fs = require('node:fs');
-const os = require('node:os');
+const diagnostics = require('./diagnostics/index.cjs');
 const path = require('node:path');
-const {must,settings,data,verified,sdk,directory,sha,wire} = require('./common.cjs');
+const {must,settings,data,verified,sdk,directory,wire} = require('./common.cjs');
 
-function readBase(root) {
-  const config = settings(root);
+function readBase(root, config=settings(root)) {
   const baseFile = path.join(root,'base.qsapp');
   const raw = data(path.join(root,'base.qsu'),16777216);
   const {version,body,tag} = verified(raw,config,baseFile+'.blocks');
@@ -14,13 +13,24 @@ function readBase(root) {
 }
 
 async function openAuto(root, options={}) {
-  root = fs.realpathSync.native(root);
-  const {config,baseFile,version} = readBase(root);
-  const {kind,mode,id,publicKey,target} = config;
-  const local = process.env.LOCALAPPDATA || path.join(os.homedir(),'.local','share');
-  const home = directory(path.resolve(options.home || path.join(local,'QuietShift','Auto',
-    'app-'+id+'-'+sha(publicKey+target).slice(0,12))));
-  const {onError=()=>{},onPhase,onRelease,onProgress,onHost,tasks,checkInterval=900000,
+  const session = diagnostics.begin(root,options);
+  try {
+    const app = await launch(fs.realpathSync.native(root),options,session);
+    return session.attach(app);
+  } catch(error) {
+    session.log.error(error,'startup');
+    throw error;
+  }
+}
+
+async function launch(root, options, session) {
+  const config = settings(root);
+  session.log.step('base');
+  const {baseFile,version} = readBase(root,config);
+  const {kind,mode,id,publicKey} = config;
+  session.log.step('configuration');
+  const home = directory(session.home);
+  const {onHost,tasks,checkInterval=900000,
     quietMs=800,idleTime=1100,observeMs=2500,initial=null} = options;
   must(Number.isInteger(checkInterval) && checkInterval>=100, '请使用有效的自动检查间隔。');
   // Test and offline distributors may supply an absolute path via trusted launcher code.
@@ -28,8 +38,9 @@ async function openAuto(root, options={}) {
   const updateUrl = options.source ?? config.url;
   must(wire.sourceKind(updateUrl)==='https'||path.isAbsolute(updateUrl),'请使用 HTTPS 或本地绝对路径。');
   const args = {appId:id,cacheDir:path.join(home,'cache'),updateUrl,baseFile,version,
-    publicKey,checkInterval,quietMs,idleTime,observeMs,tasks,onError,onPhase,onRelease,onProgress,
+    publicKey,checkInterval,quietMs,idleTime,observeMs,tasks,...session.callbacks(),
     initial:mode==='assist'?{state:{folder:directory(path.join(home,'data'))},bounds:null}:initial};
+  session.log.step('runtime');
   const engine = require(sdk(kind));
   let runtime;
   if (kind!=='tauri') {
@@ -37,12 +48,20 @@ async function openAuto(root, options={}) {
     const binary = name+(process.platform==='win32'?'.exe':'');
     runtime = fs.realpathSync.native(options.runtime || path.join(root,name,binary));
   }
+  session.log.step('startup');
   if (kind==='electron') return new engine.QuietShift({...args,electron:runtime}).start();
   return engine.openNative({...args,frameworks:[kind],python:runtime,onHost});
 }
 
 if (require.main===module) {
-  openAuto(__dirname,{runtime:process.argv[2],onError:e=>console.error('QuietShift',e.message)})
-    .catch(e=>{ console.error('无法启动应用',e.message); process.exitCode=1; });
+  const args=process.argv.slice(2);
+  if (['logs','report','preview'].includes(args[0])) {
+    diagnostics.command(__dirname,args).then(result=>console.log(JSON.stringify(result,null,2)),
+      e=>{console.error(e.message);process.exitCode=1;});
+  } else {
+    openAuto(__dirname,{runtime:args[0],onDiagnostic:({record,file})=>{
+      console.error('QuietShift',record.stage,record.summary,file||'无法保存诊断日志');
+    }}).catch(()=>{process.exitCode=1;});
+  }
 }
 module.exports = {openAuto,readBase};

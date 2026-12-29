@@ -29,7 +29,7 @@ function cmd(...args) {
 const git = (...args)=>execute(project,'git',args).toString().trim();
 const get = (...args)=>execute(origin,'git',args);
 const probe = (pid,...args)=>JSON.parse(execute(work,python,['-B','-X','utf8',path.join(__dirname,'window.py'),String(pid),...args]))[0];
-const events=[], calls=[];
+const events=[], calls=[], faults=[];
 const start = performance.now(), time=()=>Math.round(performance.now()-start);
 
 function publish(edition) {
@@ -97,7 +97,8 @@ async function main() {
   assert.equal(addr.host,'raw.githubusercontent.com');
   const source='https://127.0.0.1:'+tls.address().port+addr.pathname;
   const {openAuto} = require(path.join(install,'start.cjs'));
-  const startApp=()=>openAuto(install,{home,source,checkInterval:300,observeMs:1000,
+  const startApp=()=>openAuto(install,{home,source,checkInterval:300,observeMs:1000,prompt:false,
+    onDiagnostic:info=>faults.push(info),
     onRelease:e=>events.push({at:time(),event:e.type}),
     onError:e=>events.push({at:time(),error:e.message}),
     onHost:e=>events.push({at:time(),pid:e.pid,serial:e.version}),
@@ -114,6 +115,11 @@ async function main() {
     feed=publish(2);
     await until(()=>events.some(e=>e.error==='Invalid bundle signature'));
     assert.equal(app.status().pid,first);
+    assert.equal(faults[0].record.reason,'SIGNATURE');
+    assert.equal(faults[0].record.where,'verify');
+    assert.equal(faults[0].record.to,null);
+    assert(!String(read(faults[0].file)).includes('风很轻'));
+    assert(!String(read(faults[0].file)).includes('127.0.0.1'));
     assert(!calls.some(q=>q.kind==='resource'));
     assert.equal(events.filter(e=>e.pid).length,1);
     probe(first,'type','今晚出发。');
@@ -142,6 +148,9 @@ async function main() {
     assert.equal(cold.result.version,'2.0');
     assert(probe(cold.pid).active);
     await until(()=>app.status().channel.failures>0);
+    assert.equal(faults.at(-1).record.reason,'NETWORK');
+    assert.equal(faults.at(-1).record.from,'v2.0.0');
+    assert(!String(read(faults.at(-1).file)).includes('今晚出发'));
     await app.close();
     const report={events,calls,before,after,typed,restored:next.result.state,cold:{pid:cold.pid,version:cold.result.version}};
     fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');

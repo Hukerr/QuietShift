@@ -7,7 +7,7 @@
 在仓库根目录使用 Git 和 Node.js 24.5+ 执行。以下命令使用源码和临时目录，不依赖已有的 `dist/` 或 npm 安装。
 
 ```sh
-node --test auto/tests/auto.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 node --test tests/node.test.cjs
 node examples/stream.mjs
 ```
@@ -21,6 +21,8 @@ python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs 
 ```
 
 组件 SDK 的 Python 测试需要 `cryptography>=42`。若要在独立的工作副本内构建 0.2.0 安装包，请准备 npm、pip 和 setuptools 70.1+，再执行 `python -B -X utf8 tools/check.py`。此命令会写入本地 `dist/`。
+
+Windows 的 `python -B -X utf8 auto/tests/prompt.py` 在独立桌面测试真实选择窗口。它替换所有发帖和打开网页的动作，不会向 GitHub 发送报告。
 
 ## 找到对应代码
 
@@ -37,7 +39,7 @@ python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs 
 
 各阶段的 `VALIDATION.md` 记录当时的机器、输入和测试结果。源码仓库不包含历史 `dist/`、安装器、运行时或模型权重。旧脚本中涉及特定归档、上游运行时、离线编译缓存的命令需要另行准备这些输入。Auto 文件夹已包含它运行所需的 SDK，日常开发无需重建旧包。
 
-公开仓库已修正 Windows 临时目录使用 8.3 短路径时的签发问题。若核验或复建修正前的 RC2 便携包，`auto/release.py` 会从 `--out` 或 `dist/` 中读取 SHA-256 固定的原始 `quietshift-auto-1.0.0-rc.2-source.zip`，以匹配当时发布的四份脚本。新接入请使用仓库里的 `auto/quietshift-auto/`。
+公开仓库已修正 Windows 临时目录使用 8.3 短路径时的签发问题。用 `auto/release.py verify --app 原RC2目录` 可以验证保留的 RC2 便携包和三个原始 ZIP。核验会比对固定的 SHA-256 以及原版工具包中的每个安装文件。新接入请使用仓库里的 `auto/quietshift-auto/`。
 
 ## 提交修改
 

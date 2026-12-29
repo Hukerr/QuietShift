@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const {setTimeout: delay} = require('node:timers/promises');
 const [folder,python,output,mode='success'] = process.argv.slice(2);
+// This test deliberately kills the trial and checks the restored foreground.
+process.env.QUIETSHIFT_NO_PROMPT='1';
 const {run} = require(path.resolve(folder,'run.cjs'));
 
 function inspect(pid,...args) {
@@ -72,6 +74,13 @@ async function test() {
       assert.equal(app.status().pid,first);
       await delay(900);
       assert.equal(events.filter(e=>e.host).length,2);
+      const fault=events.find(e=>e.diagnostic)?.diagnostic;
+      assert.equal(fault?.reason,'HOST_LOST');
+      assert.equal(fault.where,'health');
+      assert.equal(fault.from,'v1.0.0');
+      assert.equal(fault.to,'v2.0.0');
+      assert.equal(fault.outcome,'restored');
+      assert(!JSON.stringify(fault).includes(note));
     } else {
       await until(()=>events.some(e=>e.release==='activated'));
       await until(async()=> (await capture()).status.includes('更新完成'));

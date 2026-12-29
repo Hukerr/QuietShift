@@ -16,6 +16,9 @@ function origin(root) {
 }
 
 async function cli(argv) {
+  if (['logs','report','preview'].includes(argv[0])) {
+    return require('./diagnostics/index.cjs').command(process.cwd(),argv);
+  }
   const {values:opts,positionals:[cmd,a,b,...extra]} = parseArgs({
     args:argv,allowPositionals:true,
     options:{kind:{type:'string'},entry:{type:'string'},id:{type:'string'},
@@ -36,5 +39,13 @@ if (require.main===module) cli(process.argv.slice(2)).then(result=>{
 },error=>{
   console.error(error.message);
   process.exitCode=1;
+  if (['init','bundle','release'].includes(process.argv[2]) && !process.env.CI && !process.env.GITHUB_ACTIONS) {
+    try {
+      const {log}=require('./diagnostics/index.cjs').begin(process.cwd(),{});
+      log.step(process.argv[2]);
+      const entry=log.error(error,'command');
+      if (entry?.file) console.error('QuietShift',entry.file);
+    } catch { /* Keep the original CLI failure. */ }
+  }
 });
 module.exports = {setup,release,bundle,readBase,openAuto,releaseTag,serial};

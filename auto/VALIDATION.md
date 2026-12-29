@@ -1,4 +1,14 @@
-# QuietShift Auto RC2 验证记录
+# QuietShift Auto 验证记录
+
+## RC3 · 本地诊断与按次反馈
+
+`node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs` 覆盖三种框架打包、本机发布、损坏的首包、缺失的解释器、初始化或签发错误、手动检查、日志保留和重复抑制。隐私测试把敏感测试串放进路径、异常、附加字段和回调，用固定的公开字段重建 GitHub 正文，核对预览与提交内容一致。提交失败、收据异常和取消都不产生第二次请求。
+
+Windows 可运行 `python -B -X utf8 auto/tests/prompt.py`。测试在独立 Win32 桌面打开真实 WPF 弹窗，使用伪造的应用内容触发启动校验失败。Esc 取消，重新启动不重复提示。关闭和直接回车的外发次数均为 0，确认发送只触发一次模拟 POST，网页方式只触发一次模拟打开操作。外部动作均由测试函数代替，未在真实仓库发帖。未实测 macOS 或 Linux 桌面弹窗。可用 `node auto/quietshift-auto preview` 在本机安全试用。
+
+复测了下文的 HTTPS 故障和试运行崩溃。验签失败时记录 `SIGNATURE`，不采信候选版本。客户端在网络恢复后能完成更新，离线重启保留新版。试运行时终止 2.0，日志记录 `HOST_LOST`、`health` 和 `restored`，原窗口的 27 个字仍在，诊断中未包含便笺文本。图示为[合成故障的 Windows 报告预览](evidence/diagnostics.png)。
+
+## RC2 · 原始桌面交接记录
 
 测的是同一款正在使用的应用，开发者发布后，用户是否能在原位置接着写。未使用外部 GitHub 账号或真实用户数据。下列耗时来自本机单次测试，无法推算公网发布时间。
 
@@ -28,11 +38,11 @@
 在源码包的 QuietShift 目录执行。开发工具可脱离项目安装，无 npm 依赖。源代码检查和打包使用 Python 3.11+ 及 cryptography。
 
 ```sh
-node --test auto/tests/auto.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建发行包。
+使用 RC3 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC3 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

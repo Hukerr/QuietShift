@@ -50,9 +50,15 @@ node examples/quickstart/run.cjs
 
 **适用条件**是你能修改应用入口、定义哪些状态需要保留，并允许两个版本短暂并存。切换时进程会改变，可能有短暂焦点或输入停顿。任意 EXE、进程内存、未提交的数据库事务和系统运行时无法自动迁移。涉及单实例、托盘、长任务或 SQLite 时，请先看[接入边界](docs/frameworks.md)。
 
+## 遇到更新错误
+
+先写入**本机日志**。弹窗展示原因、排查建议和准备公开的摘要。选择「仅保留本地」或关窗不会发送。只有你确认后，才会使用你的 GitHub 账号向 [Hukerr/QuietShift](https://github.com/Hukerr/QuietShift/issues) 报告这一次错误。可直接用已登录的 `gh` 发送，也可在浏览器里编辑后提交。
+
+运行 `node auto/quietshift-auto preview` 可安全试用弹窗，不会发帖。[查看日志、稍后反馈和隐私说明](docs/diagnostics.md)
+
 ## 项目状态与入口
 
-当前推荐使用 **QuietShift Auto 1.0.0-rc.2**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前推荐使用 **QuietShift Auto 1.0.0-rc.3**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

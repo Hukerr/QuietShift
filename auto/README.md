@@ -1,6 +1,6 @@
 # QuietShift Auto
 
-**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.2 的默认用法。
+**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.3 的默认用法。
 
 ## 想看看效果
 
@@ -25,6 +25,10 @@ node quietshift-auto init
 之后，开发者在 GitHub 点 **Publish release** 发布 `v1.0.1` 等正式版。工作流把签好的更新写到独立分支。客户端启动时自动检查，运行中默认每 15 分钟再查一次。检查时间和网络缓存都会影响实际到达时间。
 
 无需注册 QuietShift 服务，无需上传到 Studio。需要分组灰度、健康投票等能力时仍可单独使用已有的 Studio 方案。
+
+## 遇到报错
+
+失败会先写到本地。你可以关闭弹窗，或核对摘要后选择发送到 [Hukerr/QuietShift Issues](https://github.com/Hukerr/QuietShift/issues)。双击[报错弹窗演示](quietshift-auto/报错弹窗演示.cmd)可安全试用，不会发帖。详见[日志和反馈](../docs/diagnostics.md)。
 
 ## 范围与许可
 

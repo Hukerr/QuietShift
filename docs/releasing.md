@@ -49,7 +49,7 @@ node quietshift-auto release v1.0.1 ../notes-feed
 
 ## 发布完成却没更新
 
-按下面的顺序排查。优先在一台测试机上复现。
+先在安装目录运行 `node start.cjs logs`，查看阶段和回退结果。需要反馈时，`node start.cjs report` 会先显示预览，关闭不会发送。详见[错误日志与公开反馈](diagnostics.md)。优先在一台测试机上复现。
 
 | 现象 | 检查方法 |
 | --- | --- |

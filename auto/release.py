@@ -14,7 +14,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0-rc.2'
+VERSION = '1.0.0-rc.3'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -24,14 +24,17 @@ PIN = {
     **RUNTIME, PROGRAM: '44785b0682fc2d439e5bb13ae687cc9f2866be817c930671cec56fd45d6769f0',
     'licenses/crates.txt': 'e8ae805e7f116025f301fd8150acacd4f5932fb3bd72e870aae6306c0467b4f6',
 }
-KIT_FILES = '.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs start.cjs workflow.yml'
+DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'.split()
+KIT_FILES = '.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs start.cjs workflow.yml 报错弹窗演示.cmd'
 SOURCES = {
-    '': 'LICENSE .github/README.md',
+    '': 'LICENSE README.md SECURITY.md CONTRIBUTING.md',
+    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md',
+    'examples/quickstart/': 'README.md run.cjs main.py edition.py v2/edition.py',
     'auto/': 'README.md VALIDATION.md demo.py deps.py release.py shortcut.py',
     'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
     'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
-    'auto/evidence/': 'note1.png note2.png success.json rollback.json pipeline.json',
-    'auto/tests/': 'auto.test.cjs notes.cjs other.cjs pipeline.cjs pipeline.py window.py exe.py',
+    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json',
+    'auto/tests/': 'auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs pipeline.py window.py exe.py',
     'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
     'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
     'platforms/': 'example/paper.py tests/probe.py',
@@ -52,6 +55,8 @@ def toolkit():
     result = {name: read(KIT/name) for name in KIT_FILES.split()}
     need(json.loads(result['package.json'])['version'] == VERSION, 'SDK version')
     need(read(ROOT/'LICENSE') == result['LICENSE'], 'License')
+    for name in DIAGNOSTICS:
+        result['diagnostics/'+name] = read(KIT/'diagnostics'/name)
     for name, value in files().items():
         result['sdk/'+name] = read(KIT/'sdk'/name)
         need(value == result['sdk/'+name], name)
@@ -61,19 +66,9 @@ def toolkit():
 
 def sources(kit):
     result = {'auto/quietshift-auto/'+k: v for k, v in kit.items()}
-    # The source ZIP ships its original homepage and a standalone release tool.
-    metadata = {
-        '.github/README.md': '55d269ab75efeb986ca6cd740c8cbc3be803707899a3c011f9b066da33a3d64d',
-        'auto/release.py': '344ac6f62306cd500a10e6dd34b623d65ffdbc5fdc820a2dfcc359ced26c8d0a',
-    } if VERSION == '1.0.0-rc.2' else {}
     for prefix, names in SOURCES.items():
         for name in names.split():
-            key = prefix + name
-            if key in metadata:
-                result[key] = read(ROOT/'tools/frozen'/VERSION/(key+'.txt'))
-                need(sha(result[key]) == metadata[key], 'Changed release metadata ' + key)
-            else:
-                result[key] = read(ROOT/key)
+            result[prefix+name] = read(ROOT/prefix/name)
     need(sha(result['dist/'+ADAPTER+'.crate']) ==
          'b283381d55c930933fc087254d00b6b0f34aaf9d79a1408138a66750c781636a', 'Adapter')
     return result
@@ -81,7 +76,7 @@ def sources(kit):
 
 def original_rc2(runner):
     # Identify the exact pre-GitHub demo, never other changes to run.cjs.
-    return VERSION == '1.0.0-rc.2' and sha(runner) == (
+    return sha(runner) == (
         'a1646c125e991d602ea4f921e02080c4fb2b47b1e912fc7cb4adf7b1535e8c54')
 
 
@@ -93,7 +88,7 @@ def portable(app, kit):
     runner = read(app/'run.cjs')
     result['run.cjs'] = runner if original_rc2(runner) else read(HERE/'demo/run.cjs')
     for k, v in kit.items():
-        if k.startswith('sdk/') or k in ('start.cjs', 'common.cjs', 'LICENSE'):
+        if k.startswith(('sdk/', 'diagnostics/')) or k in ('start.cjs', 'common.cjs', 'LICENSE'):
             result['editor/'+k] = v
     for k, v in result.items():
         need(read(app/k) == v, k)
@@ -209,23 +204,40 @@ def archive(out, label, prefix, items, create):
     return dest.name
 
 
+def verify_rc2(out, app):
+    # Old installers remain verifiable without repackaging today's runtime as RC2.
+    # The exact archived toolkit is the source of truth for their launcher files.
+    stem = 'quietshift-auto-1.0.0-rc.2'
+    hashes = {
+        'kit': '9497786ab0dffaeb49497263fe65cc45893c1476c9dd1f10550028db7bbf39b3',
+        'source': '8cb0979944b041e1754620e96d2bf30f57de09ab8c27bbdf2a5dc25996f7ce47',
+        'win-x64': '043d8a70c64a1f067cbbbdd09494d66d4047bd0f851d6106a0e9006c4c803138',
+    }
+    sums = ''
+    for label, digest in hashes.items():
+        name = f'{stem}-{label}.zip'
+        need(sha(read(out/name)) == digest, 'Original RC2 '+name)
+        sums += digest+'  '+name+'\n'
+    need(read(out/'SHA256SUMS-auto-1.0.0-rc.2.txt') == sums.encode(), 'RC2 checksum list')
+    with ZipFile(BytesIO(read(out/(stem+'-kit.zip')))) as z:
+        kit = {k.removeprefix('quietshift-auto/'): z.read(k) for k in z.namelist()}
+    items = portable(app, kit)
+    with ZipFile(out/(stem+'-win-x64.zip')) as z:
+        need(set(z.namelist()) == {APP+'/'+k for k in items}, 'RC2 installed file list')
+        for k, value in items.items():
+            need(z.read(APP+'/'+k) == value, 'RC2 installed file '+k)
+    print('PASS original RC2 kit, source, Windows ZIP and installation')
+
+
 def release(out, app, create):
     out.mkdir(exist_ok=True, parents=True)
     receipt()
+    if original_rc2(read(app/'run.cjs')):
+        need(not create, 'Use a fresh demo build to archive a new version')
+        return verify_rc2(out, app)
     kit = toolkit()
     source = sources(kit)
     demo = portable(app, kit)
-    if original_rc2(demo['run.cjs']):
-        # Four files now resolve short TEMP paths. Only the already-shipped
-        # demo may use their old bytes, from the independently pinned ZIP.
-        old = STEM+'-source.zip'
-        blob = read(out/old if (out/old).exists() else DIST/old)
-        need(sha(blob) == '8cb0979944b041e1754620e96d2bf30f57de09ab8c27bbdf2a5dc25996f7ce47',
-             'Expected original RC2 source ZIP')
-        with ZipFile(BytesIO(blob)) as z:
-            for name in ('quietshift-auto/github.cjs', 'demo/run.cjs', 'tests/auto.test.cjs', 'tests/other.cjs'):
-                source['auto/'+name] = z.read('QuietShift/auto/'+name)
-            kit['github.cjs'] = source['auto/quietshift-auto/github.cjs']
     release_files = [('kit', KIT.name, kit), ('source', 'QuietShift', source),
                      ('win-x64', APP, demo)]
     with TemporaryDirectory(prefix='qs-release-', dir=out) as tmp:
@@ -253,6 +265,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.operation=='inspect':
         receipt()
-        print('PASS signed application',len(portable(args.app.resolve(),toolkit())))
+        if original_rc2(read(args.app/'run.cjs')):
+            verify_rc2(args.out.resolve(), args.app.resolve())
+        else:
+            print('PASS signed application',len(portable(args.app.resolve(),toolkit())))
     else:
         release(args.out.resolve(),args.app.resolve(),args.operation=='archive')

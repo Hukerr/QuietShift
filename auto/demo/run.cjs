@@ -34,6 +34,7 @@ async function run({observe=()=>{},publishAfter=7000}={}) {
     await fs.copyFile(path.join(editor,'base.qsu'),source);
     app = await openAuto(editor,{
       source,home:path.join(work,'user'),checkInterval:350,quietMs:900,idleTime:1100,observeMs:1400,
+      onDiagnostic:({record})=>observe({diagnostic:record}),
       onError:error,
       onHost:host=>observe({host}),
       onProgress:stats=>{ if (stats.phase==='verified') observe({stats}); },
