@@ -66,7 +66,7 @@ async function openNative(options) {
     transfer = event;
     return onProgress?.(event);
   } });
-  channel = await openReleaseChannel({
+  channel = await (options.openAppChannel ?? openReleaseChannel)({
     id, source, publicKey, cacheDir, intervalMs: checkInterval, quietMs, timeoutMs, onError: report, onRelease,
     stageRelease(bytes, ctx) {
       permitted(bytes, ctx.version);

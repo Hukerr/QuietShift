@@ -57,6 +57,8 @@ node quietshift-auto init
 node quietshift-auto init --kind tauri --entry app.exe
 ```
 
+想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。默认关闭。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
+
 检查终端返回的 `id`、`target` 和 `url` 是否正确。Python 和 Tauri 按初始化机器的平台和架构确定目标。工具会创建以下内容。
 
 | 位置 | 你要做什么 |

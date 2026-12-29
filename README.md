@@ -42,6 +42,12 @@ node examples/quickstart/run.cjs
 
 **以后照常发版**。在自己的 GitHub 仓库发布 `v1.0.1` 这样的正式 Release。工作流把签名清单和资源块写到独立的 `quietshift-updates` 分支。默认客户端启动时检查，运行中每 15 分钟检查一次，实际到达时间还受网络和缓存影响。
 
+## 应用不发版时，QuietShift 也能更新吗
+
+**可以，由开发者一次性开启。** 已有标准 Auto 项目先换成 RC4 或更新的工具目录，在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。之后用户的应用版本可以保持不变。兼容的 SDK 正式版会独立验签，更新检查逻辑运行中接手，完整宿主在下次自然启动时使用新版。默认关闭。
+
+[标准项目的迁移步骤与版本锁定](docs/sdk-updates.md) · [WinDeck、AirPane 等 Rust / Go 更新器](auto/native/README.md) · [维护者如何签发 SDK](auto/maintainer/README.md)
+
 ## 它怎么保住用户正在做的事
 
 - 启动器在后台验签，复用已有资源，提前启动隐藏的新窗口。用户仍可在原窗口继续工作。
@@ -58,7 +64,7 @@ node examples/quickstart/run.cjs
 
 ## 项目状态与入口
 
-当前推荐使用 **QuietShift Auto 1.0.0-rc.3**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前候选版为 **QuietShift Auto 1.0.0-rc.4**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

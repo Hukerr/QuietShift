@@ -42,7 +42,7 @@ class QuietShift {
     const report = error => {
       try { Promise.resolve(onError(error)).catch(() => {}); } catch { /* observer */ }
     };
-    this.#channel = await openReleaseChannel({
+    this.#channel = await (this.#options.openAppChannel ?? openReleaseChannel)({
       id, source, publicKey: key(publicKey), cacheDir,
       stageRelease: createTransfer({ baseFile, report, onProgress: progress => {
         this.#transfer = progress;

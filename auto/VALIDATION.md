@@ -1,5 +1,28 @@
 # QuietShift Auto 验证记录
 
+## RC4 · 应用和 SDK 各自更新
+
+[查看双通道实测记录](evidence/sdk.json)。实测使用测试密钥签发模拟后续版本，版本号仅用于测试。两个源通过本机 HTTPS 提供，窗口运行在独立的 Windows 桌面。SDK 测试包在执行应用检查时写入版本，记录中的 `witness` 来自实际执行的模块。
+
+| 测试 | 观察结果 |
+| --- | --- |
+| 应用保持 v1.0.0 | 篡改 SDK 签名被拒绝。1.0.1 接手，1.0.2 健康检查失败，1.0.3 接手。应用清单摘要保持不变，未请求业务资源。进程 66452、窗口 72159152、焦点和 20 字草稿未变 |
+| 两条通道同时更新 | 应用 v2.0.0 试运行时，SDK 1.0.4 等待。应用确认后才切换 SDK，新进程 62868 恢复相同草稿 |
+| SDK 能检查更新但完整启动失败 | SDK 1.0.5 热切换后，关闭两个源，下一次启动故意在窗口创建之后抛错。失败窗口及锁被释放，程序用 1.0.4 离线启动，保留应用 v2.0.0 |
+| Electron、Python/Tk | 忙碌时先只变更 SDK，窗口进程保持不变。再发布应用 v1.1.0，解除忙碌后核对草稿、反向选区、焦点和位置。新进程分别为 37584、47692，再次启动采用新版 SDK |
+| Rust、Go | 实际编译两个调用示例，各自在没有应用响应时更新 SDK。在临时安装目录验证模拟清单及 WinDeck v0.2.11 公开签名清单，拒绝篡改和错误 ID。未修改或替这两个上游项目发布软件 |
+
+Windows Node 24.22.3 与 WSL2 Ubuntu 24.04 Node 24.5.0 各通过 31 项 Auto 测试。覆盖默认关闭、兼容范围、精确锁定、应用与 SDK 密钥隔离、签名与序列、试运行被强制终止、回退与缓存损坏、并发关闭、原生调用、临时 Git 远端发布及重复发布。模拟发布使用本地裸仓库。真实正式版 Release 触发仍需在正式签发时验收。
+
+```sh
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs
+python -B -X utf8 auto/tests/pipeline.py ../hosts ../dual.json --dual
+python -B -X utf8 auto/tests/native.py
+python -B -X utf8 auto/tests/sdk_audit.py
+```
+
+第二条依赖 Windows 图形桌面、下文的 `hosts` 和隔离测试组件。第三条依赖 Go、Rust 和本地依赖缓存。第四条独立回读记录并拒绝 14 种篡改，可加 `--signed 文件路径` 校验对应版本的官方签名包、版本序号、文件白名单和文件内容。RC4 签名基线包含 49 个运行时文件，共 312,797 字节，SHA-256 为 `8735effb2499c9a70ba2f6eda8767bc7795e3834ef3a43fd776261e8073ba1e1`。参见[SDK 更新指南](../docs/sdk-updates.md)和[维护者步骤](maintainer/README.md)。
+
 ## RC3 · 本地诊断与按次反馈
 
 `node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs` 覆盖三种框架打包、本机发布、损坏的首包、缺失的解释器、初始化或签发错误、手动检查、日志保留和重复抑制。隐私测试把敏感测试串放进路径、异常、附加字段和回调，用固定的公开字段重建 GitHub 正文，核对预览与提交内容一致。提交失败、收据异常和取消都不产生第二次请求。
@@ -42,7 +65,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-使用 RC3 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC3 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2 演示保留独立的 ZIP 摘要和安装文件核验。
+使用 RC4 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC4 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2 和 RC3 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

@@ -5,6 +5,8 @@ const {execFileSync} = require('node:child_process');
 const assert = require('node:assert/strict');
 const {setTimeout: delay} = require('node:timers/promises');
 const qs = require('../quietshift-auto');
+const {fixture,json}=require('./sdk-fixture.cjs');
+const {BUNDLED,version:parse}=require('../quietshift-auto/bootstrap/format.cjs');
 const root=path.resolve(__dirname,'../..');
 const drivers=path.join(root,'integration/tests');
 const text=name=>fs.readFileSync(path.join(drivers,name+'.js'),'utf8');
@@ -23,7 +25,7 @@ async function test(work,kind) {
   let edit;
   if (web) {
     fs.cpSync(path.join(root,'integration/leaf'),project,{recursive:true});
-    qs.setup(project,url,{key});
+    qs.setup(project,url,{key,sdk:'compatible'});
     const hooks=path.join(project,'quietshift-hooks.source.js');
     fs.writeFileSync(hooks,fs.readFileSync(hooks,'utf8').replace('    capture() {',text('driver')+'\n    capture() {'));
     const js=path.join(project,'editor.js'), original=fs.readFileSync(js,'utf8');
@@ -31,16 +33,24 @@ async function test(work,kind) {
   } else {
     const entry='paper.py';
     fs.copyFileSync(path.join(root,'platforms/example',entry),path.join(project,entry));
-    qs.setup(project,url,{kind,entry,key});
+    qs.setup(project,url,{kind,entry,key,sdk:'compatible'});
     edit=version=>fs.appendFileSync(path.join(project,entry),'\n# revision '+version+'\n');
   }
   edit(1);
   qs.bundle(project,'v1.0.0',install,key);
   await qs.release(project,'v1.0.0',path.dirname(source),key);
+  const fixtureDir=path.join(base,'publisher');
+  fs.mkdirSync(fixtureDir);
+  const issuer=fixture(fixtureDir);
+  json(path.join(install,'bootstrap/trust.json'),issuer.trusted);
+  const {major,minor,patch}=parse(BUNDLED);
+  const revision=[major,minor,patch+1].join('.');
+  issuer.publish(BUNDLED);
   const {openAuto}=require(path.join(install,'start.cjs'));
   const errors=[],events=[];
-  const app=await openAuto(install,{source,runtime,home:path.join(base,'user'),checkInterval:230,
+  const start=()=>openAuto(install,{source,runtime,home:path.join(base,'user'),checkInterval:230,sdkInterval:235,
     idleTime:350,quietMs:180,observeMs:650,onRelease:e=>events.push(e),onError:e=>errors.push(e)});
+  let app=await start();
   const job=async(op,arg={})=>(await app.job({op,...arg})).result;
   const busy=value=>web?job('busy',{value}):job('hold',{enabled:value});
   const until=async condition=>{
@@ -55,6 +65,12 @@ async function test(work,kind) {
     const pid=app.status().pid,w=probe(pid,web);
     assert(w.visible && w.active);
     await busy(true);
+    issuer.publish(revision);
+    await until(()=>app.sdk.status().active===revision);
+    assert.equal(app.sdk.status().host,BUNDLED);
+    assert.equal(app.status().pid,pid);
+    assert.equal(app.status().version,qs.serial('1.0.0'));
+    assert.deepEqual(events,[]);
     edit(2);
     await qs.release(project,tag,path.dirname(source),key);
     await until(()=>app.status().phase==='waiting');
@@ -75,7 +91,12 @@ async function test(work,kind) {
     if(web) assert(view.feature==='lines' && view.focus && view.sandbox && view.enabled);
     else assert(view.focused && view.active && view.origin===qs.serial(tag));
     assert.deepEqual(errors,[]);
-    console.log('PASS',kind,pid,'->',now.pid,qs.releaseTag(now.version),'draft, selection, focus, bounds, waiting while busy');
+    await app.close();
+    app=await start();
+    assert.equal(app.sdk.status().host,revision);
+    assert.equal(app.status().version,now.version);
+    assert(probe(app.status().pid,web).active);
+    console.log('PASS',kind,'SDK',revision,pid,'->',now.pid,qs.releaseTag(now.version),'state, focus, waiting, restart',app.status().pid);
   } finally {await app.close();}
 }
 async function main() {

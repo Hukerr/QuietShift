@@ -3,6 +3,7 @@
 // The host, network and filesystem can put arbitrary text into an Error. Translate
 // recognized patterns into our own vocabulary. Never serialize the Error itself.
 const reasons = {
+  SDK: ['未采用新版 QuietShift','继续使用已验证的版本。检查 SDK 更新源、兼容范围、签名和运行环境。'],
   SIGNING: ['无法签发更新','检查签名私钥是否存在，并确认它与首包公钥配对。不要发送密钥。'],
   PROJECT: ['接入配置或资源清单不符合要求','核对入口、文件清单、更新地址和目标平台，修改后重试。'],
   VERSION: ['版本号无效或重复签发','使用最新的正式版本号，例如 v1.2.3。相同版本不能替换为不同内容。'],
@@ -31,6 +32,7 @@ const reasons = {
   UNKNOWN: ['更新过程发生异常','对照本地日志中的操作顺序和代码位置，检查对应回调或应用自己的日志。'],
 };
 const stages = {
+  sdk:'更新 QuietShift SDK',
   init:'初始化接入',bundle:'生成安装包',release:'签发版本',
   configuration:'读取配置', base:'验证首包', runtime:'定位运行时', startup:'启动应用',
   check:'检查更新', verify:'验证清单', download:'下载资源', prepare:'预热新版',
@@ -84,6 +86,7 @@ function diagnose(error,stage) {
   else if (!reason && stage==='configuration') reason='CONFIG';
   else if (!reason && stage==='health') reason='HEALTH';
   if (['init','bundle','release'].includes(stage) && (!reason || reason==='CONFIG')) reason='PROJECT';
+  if(stage==='sdk' && (!reason || reason==='UNKNOWN')) reason='SDK';
   return {reason:reason||'UNKNOWN',...details};
 }
 
@@ -93,7 +96,7 @@ function locations(error) {
   if (typeof error?.stack!=='string') return [];
   const frames=[];
   for (const line of error.stack.slice(0,8192).split('\n').slice(1)) {
-    const m=/^\s+at .*[/\\](start|common|publish|peer|index|channel|transfer|wire|owner|image|blocks|host|support|project)\.cjs:(\d{1,6}):(\d{1,6})\)?$/.exec(line);
+    const m=/^\s+at .*[/\\](start|common|publish|peer|index|channel|transfer|wire|owner|image|blocks|host|support|project|runtime|native|loader|store|switch|probe|format)\.cjs:(\d{1,6}):(\d{1,6})\)?$/.exec(line);
     if (m) frames.push(m[1]+'.cjs:'+m[2]+':'+m[3]);
     if (frames.length===5) break;
   }

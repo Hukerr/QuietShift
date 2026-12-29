@@ -14,7 +14,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0-rc.3'
+VERSION = '1.0.0-rc.4'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -25,16 +25,25 @@ PIN = {
     'licenses/crates.txt': 'e8ae805e7f116025f301fd8150acacd4f5932fb3bd72e870aae6306c0467b4f6',
 }
 DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'.split()
-KIT_FILES = '.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs start.cjs workflow.yml 报错弹窗演示.cmd'
+KIT_FILES = ('.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs '
+             'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs')
+BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs trust.json'.split()
 SOURCES = {
-    '': 'LICENSE README.md SECURITY.md CONTRIBUTING.md',
-    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md',
+    '': 'LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
+    '.github/workflows/': 'checks.yml sdk-channel.yml',
+    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md',
+    'auto/maintainer/': 'README.md key.cjs runtime-files.json pack.cjs deliver.cjs',
+    'auto/native/': 'README.md quietshift.go quietshift_windows.go quietshift.rs',
+    'node/': 'README.md bin.cjs index.cjs index.d.ts owner.cjs package.json wire.cjs',
+    'tests/': 'node.test.cjs',
+    'examples/': 'stream.mjs stream-host.mjs stream-scenario.mjs',
     'examples/quickstart/': 'README.md run.cjs main.py edition.py v2/edition.py',
     'auto/': 'README.md VALIDATION.md demo.py deps.py release.py shortcut.py',
     'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
     'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
-    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json',
-    'auto/tests/': 'auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs pipeline.py window.py exe.py',
+    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json',
+    'auto/tests/': ('auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
+                    'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py'),
     'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
     'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
     'platforms/': 'example/paper.py tests/probe.py',
@@ -55,6 +64,8 @@ def toolkit():
     result = {name: read(KIT/name) for name in KIT_FILES.split()}
     need(json.loads(result['package.json'])['version'] == VERSION, 'SDK version')
     need(read(ROOT/'LICENSE') == result['LICENSE'], 'License')
+    for name in BOOTSTRAP:
+        result['bootstrap/'+name] = read(KIT/'bootstrap'/name)
     for name in DIAGNOSTICS:
         result['diagnostics/'+name] = read(KIT/'diagnostics'/name)
     for name, value in files().items():
@@ -87,8 +98,11 @@ def portable(app, kit):
     result['licenses/QuietShift.txt'] = kit['LICENSE']
     runner = read(app/'run.cjs')
     result['run.cjs'] = runner if original_rc2(runner) else read(HERE/'demo/run.cjs')
+    runtime = {'start.cjs', 'common.cjs', 'LICENSE'}
+    if 'runtime.cjs' in kit:
+        runtime.update({'runtime.cjs', 'native.cjs', 'package.json'})
     for k, v in kit.items():
-        if k.startswith(('sdk/', 'diagnostics/')) or k in ('start.cjs', 'common.cjs', 'LICENSE'):
+        if k.startswith(('sdk/', 'diagnostics/', 'bootstrap/')) or k in runtime:
             result['editor/'+k] = v
     for k, v in result.items():
         need(read(app/k) == v, k)
@@ -204,37 +218,48 @@ def archive(out, label, prefix, items, create):
     return dest.name
 
 
-def verify_rc2(out, app):
-    # Old installers remain verifiable without repackaging today's runtime as RC2.
-    # The exact archived toolkit is the source of truth for their launcher files.
-    stem = 'quietshift-auto-1.0.0-rc.2'
+def prior(app):
+    if original_rc2(read(app/'run.cjs')):
+        return 2
+    if not (app/'editor/bootstrap').exists():
+        return 3
+    return None
+
+
+def verify_prior(out, app, number):
+    # Identify installers only by exact archived bytes, never just a version flag.
+    stem = f'quietshift-auto-1.0.0-rc.{number}'
     hashes = {
         'kit': '9497786ab0dffaeb49497263fe65cc45893c1476c9dd1f10550028db7bbf39b3',
         'source': '8cb0979944b041e1754620e96d2bf30f57de09ab8c27bbdf2a5dc25996f7ce47',
         'win-x64': '043d8a70c64a1f067cbbbdd09494d66d4047bd0f851d6106a0e9006c4c803138',
+    } if number == 2 else {
+        'kit': '2bd53e8cdc06c720f0d0c21b12799475a61dc94d36db4783ca49e825c053837a',
+        'source': '8dc91fb412c01c13e25e639001c5c839dc87df3ccbf0977d520fd68d261bc67b',
+        'win-x64': 'b1cc4ea477ac9106adc898a35181bacc6fb0a45c0b08f18311e84d4f849c2af8',
     }
     sums = ''
     for label, digest in hashes.items():
         name = f'{stem}-{label}.zip'
-        need(sha(read(out/name)) == digest, 'Original RC2 '+name)
+        need(sha(read(out/name)) == digest, 'Original '+name)
         sums += digest+'  '+name+'\n'
-    need(read(out/'SHA256SUMS-auto-1.0.0-rc.2.txt') == sums.encode(), 'RC2 checksum list')
+    need(read(out/('SHA256SUMS-'+stem.removeprefix('quietshift-')+'.txt')) == sums.encode(), 'Old checksum list')
     with ZipFile(BytesIO(read(out/(stem+'-kit.zip')))) as z:
         kit = {k.removeprefix('quietshift-auto/'): z.read(k) for k in z.namelist()}
     items = portable(app, kit)
     with ZipFile(out/(stem+'-win-x64.zip')) as z:
-        need(set(z.namelist()) == {APP+'/'+k for k in items}, 'RC2 installed file list')
+        need(set(z.namelist()) == {APP+'/'+k for k in items}, 'Old installed file list')
         for k, value in items.items():
-            need(z.read(APP+'/'+k) == value, 'RC2 installed file '+k)
-    print('PASS original RC2 kit, source, Windows ZIP and installation')
+            need(z.read(APP+'/'+k) == value, 'Old installed file '+k)
+    print(f'PASS original RC{number} kit, source, Windows ZIP and installation')
 
 
 def release(out, app, create):
     out.mkdir(exist_ok=True, parents=True)
     receipt()
-    if original_rc2(read(app/'run.cjs')):
+    if number := prior(app):
         need(not create, 'Use a fresh demo build to archive a new version')
-        return verify_rc2(out, app)
+        return verify_prior(out, app, number)
     kit = toolkit()
     source = sources(kit)
     demo = portable(app, kit)
@@ -265,8 +290,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.operation=='inspect':
         receipt()
-        if original_rc2(read(args.app/'run.cjs')):
-            verify_rc2(args.out.resolve(), args.app.resolve())
+        if number := prior(args.app):
+            verify_prior(args.out.resolve(), args.app.resolve(), number)
         else:
             print('PASS signed application',len(portable(args.app.resolve(),toolkit())))
     else:

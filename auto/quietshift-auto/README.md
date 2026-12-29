@@ -25,6 +25,17 @@
 
 应用应提供可序列化的草稿、选区等状态，在写数据库、支付或处理独占操作时报告忙碌，并在恢复失败时拒绝接管。已提交的数据、数据库迁移和长任务归业务程序管理。只把运行时依赖放在安装端，勿把私钥交给客户端。
 
+## 可选　让 QuietShift 独立更新
+
+RC4 起支持。新项目给 `init` 加 `--sdk compatible`。老项目保留原应用配置和密钥，替换工具目录，运行以下命令，再按步骤 3 用实际应用版本重打安装包并分发一次。以后用户可在应用不发版时接收兼容的 SDK 正式版。
+
+```sh
+node quietshift-auto sdk compatible
+node quietshift-auto sdk status
+```
+
+策略可换成 `patch`、精确版本（如 `1.0.2`）或 `off`，默认关闭。标准启动器在启动后和每 6 小时访问一次独立的 GitHub 端点，使用内置的 QuietShift 官方公钥验签。这意味着允许运行官方签署的代码。空闲时接手更新检查，完整宿主在下次启动加载。启动或接管验证失败会尝试回退。跨主版本、引导器和 Node 仍需安装包更新。[详细范围](https://github.com/Hukerr/QuietShift/blob/main/docs/sdk-updates.md) · [Rust / Go 原生更新器](https://github.com/Hukerr/QuietShift/blob/main/auto/native/README.md)
+
 ## 2　配置一次签名
 
 `init` 只写本地文件。它会输出 `keyFile` 的路径，默认在用户主目录的 `.quietshift/auto-signing/<应用ID>.pem`。备份这个 Ed25519 私钥，妥善限制访问。可用 `--key` 指定仓库外的同一密钥文件。`quietshift.auto.json` 里只有公钥和分发配置。
@@ -54,7 +65,7 @@ node quietshift-auto bundle v1.0.0 ../my-app
 
 ## 报错时，自己决定是否公开
 
-Auto RC3 的启动器会把失败阶段、错误码、版本、回退结果和排查建议写入应用私有目录的 `diagnostics/`，最多保留 60 条。诊断器不会记录或发送原始异常、截图、连接地址、用户输入或密钥。需要继续定位业务崩溃时，请查看宿主自己的日志。
+从 RC3 开始，Auto 会把失败阶段、错误码、版本、回退结果和排查建议写入应用私有目录的 `diagnostics/`，最多保留 60 条。诊断器不会记录或发送原始异常、截图、连接地址、用户输入或密钥。需要继续定位业务崩溃时，请查看宿主自己的日志。
 
 - **只在本机**。直接关闭窗口或选「仅保留本地」。相同故障在当前保留记录中 24 小时内只自动提醒一次。设置 `QUIETSHIFT_NO_PROMPT=1` 关闭弹窗。
 - **愿意反馈**。先看预览。按钮「发送本次报告」使用本机已登录的 `gh` 在 [Hukerr/QuietShift](https://github.com/Hukerr/QuietShift/issues) 创建一条公开 Issue。点网页选项会把摘要放入 GitHub 预填地址，由你最终提交。无需共享令牌。发送失败不会自动重试。

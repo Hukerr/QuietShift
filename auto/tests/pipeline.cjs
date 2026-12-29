@@ -34,8 +34,14 @@ const start = performance.now(), time=()=>Math.round(performance.now()-start);
 
 function publish(edition) {
   const tag='v'+edition+'.0.0', runner=path.join(work,'runner-'+edition);
-  if (edition===2) fs.copyFileSync(path.join(hosts,'v2.exe'),path.join(project,'notes.exe'));
+  // The two Windows fixtures can have the same size and Git timestamp.
+  // In this disposable repository force a fresh hash, then check the actual index.
+  if (edition===2) {
+    git('rm','--cached','--','notes.exe');
+    fs.copyFileSync(path.join(hosts,'v2.exe'),path.join(project,'notes.exe'));
+  }
   git('add','.');
+  assert.equal(git('rev-parse',':notes.exe'),git('hash-object',path.join(hosts,'v'+edition+'.exe')));
   git('commit','-m',tag);
   git('tag',tag);
   git('push','origin','HEAD:main','refs/tags/'+tag);

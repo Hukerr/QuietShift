@@ -7,7 +7,7 @@
 在仓库根目录使用 Git 和 Node.js 24.5+ 执行。以下命令使用源码和临时目录，不依赖已有的 `dist/` 或 npm 安装。
 
 ```sh
-node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs
 node --test tests/node.test.cjs
 node examples/stream.mjs
 ```

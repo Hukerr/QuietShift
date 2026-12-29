@@ -6,7 +6,7 @@ const {randomUUID}=require('node:crypto');
 const {releaseTag,sha,directory,data,settings}=require('../common.cjs');
 const {reasons,stages,outcomes,locations,diagnose}=require('./reason.cjs');
 
-const SDK='1.0.0-rc.3', MAX=60, DAY=86400000;
+const SDK=require('../package.json').version, MAX=60, DAY=86400000;
 const filePattern=/^\d{13}-[a-f0-9]{12}\.json$/;
 const homeRoot=()=>path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'.local','share'),'QuietShift','Auto');
 function context(root,home) {
@@ -122,7 +122,7 @@ function journal({folder,framework}, {ask,onDiagnostic}={}) {
       if (['SIGNATURE','IDENTITY','RELEASE','IMAGE'].includes(reason.reason)) where='verify';
       else if (['HTTP_BLOCK','INTEGRITY'].includes(reason.reason)) where='download';
     }
-    const outcome=source==='command'?'unfinished':stage==='running'||stage==='recover'?'failed':
+    const outcome=source==='sdk'?'rejected':source==='command'?'unfinished':stage==='running'||stage==='recover'?'failed':
       attempt && current===attempt.from ? (attempt.recovering?'restored':'kept') :
       source==='startup' ? 'stopped':current && !attempt?'rejected':'unknown';
     const from=tag(attempt?.from??current);

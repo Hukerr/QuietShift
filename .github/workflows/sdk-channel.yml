@@ -1,0 +1,35 @@
+name: Publish signed SDK channel
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quietshift-sdk-v1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Hukerr/QuietShift' && github.event.release.draft == false && github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check signed update mechanisms
+        run: node --test auto/tests/auto.test.cjs auto/tests/sdk.test.cjs auto/tests/diagnostics.test.cjs
+      - name: Verify release attachment against the tagged sources and promote it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download "$TAG" --pattern auto-v1.qsu --dir "$RUNNER_TEMP"
+          node auto/maintainer/deliver.cjs github "$RUNNER_TEMP/auto-v1.qsu"

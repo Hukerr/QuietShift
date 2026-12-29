@@ -19,13 +19,21 @@ async function cli(argv) {
   if (['logs','report','preview'].includes(argv[0])) {
     return require('./diagnostics/index.cjs').command(process.cwd(),argv);
   }
+  if(argv[0]==='sdk') {
+    const {configure,status}=require('./bootstrap/install.cjs');
+    if(argv.length===1 || (argv[1]==='status' && argv.length===2)) return status(process.cwd());
+    if(argv.length===2) return configure(process.cwd(),argv[1]);
+    throw Error('用法 node quietshift-auto sdk compatible | patch | off | status | 1.0.2');
+  }
   const {values:opts,positionals:[cmd,a,b,...extra]} = parseArgs({
     args:argv,allowPositionals:true,
-    options:{kind:{type:'string'},entry:{type:'string'},id:{type:'string'},
+    options:{sdk:{type:'string'},kind:{type:'string'},entry:{type:'string'},id:{type:'string'},
       key:{type:'string'},file:{type:'string',multiple:true}},
   });
   const root=process.cwd();
   must(!extra.length,'参数过多。');
+  if(cmd==='bridge' && a && !b && Object.keys(opts).every(k=>k==='sdk'))
+    return require('./bootstrap/install.cjs').bridge(root,a,opts.sdk);
   if(cmd==='init' && !b) return setup(root,a || origin(root),{...opts,files:opts.file});
   must(Object.keys(opts).every(k=>k==='key'),'请检查发布参数。');
   if(cmd==='release' && a && b) return release(root,a,b,opts.key);

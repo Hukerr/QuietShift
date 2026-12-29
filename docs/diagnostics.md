@@ -1,6 +1,6 @@
 # 升级失败后怎么查
 
-QuietShift Auto RC3 在本机记录失败。桌面环境会先弹窗，让你决定是否把**这一次的摘要**发到 [Hukerr/QuietShift 的公开 Issues](https://github.com/Hukerr/QuietShift/issues)。应用的发版仓库、下载地址和签名文件都不能改变这个目的地。
+QuietShift Auto 从 RC3 开始在本机记录失败。RC4 新增的 SDK 后台检查失败只写入本地，可用 `node start.cjs logs` 查看。应用更新失败时，桌面环境会先弹窗，让你决定是否把**这一次的摘要**发到 [Hukerr/QuietShift 的公开 Issues](https://github.com/Hukerr/QuietShift/issues)。应用的发版仓库、下载地址和签名文件都不能改变这个目的地。
 
 ![试运行失败，原版本已经恢复。确认弹窗列出将公开的版本、阶段、错误和结果](../auto/evidence/diagnostics.png)
 

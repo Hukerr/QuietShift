@@ -15,6 +15,7 @@ node_modules/
 *.lnk
 *.key
 *.pfx
+*.dpapi
 *.p12
 *.jks
 *.p8

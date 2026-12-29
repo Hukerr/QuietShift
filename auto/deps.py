@@ -54,6 +54,13 @@ def files():
                     target = posixpath.relpath(match[2], posixpath.dirname(name) or '.')
                     return match[1] + (target if target.startswith('.') else './'+target) + "')"
                 raw = re.sub(r"(require(?:\.resolve)?\(')(quietshift[^']*)'\)", local, raw.decode()).encode()
+            # Auto RC4 can transfer polling ownership without replacing the
+            # desktop, and pins its original host for in-flight GUI operations.
+            for adapter, options in [('native', b'options'), ('electron', b'this.#options')]:
+                if name == 'quietshift-'+adapter+'/index.cjs':
+                    needle = b'await openReleaseChannel({'
+                    need(raw.count(needle) == 1, name)
+                    raw = raw.replace(needle, b'await ('+options+b'.openAppChannel ?? openReleaseChannel)({')
             result[name] = raw
     return result
 

@@ -3,7 +3,7 @@ const {execFile}=require('node:child_process');
 const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
-const {SDK}=require('./journal.cjs');
+const sdkVersion=v=>typeof v==='string' && /^\d{1,3}\.\d{1,4}\.\d{1,4}(?:-rc\.[1-9]\d{0,2})?$/.test(v) ? v:'未知';
 const {stages,outcomes,reasons,codes,methods,types}=require('./reason.cjs');
 
 // Independent of the release repository, downloaded metadata and local log.
@@ -31,7 +31,7 @@ function preview(row) {
   return Object.freeze({
     title:'[QuietShift Auto] '+stage+' · '+reasons[reason][0],
     body:[
-      '环境　Auto '+(row.sdk===SDK?SDK:'未知')+' / '+kind+' / '+platform+' '+arch+' / Node '+node,
+      '环境　Auto '+sdkVersion(row.sdk)+' / '+kind+' / '+platform+' '+arch+' / Node '+node,
       '版本　'+tag(row.from)+' → '+tag(row.to),
       '阶段　'+stage,
       '错误　'+details.join(' / '),
