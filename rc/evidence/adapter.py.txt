@@ -1,0 +1,18 @@
+from quietshift_assist.runtime import run
+
+
+def build(session):
+    from expense_tracker.app import ExpenseApp as Window
+    from expense_tracker.db import ExpenseRepository as Store
+    root = Window(session.sqlite(Store, 'application.db', '_conn'))
+    session.refresh = root.refresh
+    session.initial_focus = vars(root).get('amount_entry')
+    return root
+
+
+def configure(session):
+    pass
+
+
+if __name__ == "__main__":
+    run(build, configure)

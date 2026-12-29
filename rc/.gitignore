@@ -1,0 +1,6 @@
+engine/
+node_modules/
+__pycache__/
+*.qsrelease
+*.studio.json
+*.session.json

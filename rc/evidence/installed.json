@@ -1,0 +1,1037 @@
+{
+  "app": "rc.expense",
+  "clients": {
+    "A": {
+      "bucket": 5308,
+      "snapshots": [
+        {
+          "tag": "draft",
+          "ms": 3295,
+          "phase": "idle",
+          "version": 1,
+          "pid": 43044,
+          "hwnd": 1839762,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16",
+          "rows": []
+        },
+        {
+          "tag": "canary",
+          "ms": 9491,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47600,
+          "hwnd": 70510,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": []
+        },
+        {
+          "tag": "full",
+          "ms": 14017,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47600,
+          "hwnd": 70510,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            2360
+          ]
+        },
+        {
+          "tag": "editing",
+          "ms": 14666,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47600,
+          "hwnd": 70510,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            2360
+          ]
+        },
+        {
+          "tag": "trial",
+          "ms": 18565,
+          "phase": "observing",
+          "version": 3,
+          "pid": 47924,
+          "hwnd": 5313074,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 3",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f",
+          "rows": [
+            2360
+          ]
+        },
+        {
+          "tag": "confirmed",
+          "ms": 21088,
+          "phase": "idle",
+          "version": 3,
+          "pid": 47924,
+          "hwnd": 5313074,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 3",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f",
+          "rows": [
+            2360
+          ]
+        },
+        {
+          "tag": "converged",
+          "ms": 26494,
+          "phase": "idle",
+          "version": 4,
+          "pid": 32936,
+          "hwnd": 72879968,
+          "rect": [
+            76,
+            76,
+            858,
+            632
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 38764,
+          "desktop": "d5b2e917f2caff67",
+          "signed": "7d614e7304b5c3b1f7aac1680277ec37961a0da6e61adfae62516b8942e075e1",
+          "rows": [
+            2360,
+            2483
+          ]
+        }
+      ],
+      "local": {
+        "id": "rc.expense",
+        "kind": "python",
+        "mode": "assist",
+        "base": 1,
+        "confirmed": 4,
+        "report": true,
+        "registered": true,
+        "pending": 0,
+        "rejected": 0
+      },
+      "offers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "events": [
+        [
+          2,
+          "success",
+          "",
+          5762,
+          28978,
+          0,
+          4093
+        ],
+        [
+          3,
+          "success",
+          "",
+          5762,
+          28978,
+          0,
+          4028
+        ],
+        [
+          4,
+          "success",
+          "",
+          0,
+          34740,
+          0,
+          3969
+        ]
+      ]
+    },
+    "B": {
+      "bucket": 5458,
+      "snapshots": [
+        {
+          "tag": "draft",
+          "ms": 3987,
+          "phase": "idle",
+          "version": 1,
+          "pid": 40836,
+          "hwnd": 9572504,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16",
+          "rows": []
+        },
+        {
+          "tag": "canary",
+          "ms": 9537,
+          "phase": "idle",
+          "version": 2,
+          "pid": 37844,
+          "hwnd": 70458,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": []
+        },
+        {
+          "tag": "full",
+          "ms": 14753,
+          "phase": "idle",
+          "version": 2,
+          "pid": 37844,
+          "hwnd": 70458,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            4280
+          ]
+        },
+        {
+          "tag": "editing",
+          "ms": 15403,
+          "phase": "idle",
+          "version": 2,
+          "pid": 37844,
+          "hwnd": 70458,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            4280
+          ]
+        },
+        {
+          "tag": "trial",
+          "ms": 18355,
+          "phase": "observing",
+          "version": 3,
+          "pid": 41524,
+          "hwnd": 135926,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 3",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f",
+          "rows": [
+            4280
+          ]
+        },
+        {
+          "tag": "failure",
+          "ms": 18697,
+          "phase": "observing",
+          "version": 3,
+          "pid": 41524,
+          "hwnd": 135926,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 3",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f",
+          "rows": [
+            4280
+          ]
+        },
+        {
+          "tag": "recovered",
+          "ms": 18983,
+          "phase": "idle",
+          "version": 2,
+          "pid": 37844,
+          "hwnd": 70458,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            4280
+          ]
+        },
+        {
+          "tag": "converged",
+          "ms": 26661,
+          "phase": "idle",
+          "version": 4,
+          "pid": 10624,
+          "hwnd": 136016,
+          "rect": [
+            228,
+            228,
+            1010,
+            784
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 10880,
+          "desktop": "bbb276bf0582f36d",
+          "signed": "7d614e7304b5c3b1f7aac1680277ec37961a0da6e61adfae62516b8942e075e1",
+          "rows": [
+            4280,
+            4403
+          ]
+        }
+      ],
+      "local": {
+        "id": "rc.expense",
+        "kind": "python",
+        "mode": "assist",
+        "base": 1,
+        "confirmed": 4,
+        "report": true,
+        "registered": true,
+        "pending": 0,
+        "rejected": 0
+      },
+      "offers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "events": [
+        [
+          2,
+          "success",
+          "",
+          5762,
+          28978,
+          0,
+          4137
+        ],
+        [
+          3,
+          "failure",
+          "health",
+          5762,
+          28978,
+          0,
+          2143
+        ],
+        [
+          4,
+          "success",
+          "",
+          0,
+          34740,
+          0,
+          3939
+        ]
+      ]
+    },
+    "C": {
+      "bucket": 8398,
+      "snapshots": [
+        {
+          "tag": "draft",
+          "ms": 4639,
+          "phase": "idle",
+          "version": 1,
+          "pid": 15024,
+          "hwnd": 70374,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16",
+          "rows": []
+        },
+        {
+          "tag": "held",
+          "ms": 9580,
+          "phase": "idle",
+          "version": 1,
+          "pid": 15024,
+          "hwnd": 70374,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16",
+          "rows": []
+        },
+        {
+          "tag": "full",
+          "ms": 15530,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47464,
+          "hwnd": 14027780,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            9135
+          ]
+        },
+        {
+          "tag": "editing",
+          "ms": 16180,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47464,
+          "hwnd": 14027780,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            9135
+          ]
+        },
+        {
+          "tag": "untouched",
+          "ms": 21130,
+          "phase": "idle",
+          "version": 2,
+          "pid": 47464,
+          "hwnd": 14027780,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+          "rows": [
+            9135
+          ]
+        },
+        {
+          "tag": "converged",
+          "ms": 26829,
+          "phase": "idle",
+          "version": 4,
+          "pid": 48044,
+          "hwnd": 201502,
+          "rect": [
+            380,
+            380,
+            1162,
+            936
+          ],
+          "title": "Expense Tracker - Edition 2",
+          "active": true,
+          "leased": true,
+          "supervisor": 40804,
+          "desktop": "4e4ba624fa970ee5",
+          "signed": "7d614e7304b5c3b1f7aac1680277ec37961a0da6e61adfae62516b8942e075e1",
+          "rows": [
+            9135,
+            9258
+          ]
+        }
+      ],
+      "local": {
+        "id": "rc.expense",
+        "kind": "python",
+        "mode": "assist",
+        "base": 1,
+        "confirmed": 4,
+        "report": true,
+        "registered": true,
+        "pending": 0,
+        "rejected": 0
+      },
+      "offers": [
+        1,
+        2,
+        4
+      ],
+      "events": [
+        [
+          2,
+          "success",
+          "",
+          5762,
+          28978,
+          0,
+          3886
+        ],
+        [
+          4,
+          "success",
+          "",
+          0,
+          34740,
+          0,
+          3954
+        ]
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "stage": "baseline",
+      "ms": 4733,
+      "id": "rc.expense",
+      "kind": "python",
+      "version": 1,
+      "registered": 3,
+      "policy": {
+        "mode": "off",
+        "minimum": 20,
+        "threshold": 20
+      },
+      "guard": null,
+      "decisions": [],
+      "history": [
+        {
+          "version": 1,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16"
+        }
+      ],
+      "stats": {
+        "attempts": 0,
+        "success": 0,
+        "failed": 0,
+        "devices": 3,
+        "reporting": 0,
+        "reasons": [],
+        "series": [],
+        "downloaded": 0,
+        "saved": 0
+      }
+    },
+    {
+      "stage": "partial",
+      "ms": 9671,
+      "id": "rc.expense",
+      "kind": "python",
+      "version": 2,
+      "registered": 3,
+      "policy": {
+        "mode": "off",
+        "minimum": 20,
+        "threshold": 20
+      },
+      "guard": null,
+      "decisions": [],
+      "history": [
+        {
+          "version": 2,
+          "percent": 55,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479"
+        },
+        {
+          "version": 1,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16"
+        }
+      ],
+      "stats": {
+        "attempts": 2,
+        "success": 2,
+        "failed": 0,
+        "devices": 3,
+        "reporting": 2,
+        "reasons": [],
+        "series": [
+          {
+            "version": 2,
+            "ok": 2,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "downloaded": 11524,
+        "saved": 57956
+      }
+    },
+    {
+      "stage": "expanded",
+      "ms": 16257,
+      "id": "rc.expense",
+      "kind": "python",
+      "version": 2,
+      "registered": 3,
+      "policy": {
+        "mode": "off",
+        "minimum": 20,
+        "threshold": 20
+      },
+      "guard": null,
+      "decisions": [],
+      "history": [
+        {
+          "version": 2,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479"
+        },
+        {
+          "version": 1,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16"
+        }
+      ],
+      "stats": {
+        "attempts": 3,
+        "success": 3,
+        "failed": 0,
+        "devices": 3,
+        "reporting": 3,
+        "reasons": [],
+        "series": [
+          {
+            "version": 2,
+            "ok": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "downloaded": 17286,
+        "saved": 86934
+      }
+    },
+    {
+      "stage": "protection",
+      "ms": 22039,
+      "id": "rc.expense",
+      "kind": "python",
+      "version": 4,
+      "registered": 3,
+      "policy": {
+        "mode": "rollback",
+        "minimum": 2,
+        "threshold": 50
+      },
+      "guard": null,
+      "decisions": [
+        {
+          "project": "rc.expense",
+          "version": 3,
+          "mode": "rollback",
+          "minimum": 2,
+          "threshold": 50,
+          "state": "restored",
+          "reason": "已重新签发 v4",
+          "changed": 1798432790711,
+          "samples": 2,
+          "failures": 1
+        }
+      ],
+      "history": [
+        {
+          "version": 4,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": 2,
+          "hash": "7d614e7304b5c3b1f7aac1680277ec37961a0da6e61adfae62516b8942e075e1"
+        },
+        {
+          "version": 3,
+          "percent": 55,
+          "paused": 1,
+          "fromVersion": null,
+          "hash": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f"
+        },
+        {
+          "version": 2,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479"
+        },
+        {
+          "version": 1,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16"
+        }
+      ],
+      "stats": {
+        "attempts": 5,
+        "success": 4,
+        "failed": 1,
+        "devices": 3,
+        "reporting": 3,
+        "reasons": [
+          {
+            "reason": "health",
+            "n": 1
+          }
+        ],
+        "series": [
+          {
+            "version": 3,
+            "ok": 1,
+            "failed": 1,
+            "skipped": 0
+          },
+          {
+            "version": 2,
+            "ok": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "downloaded": 28810,
+        "saved": 115912
+      }
+    },
+    {
+      "stage": "settled",
+      "ms": 26326,
+      "id": "rc.expense",
+      "kind": "python",
+      "version": 4,
+      "registered": 3,
+      "policy": {
+        "mode": "rollback",
+        "minimum": 2,
+        "threshold": 50
+      },
+      "guard": null,
+      "decisions": [
+        {
+          "project": "rc.expense",
+          "version": 3,
+          "mode": "rollback",
+          "minimum": 2,
+          "threshold": 50,
+          "state": "restored",
+          "reason": "已重新签发 v4",
+          "changed": 1798432790711,
+          "samples": 2,
+          "failures": 1
+        }
+      ],
+      "history": [
+        {
+          "version": 4,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": 2,
+          "hash": "7d614e7304b5c3b1f7aac1680277ec37961a0da6e61adfae62516b8942e075e1"
+        },
+        {
+          "version": 3,
+          "percent": 55,
+          "paused": 1,
+          "fromVersion": null,
+          "hash": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f"
+        },
+        {
+          "version": 2,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479"
+        },
+        {
+          "version": 1,
+          "percent": 100,
+          "paused": 0,
+          "fromVersion": null,
+          "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16"
+        }
+      ],
+      "stats": {
+        "attempts": 8,
+        "success": 7,
+        "failed": 1,
+        "devices": 3,
+        "reporting": 3,
+        "reasons": [
+          {
+            "reason": "health",
+            "n": 1
+          }
+        ],
+        "series": [
+          {
+            "version": 4,
+            "ok": 3,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "version": 3,
+            "ok": 1,
+            "failed": 1,
+            "skipped": 0
+          },
+          {
+            "version": 2,
+            "ok": 3,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "downloaded": 28810,
+        "saved": 220132
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "target": "win32-x64",
+      "sdk": "quietshift-native 0.7.0",
+      "runtime": "客户端需安装兼容的 Python、Tk 及应用依赖",
+      "dependencies": [
+        "image/expense_tracker/app.py",
+        "image/expense_tracker/db.py",
+        "image/expense_tracker/export.py",
+        "image/expense_tracker/models.py",
+        "image/quietshift_assist/database.py",
+        "image/quietshift_assist/state.py"
+      ],
+      "warnings": [],
+      "version": 1,
+      "files": 11,
+      "size": 34728,
+      "blocks": 11,
+      "fingerprint": "baff4647e69b266b24947f80fc469d48fe3555d52a8f3e11d0e27bc5a9209e94",
+      "manifest": "193426b10a76447d45a218b502695fd57e6c94bc5aca55f9da9415b79c9c87e2",
+      "id": "rc.expense",
+      "indexSha256": "d92222ad5198a3bd5d968f889b93266664868d35797bd5a236625c717bc665c8",
+      "hash": "e5cda108435b556caac7261a264b43dfcecfa40beb7077295a3fb2d17e48be16",
+      "percent": 100,
+      "signatureVerified": true
+    },
+    {
+      "target": "win32-x64",
+      "sdk": "quietshift-native 0.7.0",
+      "runtime": "客户端需安装兼容的 Python、Tk 及应用依赖",
+      "dependencies": [
+        "image/expense_tracker/app.py",
+        "image/expense_tracker/db.py",
+        "image/expense_tracker/export.py",
+        "image/expense_tracker/models.py",
+        "image/quietshift_assist/database.py",
+        "image/quietshift_assist/state.py"
+      ],
+      "warnings": [],
+      "version": 2,
+      "files": 11,
+      "size": 34740,
+      "blocks": 11,
+      "fingerprint": "baff4647e69b266b24947f80fc469d48fe3555d52a8f3e11d0e27bc5a9209e94",
+      "manifest": "64a20695c0f5a8cb618c61668268e20e3e2c3eb66f56db24345d06961a82da1c",
+      "id": "rc.expense",
+      "indexSha256": "7b0ed0c4960168801920be87967a38374cdef85aa2c85735d0361382c358cc0d",
+      "hash": "989cd1c831a0adc69a94759cc08e1b51bf1a7222c29c9b54bb93def1a69a9479",
+      "percent": 55,
+      "signatureVerified": true
+    },
+    {
+      "target": "win32-x64",
+      "sdk": "quietshift-native 0.7.0",
+      "runtime": "客户端需安装兼容的 Python、Tk 及应用依赖",
+      "dependencies": [
+        "image/expense_tracker/app.py",
+        "image/expense_tracker/db.py",
+        "image/expense_tracker/export.py",
+        "image/expense_tracker/models.py",
+        "image/quietshift_assist/database.py",
+        "image/quietshift_assist/state.py"
+      ],
+      "warnings": [],
+      "version": 3,
+      "files": 11,
+      "size": 34740,
+      "blocks": 11,
+      "fingerprint": "baff4647e69b266b24947f80fc469d48fe3555d52a8f3e11d0e27bc5a9209e94",
+      "manifest": "96afa44e8b7a8eb892a51e3ff2dee5de03aec716cdf52b2795a84e0c420ea0e0",
+      "id": "rc.expense",
+      "indexSha256": "a32c3862f4229a45a25e85597fc3995e43dded2d67d4b1f7a28aa39fb0e50a71",
+      "hash": "2d5708c83d202ea54101f370b8329d8b8e197b87c0ba250ea5ce3f4350f7372f",
+      "percent": 55,
+      "signatureVerified": true
+    }
+  ],
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtpYO0W+oOAwsNy/4TPSjFc0Emp9NSSSOYa9Ju5ctK1E=\n-----END PUBLIC KEY-----\n",
+  "sourceHash": "2bfb01564f2778df4056aacd7efd8fe7403d57477dd0aa441862a9be4003a4a0",
+  "percent": 55,
+  "outage": 18654,
+  "queued": {
+    "A": [
+      3,
+      "success",
+      ""
+    ],
+    "B": [
+      3,
+      "failure",
+      "health"
+    ]
+  },
+  "resumed": 21142,
+  "signed": [
+    "5zRjJDYxsOC8o03HQ8My4VZRRN9hAu0bQX3L3odlPZjk5E7lrxyzjGtzSV1a9zVqzsaOlvd93y7PEHZgrre1CXF1aWV0c2hpZnQvMQpyYy5leHBlbnNlCjEKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6MSwib3JpZ2luIjoxLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6ImltYWdlL2FkYXB0ZXIucHkiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImltYWdlL2FkYXB0ZXIucHkiLHsic2l6ZSI6NDUxLCJzaGEyNTYiOiIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIiwiYmxvY2tzIjpbWzQ1MSwiMDM3MTQ5MzA2ZmQ4YzA3NTNiZTQ0OGRkYWIyZjFmMzQ0Mzg4MmE3MmFiMTBmYjM5ZGVjODhhODkyZTI1YWZjYiJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL19faW5pdF9fLnB5Iix7InNpemUiOjg1LCJzaGEyNTYiOiI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4IiwiYmxvY2tzIjpbWzg1LCI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4Il1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19tYWluX18ucHkiLHsic2l6ZSI6NDM2LCJzaGEyNTYiOiI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIiwiYmxvY2tzIjpbWzQzNiwiODRhMzk3YzAzZjVjM2JlZGY4ZWY5YmE4NDM4ZGFkOTEwMzc2YzllMmNlYmI0OWFkZjYwMTI1M2MwNjRlZDgwYSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2FwcC5weSIseyJzaXplIjo1NzUwLCJzaGEyNTYiOiJjZmZmYjYyNjIxYzc2ZjY5ZTM0N2EzYzgxNWZlZGFlZGUzYTY4MGI0YjRmMTg4ZDQ3MGNjZDQwNGE1OWQwNjMzIiwiYmxvY2tzIjpbWzU3NTAsImNmZmZiNjI2MjFjNzZmNjllMzQ3YTNjODE1ZmVkYWVkZTNhNjgwYjRiNGYxODhkNDcwY2NkNDA0YTU5ZDA2MzMiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9kYi5weSIseyJzaXplIjoyMzE1LCJzaGEyNTYiOiI0OWVhNjMwNGYxNjEwNjhlM2Q2OTcwYWE1ZWQwNmNjNDM1ZGJkOTg1MjZlMmNiNDY3YmNhNTM0NTEyMjg4YjQ5IiwiYmxvY2tzIjpbWzIzMTUsIjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9leHBvcnQucHkiLHsic2l6ZSI6NjQ1LCJzaGEyNTYiOiI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIiwiYmxvY2tzIjpbWzY0NSwiNDczYWM5NGYzZjRkODU1MzM2YzFiNGFhMTU2YzdmNzhmZWExZmI3NjFmMDcxZDEwOTM0MWQ2NzMzZjAyNmI5MCJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL21vZGVscy5weSIseyJzaXplIjoxMDkwLCJzaGEyNTYiOiJkYzZjZTNkZmU4YzFiNzMwMThlZWVhNGM4MjQzZDBhMDNkOTY0OTgzMDdjZDBkZGE2MTViNThlNDgyNGQzYjYzIiwiYmxvY2tzIjpbWzEwOTAsImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L19faW5pdF9fLnB5Iix7InNpemUiOjExMywic2hhMjU2IjoiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCIsImJsb2NrcyI6W1sxMTMsIjc4MDBiZGNhMWZmNzc5MjU5MDQyN2IyNWUxNmI2MjQ4NTE1MzA2NzE5YWUwN2IzNjc5MzE0YmY1YmMzYjNiYTAiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L2RhdGFiYXNlLnB5Iix7InNpemUiOjU2NjAsInNoYTI1NiI6IjZjMWM2ZDNiZGY2MTAwZTYyNzBmZmMzOTY2ZmZkNDUzZTA4MmEyMjBhYzhkMTAzN2EyM2E4ZGI3NzUyMTBkZTQiLCJibG9ja3MiOltbNTY2MCwiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvcnVudGltZS5weSIseyJzaXplIjo5NjM4LCJzaGEyNTYiOiIyODlhYmU3ZGUzY2I5MTdiNjY5Yzk3NGNhNGJhYjExMjNjOWI4NGEzNGI3Y2YwYzUzZDhmYjQ2ZjU0OGVhYzlkIiwiYmxvY2tzIjpbWzk2MzgsIjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L3N0YXRlLnB5Iix7InNpemUiOjg1NDUsInNoYTI1NiI6IjNiN2I5OGYzMDhjNTZkM2I4ZWY5MDRkNjEyNzM3Yjk3NTRhNTM1MjdhZjU1ODNiOGZmOWJlMDY0MWViY2EyYzMiLCJibG9ja3MiOltbODU0NSwiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyJdXX1dXX0=",
+    "1+GTo+tFEnLMe5wshox0BaxRC52s5mWlHRfqef6s8v7mP9flusC8ERmirdAYWksza3Qk1mEX57aqfgrWLh/cBHF1aWV0c2hpZnQvMQpyYy5leHBlbnNlCjIKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Miwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6ImltYWdlL2FkYXB0ZXIucHkiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImltYWdlL2FkYXB0ZXIucHkiLHsic2l6ZSI6NDUxLCJzaGEyNTYiOiIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIiwiYmxvY2tzIjpbWzQ1MSwiMDM3MTQ5MzA2ZmQ4YzA3NTNiZTQ0OGRkYWIyZjFmMzQ0Mzg4MmE3MmFiMTBmYjM5ZGVjODhhODkyZTI1YWZjYiJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL19faW5pdF9fLnB5Iix7InNpemUiOjg1LCJzaGEyNTYiOiI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4IiwiYmxvY2tzIjpbWzg1LCI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4Il1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19tYWluX18ucHkiLHsic2l6ZSI6NDM2LCJzaGEyNTYiOiI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIiwiYmxvY2tzIjpbWzQzNiwiODRhMzk3YzAzZjVjM2JlZGY4ZWY5YmE4NDM4ZGFkOTEwMzc2YzllMmNlYmI0OWFkZjYwMTI1M2MwNjRlZDgwYSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2FwcC5weSIseyJzaXplIjo1NzYyLCJzaGEyNTYiOiIyOTMzYzZhNTEzNTZhZWY2ZDBjNjQ4Nzc3MDZjODU2NTAwYWQ5YmJlMTlhNzJiMDIxNzllMzI2M2VlMTA3OWZkIiwiYmxvY2tzIjpbWzU3NjIsIjI5MzNjNmE1MTM1NmFlZjZkMGM2NDg3NzcwNmM4NTY1MDBhZDliYmUxOWE3MmIwMjE3OWUzMjYzZWUxMDc5ZmQiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9kYi5weSIseyJzaXplIjoyMzE1LCJzaGEyNTYiOiI0OWVhNjMwNGYxNjEwNjhlM2Q2OTcwYWE1ZWQwNmNjNDM1ZGJkOTg1MjZlMmNiNDY3YmNhNTM0NTEyMjg4YjQ5IiwiYmxvY2tzIjpbWzIzMTUsIjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9leHBvcnQucHkiLHsic2l6ZSI6NjQ1LCJzaGEyNTYiOiI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIiwiYmxvY2tzIjpbWzY0NSwiNDczYWM5NGYzZjRkODU1MzM2YzFiNGFhMTU2YzdmNzhmZWExZmI3NjFmMDcxZDEwOTM0MWQ2NzMzZjAyNmI5MCJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL21vZGVscy5weSIseyJzaXplIjoxMDkwLCJzaGEyNTYiOiJkYzZjZTNkZmU4YzFiNzMwMThlZWVhNGM4MjQzZDBhMDNkOTY0OTgzMDdjZDBkZGE2MTViNThlNDgyNGQzYjYzIiwiYmxvY2tzIjpbWzEwOTAsImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L19faW5pdF9fLnB5Iix7InNpemUiOjExMywic2hhMjU2IjoiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCIsImJsb2NrcyI6W1sxMTMsIjc4MDBiZGNhMWZmNzc5MjU5MDQyN2IyNWUxNmI2MjQ4NTE1MzA2NzE5YWUwN2IzNjc5MzE0YmY1YmMzYjNiYTAiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L2RhdGFiYXNlLnB5Iix7InNpemUiOjU2NjAsInNoYTI1NiI6IjZjMWM2ZDNiZGY2MTAwZTYyNzBmZmMzOTY2ZmZkNDUzZTA4MmEyMjBhYzhkMTAzN2EyM2E4ZGI3NzUyMTBkZTQiLCJibG9ja3MiOltbNTY2MCwiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvcnVudGltZS5weSIseyJzaXplIjo5NjM4LCJzaGEyNTYiOiIyODlhYmU3ZGUzY2I5MTdiNjY5Yzk3NGNhNGJhYjExMjNjOWI4NGEzNGI3Y2YwYzUzZDhmYjQ2ZjU0OGVhYzlkIiwiYmxvY2tzIjpbWzk2MzgsIjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L3N0YXRlLnB5Iix7InNpemUiOjg1NDUsInNoYTI1NiI6IjNiN2I5OGYzMDhjNTZkM2I4ZWY5MDRkNjEyNzM3Yjk3NTRhNTM1MjdhZjU1ODNiOGZmOWJlMDY0MWViY2EyYzMiLCJibG9ja3MiOltbODU0NSwiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyJdXX1dXX0=",
+    "Qt0yzLanUfZyx0l6NZgjqJB/V6XSrq3oUjqGCj6uPkvANWExD8ziXvcSlY2D1zrUn1bnnvIKY3CgWOxdtcLfDnF1aWV0c2hpZnQvMQpyYy5leHBlbnNlCjMKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Mywib3JpZ2luIjozLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6ImltYWdlL2FkYXB0ZXIucHkiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImltYWdlL2FkYXB0ZXIucHkiLHsic2l6ZSI6NDUxLCJzaGEyNTYiOiIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIiwiYmxvY2tzIjpbWzQ1MSwiMDM3MTQ5MzA2ZmQ4YzA3NTNiZTQ0OGRkYWIyZjFmMzQ0Mzg4MmE3MmFiMTBmYjM5ZGVjODhhODkyZTI1YWZjYiJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL19faW5pdF9fLnB5Iix7InNpemUiOjg1LCJzaGEyNTYiOiI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4IiwiYmxvY2tzIjpbWzg1LCI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4Il1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19tYWluX18ucHkiLHsic2l6ZSI6NDM2LCJzaGEyNTYiOiI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIiwiYmxvY2tzIjpbWzQzNiwiODRhMzk3YzAzZjVjM2JlZGY4ZWY5YmE4NDM4ZGFkOTEwMzc2YzllMmNlYmI0OWFkZjYwMTI1M2MwNjRlZDgwYSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2FwcC5weSIseyJzaXplIjo1NzYyLCJzaGEyNTYiOiIxMTJhY2Q5YTcxZDkzMzdjZGQ0NTI4NGZlNTg4OGY1NjQ5ZGM2OTEzY2VhODQ5OGI0YzZjNjkxM2I3ZjUyYjRmIiwiYmxvY2tzIjpbWzU3NjIsIjExMmFjZDlhNzFkOTMzN2NkZDQ1Mjg0ZmU1ODg4ZjU2NDlkYzY5MTNjZWE4NDk4YjRjNmM2OTEzYjdmNTJiNGYiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9kYi5weSIseyJzaXplIjoyMzE1LCJzaGEyNTYiOiI0OWVhNjMwNGYxNjEwNjhlM2Q2OTcwYWE1ZWQwNmNjNDM1ZGJkOTg1MjZlMmNiNDY3YmNhNTM0NTEyMjg4YjQ5IiwiYmxvY2tzIjpbWzIzMTUsIjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9leHBvcnQucHkiLHsic2l6ZSI6NjQ1LCJzaGEyNTYiOiI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIiwiYmxvY2tzIjpbWzY0NSwiNDczYWM5NGYzZjRkODU1MzM2YzFiNGFhMTU2YzdmNzhmZWExZmI3NjFmMDcxZDEwOTM0MWQ2NzMzZjAyNmI5MCJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL21vZGVscy5weSIseyJzaXplIjoxMDkwLCJzaGEyNTYiOiJkYzZjZTNkZmU4YzFiNzMwMThlZWVhNGM4MjQzZDBhMDNkOTY0OTgzMDdjZDBkZGE2MTViNThlNDgyNGQzYjYzIiwiYmxvY2tzIjpbWzEwOTAsImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L19faW5pdF9fLnB5Iix7InNpemUiOjExMywic2hhMjU2IjoiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCIsImJsb2NrcyI6W1sxMTMsIjc4MDBiZGNhMWZmNzc5MjU5MDQyN2IyNWUxNmI2MjQ4NTE1MzA2NzE5YWUwN2IzNjc5MzE0YmY1YmMzYjNiYTAiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L2RhdGFiYXNlLnB5Iix7InNpemUiOjU2NjAsInNoYTI1NiI6IjZjMWM2ZDNiZGY2MTAwZTYyNzBmZmMzOTY2ZmZkNDUzZTA4MmEyMjBhYzhkMTAzN2EyM2E4ZGI3NzUyMTBkZTQiLCJibG9ja3MiOltbNTY2MCwiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvcnVudGltZS5weSIseyJzaXplIjo5NjM4LCJzaGEyNTYiOiIyODlhYmU3ZGUzY2I5MTdiNjY5Yzk3NGNhNGJhYjExMjNjOWI4NGEzNGI3Y2YwYzUzZDhmYjQ2ZjU0OGVhYzlkIiwiYmxvY2tzIjpbWzk2MzgsIjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L3N0YXRlLnB5Iix7InNpemUiOjg1NDUsInNoYTI1NiI6IjNiN2I5OGYzMDhjNTZkM2I4ZWY5MDRkNjEyNzM3Yjk3NTRhNTM1MjdhZjU1ODNiOGZmOWJlMDY0MWViY2EyYzMiLCJibG9ja3MiOltbODU0NSwiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyJdXX1dXX0=",
+    "a+K0NM0DFyYEavpJFdxgcJMhTeDKm6wi5U/Kp3VTgdMzyruQTh820nIV8yntlhGIjoPizf/ShHlgzovzOyLZBXF1aWV0c2hpZnQvMQpyYy5leHBlbnNlCjQKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NCwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6ImltYWdlL2FkYXB0ZXIucHkiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImltYWdlL2FkYXB0ZXIucHkiLHsic2l6ZSI6NDUxLCJzaGEyNTYiOiIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIiwiYmxvY2tzIjpbWzQ1MSwiMDM3MTQ5MzA2ZmQ4YzA3NTNiZTQ0OGRkYWIyZjFmMzQ0Mzg4MmE3MmFiMTBmYjM5ZGVjODhhODkyZTI1YWZjYiJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL19faW5pdF9fLnB5Iix7InNpemUiOjg1LCJzaGEyNTYiOiI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4IiwiYmxvY2tzIjpbWzg1LCI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4Il1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19tYWluX18ucHkiLHsic2l6ZSI6NDM2LCJzaGEyNTYiOiI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIiwiYmxvY2tzIjpbWzQzNiwiODRhMzk3YzAzZjVjM2JlZGY4ZWY5YmE4NDM4ZGFkOTEwMzc2YzllMmNlYmI0OWFkZjYwMTI1M2MwNjRlZDgwYSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2FwcC5weSIseyJzaXplIjo1NzYyLCJzaGEyNTYiOiIyOTMzYzZhNTEzNTZhZWY2ZDBjNjQ4Nzc3MDZjODU2NTAwYWQ5YmJlMTlhNzJiMDIxNzllMzI2M2VlMTA3OWZkIiwiYmxvY2tzIjpbWzU3NjIsIjI5MzNjNmE1MTM1NmFlZjZkMGM2NDg3NzcwNmM4NTY1MDBhZDliYmUxOWE3MmIwMjE3OWUzMjYzZWUxMDc5ZmQiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9kYi5weSIseyJzaXplIjoyMzE1LCJzaGEyNTYiOiI0OWVhNjMwNGYxNjEwNjhlM2Q2OTcwYWE1ZWQwNmNjNDM1ZGJkOTg1MjZlMmNiNDY3YmNhNTM0NTEyMjg4YjQ5IiwiYmxvY2tzIjpbWzIzMTUsIjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9leHBvcnQucHkiLHsic2l6ZSI6NjQ1LCJzaGEyNTYiOiI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIiwiYmxvY2tzIjpbWzY0NSwiNDczYWM5NGYzZjRkODU1MzM2YzFiNGFhMTU2YzdmNzhmZWExZmI3NjFmMDcxZDEwOTM0MWQ2NzMzZjAyNmI5MCJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL21vZGVscy5weSIseyJzaXplIjoxMDkwLCJzaGEyNTYiOiJkYzZjZTNkZmU4YzFiNzMwMThlZWVhNGM4MjQzZDBhMDNkOTY0OTgzMDdjZDBkZGE2MTViNThlNDgyNGQzYjYzIiwiYmxvY2tzIjpbWzEwOTAsImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L19faW5pdF9fLnB5Iix7InNpemUiOjExMywic2hhMjU2IjoiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCIsImJsb2NrcyI6W1sxMTMsIjc4MDBiZGNhMWZmNzc5MjU5MDQyN2IyNWUxNmI2MjQ4NTE1MzA2NzE5YWUwN2IzNjc5MzE0YmY1YmMzYjNiYTAiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L2RhdGFiYXNlLnB5Iix7InNpemUiOjU2NjAsInNoYTI1NiI6IjZjMWM2ZDNiZGY2MTAwZTYyNzBmZmMzOTY2ZmZkNDUzZTA4MmEyMjBhYzhkMTAzN2EyM2E4ZGI3NzUyMTBkZTQiLCJibG9ja3MiOltbNTY2MCwiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvcnVudGltZS5weSIseyJzaXplIjo5NjM4LCJzaGEyNTYiOiIyODlhYmU3ZGUzY2I5MTdiNjY5Yzk3NGNhNGJhYjExMjNjOWI4NGEzNGI3Y2YwYzUzZDhmYjQ2ZjU0OGVhYzlkIiwiYmxvY2tzIjpbWzk2MzgsIjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L3N0YXRlLnB5Iix7InNpemUiOjg1NDUsInNoYTI1NiI6IjNiN2I5OGYzMDhjNTZkM2I4ZWY5MDRkNjEyNzM3Yjk3NTRhNTM1MjdhZjU1ODNiOGZmOWJlMDY0MWViY2EyYzMiLCJibG9ja3MiOltbODU0NSwiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyJdXX1dXX0="
+  ]
+}

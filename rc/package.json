@@ -1,0 +1,18 @@
+{
+  "name": "quietshift-rc",
+  "version": "1.0.0-rc.1",
+  "description": "QuietShift Studio, SDK project tools and managed desktop installations",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "admin.cjs", "assist.py", "cli.cjs", "device.cjs", "index.cjs", "index.d.ts",
+    "project.cjs", "reader.js", "support.cjs", "engine", "README.md"
+  ],
+  "type": "commonjs",
+  "engines": { "node": ">=24.5" },
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "bin": { "qs": "cli.cjs" },
+  "dependencies": { "quietshift": "0.6.0", "quietshift-electron": "0.6.0", "quietshift-native": "0.7.0" },
+  "bundledDependencies": [ "quietshift", "quietshift-electron", "quietshift-native" ]
+}

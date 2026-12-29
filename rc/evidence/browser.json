@@ -1,0 +1,177 @@
+{
+  "before": {
+    "phase": "idle",
+    "version": 4,
+    "pid": 11144,
+    "hwnd": 49220652,
+    "rect": [
+      38,
+      38,
+      820,
+      594
+    ],
+    "title": "Expense Tracker - Edition 2",
+    "active": true,
+    "leased": true,
+    "supervisor": 43852,
+    "desktop": "3630e826adc1ec55",
+    "signed": "ad5ab71651d7a5d5d3260970522dd07baac9523749e713360f35d005e354041c",
+    "rows": [
+      9135,
+      9258
+    ]
+  },
+  "after": {
+    "phase": "idle",
+    "version": 5,
+    "pid": 29108,
+    "hwnd": 397472,
+    "rect": [
+      38,
+      38,
+      820,
+      594
+    ],
+    "title": "Expense Tracker - Edition 5",
+    "active": true,
+    "leased": true,
+    "supervisor": 43852,
+    "desktop": "3630e826adc1ec55",
+    "signed": "a90e73124864df830c39cbba355f9f22b69585f3035970b94e03b243ec4b7d0e",
+    "rows": [
+      9135,
+      9258,
+      1855
+    ]
+  },
+  "state": {
+    "id": "rc.expense",
+    "kind": "python",
+    "version": 5,
+    "registered": 3,
+    "policy": {
+      "mode": "rollback",
+      "minimum": 2,
+      "threshold": 50
+    },
+    "guard": {
+      "project": "rc.expense",
+      "version": 5,
+      "mode": "rollback",
+      "minimum": 2,
+      "threshold": 50,
+      "state": "watching",
+      "reason": "",
+      "changed": 1798431992137,
+      "samples": 1,
+      "failures": 0
+    },
+    "decisions": [
+      {
+        "project": "rc.expense",
+        "version": 5,
+        "mode": "rollback",
+        "minimum": 2,
+        "threshold": 50,
+        "state": "watching",
+        "reason": "",
+        "changed": 1798431992137,
+        "samples": 1,
+        "failures": 0
+      },
+      {
+        "project": "rc.expense",
+        "version": 3,
+        "mode": "rollback",
+        "minimum": 2,
+        "threshold": 50,
+        "state": "restored",
+        "reason": "已重新签发 v4",
+        "changed": 1798431914516,
+        "samples": 2,
+        "failures": 1
+      }
+    ],
+    "history": [
+      {
+        "version": 5,
+        "percent": 100,
+        "paused": 0,
+        "fromVersion": null,
+        "hash": "a90e73124864df830c39cbba355f9f22b69585f3035970b94e03b243ec4b7d0e"
+      },
+      {
+        "version": 4,
+        "percent": 100,
+        "paused": 0,
+        "fromVersion": 2,
+        "hash": "ad5ab71651d7a5d5d3260970522dd07baac9523749e713360f35d005e354041c"
+      },
+      {
+        "version": 3,
+        "percent": 62,
+        "paused": 1,
+        "fromVersion": null,
+        "hash": "60fcfec4787b3272d9ac3f05ae0e64e4e2bec140b8bb0365c94bb4cb16f09801"
+      },
+      {
+        "version": 2,
+        "percent": 100,
+        "paused": 0,
+        "fromVersion": null,
+        "hash": "53fde47de53710e860908bf216afa6329d82ab654aae60b348245717f464966d"
+      },
+      {
+        "version": 1,
+        "percent": 100,
+        "paused": 0,
+        "fromVersion": null,
+        "hash": "639347d6a40701b147f7ad7c14ee33b3a6f761a024367d50bc8073295e3c1e43"
+      }
+    ],
+    "stats": {
+      "attempts": 9,
+      "success": 8,
+      "failed": 1,
+      "devices": 3,
+      "reporting": 3,
+      "reasons": [
+        {
+          "reason": "health",
+          "n": 1
+        }
+      ],
+      "series": [
+        {
+          "version": 5,
+          "ok": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "version": 4,
+          "ok": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "version": 3,
+          "ok": 1,
+          "failed": 1,
+          "skipped": 0
+        },
+        {
+          "version": 2,
+          "ok": 3,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "downloaded": 34572,
+      "saved": 249110
+    }
+  },
+  "manifest": "2b9b60d25c1af9ab77413702755a987c37a8b3e844ce614237cbdc29653ea390",
+  "bundle": "YykrRPf3JqkHh/+8AqDEgOxEja3c2TZt97czZ1KuQqMp7SG9jzOaPybAq6Ii9UwvfSmSKDmFF827VchXLNitCXF1aWV0c2hpZnQvMQpyYy5leHBlbnNlCjUKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NSwib3JpZ2luIjo1LCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6ImltYWdlL2FkYXB0ZXIucHkiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImltYWdlL2FkYXB0ZXIucHkiLHsic2l6ZSI6NDUxLCJzaGEyNTYiOiIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIiwiYmxvY2tzIjpbWzQ1MSwiMDM3MTQ5MzA2ZmQ4YzA3NTNiZTQ0OGRkYWIyZjFmMzQ0Mzg4MmE3MmFiMTBmYjM5ZGVjODhhODkyZTI1YWZjYiJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL19faW5pdF9fLnB5Iix7InNpemUiOjg1LCJzaGEyNTYiOiI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4IiwiYmxvY2tzIjpbWzg1LCI2NmUwMTBlNzMwMjMwMmVhMzBkZjE5MDgzMzkyMzJmNzY4ZjY0NzJjMjEyZDA4YjI2N2EzMDM0Y2YwYzliODc4Il1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19tYWluX18ucHkiLHsic2l6ZSI6NDM2LCJzaGEyNTYiOiI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIiwiYmxvY2tzIjpbWzQzNiwiODRhMzk3YzAzZjVjM2JlZGY4ZWY5YmE4NDM4ZGFkOTEwMzc2YzllMmNlYmI0OWFkZjYwMTI1M2MwNjRlZDgwYSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2FwcC5weSIseyJzaXplIjo1NzYyLCJzaGEyNTYiOiJmZWMxZTEwMTY3NTVmZTFiOWY5ZGQyZGE0NTY5NmM2NmJkZWRiNWMwMmEwMDk1NDI2MDM5MzZhZTQyNGNjNDdlIiwiYmxvY2tzIjpbWzU3NjIsImZlYzFlMTAxNjc1NWZlMWI5ZjlkZDJkYTQ1Njk2YzY2YmRlZGI1YzAyYTAwOTU0MjYwMzkzNmFlNDI0Y2M0N2UiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9kYi5weSIseyJzaXplIjoyMzE1LCJzaGEyNTYiOiI0OWVhNjMwNGYxNjEwNjhlM2Q2OTcwYWE1ZWQwNmNjNDM1ZGJkOTg1MjZlMmNiNDY3YmNhNTM0NTEyMjg4YjQ5IiwiYmxvY2tzIjpbWzIzMTUsIjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9leHBvcnQucHkiLHsic2l6ZSI6NjQ1LCJzaGEyNTYiOiI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIiwiYmxvY2tzIjpbWzY0NSwiNDczYWM5NGYzZjRkODU1MzM2YzFiNGFhMTU2YzdmNzhmZWExZmI3NjFmMDcxZDEwOTM0MWQ2NzMzZjAyNmI5MCJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL21vZGVscy5weSIseyJzaXplIjoxMDkwLCJzaGEyNTYiOiJkYzZjZTNkZmU4YzFiNzMwMThlZWVhNGM4MjQzZDBhMDNkOTY0OTgzMDdjZDBkZGE2MTViNThlNDgyNGQzYjYzIiwiYmxvY2tzIjpbWzEwOTAsImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L19faW5pdF9fLnB5Iix7InNpemUiOjExMywic2hhMjU2IjoiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCIsImJsb2NrcyI6W1sxMTMsIjc4MDBiZGNhMWZmNzc5MjU5MDQyN2IyNWUxNmI2MjQ4NTE1MzA2NzE5YWUwN2IzNjc5MzE0YmY1YmMzYjNiYTAiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L2RhdGFiYXNlLnB5Iix7InNpemUiOjU2NjAsInNoYTI1NiI6IjZjMWM2ZDNiZGY2MTAwZTYyNzBmZmMzOTY2ZmZkNDUzZTA4MmEyMjBhYzhkMTAzN2EyM2E4ZGI3NzUyMTBkZTQiLCJibG9ja3MiOltbNTY2MCwiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvcnVudGltZS5weSIseyJzaXplIjo5NjM4LCJzaGEyNTYiOiIyODlhYmU3ZGUzY2I5MTdiNjY5Yzk3NGNhNGJhYjExMjNjOWI4NGEzNGI3Y2YwYzUzZDhmYjQ2ZjU0OGVhYzlkIiwiYmxvY2tzIjpbWzk2MzgsIjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiXV19XSxbImltYWdlL3F1aWV0c2hpZnRfYXNzaXN0L3N0YXRlLnB5Iix7InNpemUiOjg1NDUsInNoYTI1NiI6IjNiN2I5OGYzMDhjNTZkM2I4ZWY5MDRkNjEyNzM3Yjk3NTRhNTM1MjdhZjU1ODNiOGZmOWJlMDY0MWViY2EyYzMiLCJibG9ja3MiOltbODU0NSwiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyJdXX1dXX0=",
+  "sha256": "3977c9f4e58fabd7ebf0584dd57e73e1ffff9d7dd9544e561d0e4ae8ff7d8e2c"
+}
