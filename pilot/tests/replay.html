@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾页 · 连续升级与故障恢复</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#1b3236);font:14px/1.5 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif);--low:var(--muted-foreground,#56706f);--stroke:var(--border,#dce5e4);--jade:var(--chart-2,#008372);--blue:var(--chart-1,#4666cc);--warn:var(--chart-5,#b95624);font-variant-numeric:tabular-nums}
+header,article,.pair,nav,.slider,.barline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:6px 0 12px}
+.head{font-weight:700;font-size:16px;letter-spacing:.02em}
+small,footer,.hint{color:var(--low);font-size:12px}
+button{font:inherit;font-weight:540;min-height:34px;border:1px solid var(--stroke);background:var(--card,#fff);color:var(--card-foreground,#1d4141);padding:5px 12px;border-radius:var(--radius,9px);cursor:pointer}
+button:hover{background:var(--accent,#eaf3ef);color:var(--accent-foreground,#1d4141)}
+button[aria-pressed="true"],#play{background:var(--primary,#185448);color:var(--primary-foreground,#fff);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,#0f8975)}
+article{padding:16px;align-items:flex-start;border-radius:var(--radius,14px);background:var(--muted,#f0f6f3)}
+h2,p{margin:0} h2{font-size:19px;font-weight:670} p{margin-top:6px;font-size:13px}
+.badge{font-size:19px;text-align:right;flex-shrink:0;font-weight:680}
+.pair{padding:14px 0;border-bottom:1px solid var(--stroke);gap:22px}
+.column{flex:1;min-width:0}
+.barline{font-size:13px;flex-wrap:wrap;gap:5px}
+strong{font-size:17px;white-space:nowrap}strong small{font-weight:500}
+.track{height:7px;background:var(--muted,#e6efed);border-radius:9px;overflow:hidden;margin:8px 0 0}.track div{height:100%;border-radius:9px}
+#chat{background:var(--jade)}#file{background:var(--blue)}#chatN{color:var(--jade)}#fileN{color:var(--blue)}
+#plot{margin:12px 1px 3px;position:relative;height:90px}svg{position:absolute;width:100%;height:100%;overflow:visible}
+#mark{position:absolute;top:0;bottom:0;border-left:1.5px solid var(--foreground,#173834)}
+.fault{position:absolute;top:0;bottom:0;border-left:1px dashed var(--warn)}.fault span{font-size:11px;color:var(--warn);background:var(--background,#fff);position:absolute;top:0;right:4px;white-space:nowrap}
+.slider{padding-bottom:10px}.slider input{min-width:65px;flex:1;accent-color:var(--jade);margin:0;height:22px;cursor:pointer}.slider button{font-size:13px;min-width:68px}.time{font:13px var(--font-mono,monospace);min-width:57px;text-align:right}
+nav{gap:5px}nav button{flex:1;font-size:13px;padding:5px 3px}
+footer{margin-top:10px;line-height:1.7}
+@media(max-width:495px){.head{font-size:14px}header{flex-wrap:wrap;gap:2px}article{flex-wrap:wrap;gap:6px}h2,.badge{font-size:16px}.pair{gap:14px}.barline{flex-direction:column;align-items:flex-start;gap:2px}strong{font-size:15px}nav button{font-size:12px}#plot{height:78px}}
+</style>
+<header><span class="head">拾页 · 真实任务回放</span><small id="meta"></small></header>
+<article><div><h2 id="status"></h2><p id="story"></p></div><div class="badge" id="badge"></div></article>
+<div class="pair">
+<div class="column"><div class="barline">回答片段<strong id="chatN"></strong></div><div class="track"><div id="chat"></div></div></div>
+<div class="column"><div class="barline">样本下载<strong id="fileN"></strong></div><div class="track"><div id="file"></div></div></div>
+</div>
+<div id="plot">
+<svg viewBox="0 0 640 100" preserveAspectRatio="none" role="img" aria-label="本机问答和文件下载完成比例，两条曲线按采样记录绘制">
+<path d="M0 10H640M0 50H640M0 90H640" stroke="var(--stroke)" stroke-dasharray="3 4" fill="none"/>
+<path id="a" stroke="var(--jade)" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path id="b" stroke="var(--blue)" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="fault" id="fault"><span>终止 v4</span></div><div id="mark"></div>
+</div>
+<div class="slider"><button id="play">播放</button><input type="range" id="seek" aria-label="实测时间" min="0"><span class="time" id="clock"></span></div>
+<nav aria-label="切换关键帧"></nav>
+<footer id="details"></footer>
+<script>
+const data=__DATA__, q=id=>document.getElementById(id), put=(id,text)=>{q(id).textContent=text};
+const frames=data.frames, w=data.windows, first=frames[0][0], end=frames.at(-1)[0], total=64*1048576;
+const pct=t=>Math.max(0,Math.min(1,(t-first)/(end-first)));
+const duration=data.ready-data.fail, labels=['初始','v4 试用','接回 v3','确认 v5','完成'];
+const focus=[w[0],w[8],w[9],w[12],null];
+let handle,position=0;
+const slider=q('seek');
+slider.max=frames.length-1;
+const nearest=t=>frames.reduce((n,f,i)=>Math.abs(f[0]-t)<Math.abs(frames[n][0]-t)?i:n,0);
+function draw(id,index,max){
+  q(id).setAttribute('d',frames.map((f,i)=>(i?'L':'M')+(pct(f[0])*640).toFixed(1)+' '+(90-80*f[index]/max).toFixed(2)).join(' '));
+}
+draw('a',3,data.chunks);draw('b',4,total);
+q('fault').style.left=pct(data.fail)*100+'%';
+put('meta',frames.length+' 次采样 · 后台进程 '+data.worker);
+put('details','从开始切换到进入观察期，四次分别为 '+data.timings.join('、')+' ms。折线按界面采样绘制。点击关键帧可查看双窗口检查时的读数。');
+function render(i,choice=-1){
+  position=i;slider.value=i;
+  let [ms,v,pid,chat,size]=frames[i];
+  const windowRow=focus[choice];
+  if(windowRow)({ms,version:v,pid,chat,size}=windowRow);
+  const complete=i===frames.length-1, recovered=ms>=data.ready && v===3 && ms<w[10].ms;
+  let title='v'+v+' 正在编辑',note='主窗口和助手同时打开，后台进程持续接收回答与下载数据。',tag='PID '+pid;
+  if(complete){
+    title='v5 · 两项任务完成';note='回答和下载文件均通过校验。离线重开后读取了原任务，没有再次请求。';tag='2 / 2';
+  }else if(recovered){
+    title='v3 接回原来的两个窗口';note='从终止请求到 v3 恢复可用。未提交事务已回滚，最后输入、选区和草稿都已恢复。';tag=duration+' ms';
+  }else if(v===4){
+    title='v4 · 故障注入前';note='已保留 v3 进程。测试会在观察期内终止 v4，留下未提交的数据库事务。';
+    if(ms>=data.fail){title='v4 进程被终止';note='等待原窗口恢复，后台任务保持运行。'}
+  }else if(v===5){
+    title=ms>=w[12].ms?'v5 已确认':'v5 进入观察期';note='重新签发 v3 的功能。更新沿用已有资源块，本次新增资源下载为 0 字节。';
+  }else if(v===3 && ms>=w[10].ms){
+    note='编辑已恢复，最新输入即将随 v5 一起交接。';
+  }else if(v===2 || v===3){
+    note=v===2?'新版显示字符数，正在进行的任务仍由同一个后台进程处理。':'字符数和行数一起显示。下一次升级会在观察期内遇到故障。';
+  }
+  put('status',title);put('story',note);put('badge',tag);
+  put('clock',(ms/1000).toFixed(2)+' s');
+  q('chatN').innerHTML=chat+' <small>/ '+data.chunks+'</small>';
+  q('fileN').innerHTML=(size/1048576).toFixed(2)+' <small>/ 64 MiB</small>';
+  q('chat').style.width=100*chat/data.chunks+'%';
+  q('file').style.width=100*size/total+'%';
+  q('mark').style.left=pct(ms)*100+'%';
+  document.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-pressed',String(choice===n)));
+}
+function stop(){clearInterval(handle);handle=null;put('play','播放')}
+function jump(n){stop();render(focus[n]?nearest(focus[n].ms):frames.length-1,n)}
+labels.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>jump(i);document.querySelector('nav').append(b)});
+slider.oninput=()=>{stop();render(Number(slider.value))};
+q('play').onclick=()=>{
+  if(handle)return stop();
+  if(position===frames.length-1)render(0);
+  const start=performance.now(), offset=frames[position][0];put('play','暂停');
+  handle=setInterval(()=>{
+    const ms=offset+2*(performance.now()-start);
+    let i=position;
+    while(i<frames.length-1 && frames[i+1][0]<=ms)i++;
+    render(i);
+    if(i===frames.length-1)stop();
+  },35);
+};
+jump(2);
+</script>
+</html>

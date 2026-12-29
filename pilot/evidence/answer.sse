@@ -1,0 +1,972 @@
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"role":"assistant","content":null}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"【"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"故事"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"名称"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"】"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"《"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"》"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n\n"}}],"created":1798374935,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"【"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"故事"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"内容"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"】"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"：\n\n"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"遥远"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"未来"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"地球"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"上的"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"已经"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"发展"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"到了"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"令人"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"惊叹"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的地步"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"拥有"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"超"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"乎"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"想象"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的能力"}}],"created":1798374936,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"能"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"飞行"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"能"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"行走"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"能"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"思考"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"能"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"战斗"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"然而"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"最"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"令人"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"瞩"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"目的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"是"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374937,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"这些"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"是"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"发明"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"有的"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"是"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"自己"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"创造"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374938,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"【"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"故事"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"结构"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"】"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"：\n\n"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"1"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第一"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"诞生"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374939,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"是"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"创造"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"拥有"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"超"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"乎"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"想象"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的能力"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"但"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"2"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374940,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第二"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"冒险"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374941,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"3"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第三"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374942,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"挑战"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374943,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"4"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第四"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"友谊"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374944,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374945,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"5"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第五"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"牺牲"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374946,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374947,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"6"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第六"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"回归"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374948,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374949,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"7"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"第七"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"段"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"启示"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374950,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。\n\n"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"8"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"."}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" **"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"结尾"}}],"created":1798374951,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"**"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"："}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"晚"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"安"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"\n"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"  "}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" -"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" "}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"在"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"人类"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"生活中"}}],"created":1798374952,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"扮演"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"着"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"重要的"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"角色"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"它们"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"的"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"和"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇气"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"让人"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"敬"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"佩"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"晚"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"安"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"机器人"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"小"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"侠"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"愿"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"你"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"永远"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"快乐"}}],"created":1798374953,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"永远"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"勇敢"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"，"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"永远"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"智慧"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"。"}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":"stop","index":0,"delta":{}}],"created":1798374954,"id":"chatcmpl-A0B0zDJYvGCGbbaobAkLzu73fY1MpGow","model":"Qwen2.5-0.5B-Instruct","system_fingerprint":"b13710-5090ef288","object":"chat.completion.chunk","timings":{"cache_n":0,"prompt_n":59,"prompt_ms":840.987,"prompt_per_token_ms":14.254016949152541,"prompt_per_second":70.1556623348518,"predicted_n":484,"predicted_ms":18664.951,"predicted_per_token_ms":38.64379089026915,"predicted_per_second":25.877378408333353}}
+
+data: [DONE]
+

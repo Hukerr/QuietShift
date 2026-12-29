@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuietShift · 澄言</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol viewBox="0 0 40 40" id="brand">
+  <rect width="40" height="40" fill="#087b6a" rx="12"/>
+  <path d="M10 23 C11 10 19 8 30 10 C30 20 26 31 14 29 L9 33 L12 26Q23 22 26 15Q18 21 10 23" fill="white"/>
+  <circle cx="12.5" cy="12" r="3" fill="#b2eb94"/>
+</symbol></defs></svg>
+<aside id="rail">
+  <div class="identity"><svg width="34" height="34"><use href="#brand"/></svg><div><b>澄言</b><small>QUIETSHIFT</small></div>
+  <button id="theme" data-icon="moon" title="深色模式"></button></div>
+  <button id="create" data-icon="plus">新建对话<kbd>Ctrl N</kbd></button>
+  <label class="search"><i data-icon="search"></i><input id="filter" maxlength="100" placeholder="搜索对话和附件" aria-label="搜索对话和附件"><kbd>Ctrl K</kbd></label>
+  <nav><button id="recent" class="chosen">全部对话</button><button id="archive">已归档</button></nav>
+  <div id="threads"></div>
+  <button id="storage" data-icon="drive"><span><b>本地工作区</b><small id="sync">已保存到此设备</small></span><i data-icon="info"></i></button>
+</aside>
+<main id="main">
+  <header>
+    <button data-icon="sidebar" id="toggle" title="切换侧边栏"></button>
+    <div class="heading"><h1 id="title">新对话</h1><small id="caption"></small></div>
+    <button id="version" title="查看升级记录"><i id="dot"></i><span id="build">v1</span><span id="phase"></span></button>
+    <button data-icon="find" id="find" title="在对话中查找 (Ctrl F)" hidden></button>
+    <button data-icon="outline" id="outline" title="对话目录" hidden></button>
+    <button data-icon="more" id="more" title="管理对话"></button>
+    <section id="actions" popover>
+      <button id="rename" data-icon="edit">重命名</button>
+      <button id="pin" data-icon="pin">置顶</button>
+      <button id="move" data-icon="box">归档</button>
+    </section>
+    <section id="findbox" hidden><input id="needle" placeholder="查找当前对话" maxlength="100"><span id="hits"></span>
+      <button id="prev" data-icon="up" title="上一条"></button><button id="next" data-icon="down" title="下一条"></button>
+      <button id="endfind" data-icon="x" title="关闭"></button></section>
+  </header>
+  <section id="timeline" aria-label="对话记录">
+    <div class="wrap" id="history">
+      <button id="older" hidden>加载更早的消息</button>
+      <div id="messages"></div>
+    </div>
+    <section id="welcome" hidden>
+      <svg width="54" height="54"><use href="#brand"/></svg>
+      <h2>今天，想聊点什么？</h2>
+      <p id="intro">与 AI 一起整理思路，或从一份文档开始。</p>
+      <div class="suggest">
+        <button data-icon="feather" data-prompt="请用中文写一个关于机器人的童话故事，分成五段，约300字，最后以「晚安。」结尾。"><b>写一个故事</b><small>机器人的森林奇遇</small></button>
+        <button data-icon="compass" data-prompt="请写一份 Markdown 格式的周末旅行清单，包含出发前、在路上、回程三个小节，各用三条短句。"><b>准备一场旅行</b><small>整理周末出行清单</small></button>
+        <button data-icon="code" data-prompt="请给出一段 Python 代码，读取 CSV 文件并统计每列的空值数量。用 Markdown 代码块展示，再简短解释。"><b>帮我写代码</b><small>用 Python 分析数据</small></button>
+      </div>
+    </section>
+  </section>
+  <footer>
+    <div class="wrap">
+      <button id="bottom" hidden data-icon="down" title="回到最新回复"></button>
+      <div id="composer">
+        <div id="files"></div>
+        <textarea id="draft" rows="2" maxlength="12000" readonly placeholder="输入消息，或拖入文本文件…" aria-label="输入消息"></textarea>
+        <div class="bar">
+          <input type="file" id="upload" multiple hidden>
+          <button id="attach" data-icon="attach" title="添加 UTF-8 文本或代码文件"></button>
+          <button id="model" data-icon="chip"><span id="modelname"></span></button>
+          <span id="chars"></span><button id="send" data-icon="up" title="发送消息"></button>
+        </div>
+      </div>
+      <button id="unarchive" hidden>恢复这条对话以继续交流</button>
+      <div class="hint"><small id="connection"></small><small>Enter 发送 · Shift Enter 换行</small></div>
+    </div>
+  </footer>
+</main>
+<dialog id="modal">
+  <div class="top"><h3 id="subject"></h3><button data-icon="x" title="关闭" id="dismiss"></button></div>
+  <div id="detail"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="display.js"></script>
+<script src="app.js"></script>
+<script src="handover.js"></script>
+</body></html>

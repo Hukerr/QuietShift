@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澄言 · 升级实测回放</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#172620);font:14px/1.55 var(--font-sans,"Segoe UI"),"Microsoft YaHei",sans-serif}
+header,nav,.row,.stats,#bars,.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h3{font-size:15px;margin:0}
+button{font:inherit;cursor:pointer;padding:4px 9px;font-size:12px;background:var(--background,#fff);color:inherit;border-radius:var(--radius,7px);border:1px solid var(--border,#d4deda)}
+button:hover{background:var(--accent,#eef5f2);color:var(--accent-foreground,#0c392e)}
+button[aria-pressed=true]{background:var(--primary,#106650);color:var(--primary-foreground,#fff);border-color:transparent}
+.stats{margin:14px 0 12px;gap:14px}
+.stats div{flex:1;min-width:84px}
+.stats b{font-size:20px;line-height:1.2;letter-spacing:-.4px;display:block}
+small,.range{font-size:12px;color:var(--muted-foreground,#52655d)}
+#tracks{position:relative}
+#bars,#hidden{gap:0;height:16px;border-radius:5px;overflow:hidden;flex-wrap:nowrap;background:var(--muted,#f0f3f1)}
+#hidden{position:relative;margin-bottom:4px}
+#hidden span{position:absolute;inset-block:0;background:var(--chart-3,#775fc2)}
+#marker{pointer-events:none;background:var(--foreground,#172620);width:2px;position:absolute;inset-block:-2px;border-radius:2px}
+#bars i{flex-basis:0}
+#controls{gap:5px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring,#158657);outline-offset:2px}
+#waiting{font-size:12px;min-height:1.55em;margin-top:3px;color:var(--muted-foreground,#52655d)}
+#play{font-variant-numeric:tabular-nums}
+nav{gap:4px}
+header h3{margin-right:auto}
+#bars i{display:block;height:100%;background:var(--chart-1,#3071b4)}
+#bars i[data-ver="4"]{background:var(--chart-2,#159273)}
+#bars i[data-ver="0"]{background:var(--chart-4,#e3982e)}
+.range{margin:12px 0 5px}
+input{display:block;width:100%;margin:3px 0 8px;accent-color:var(--primary,#106650);cursor:ew-resize}
+#time{font:12px var(--font-mono,Consolas),monospace;font-variant-numeric:tabular-nums}
+.steps{gap:5px;margin:10px 0 12px}
+.steps button{font-size:11.5px;padding:3px 7px}
+#box{background:var(--muted,#f3f6f5);padding:16px;border-radius:var(--radius,10px)}
+#copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;max-height:92px;min-height:65px;overflow:auto;font-size:13px;line-height:1.65}
+.blue,.green{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--chart-1,#3071b4)}
+.green{background:var(--chart-2,#159273)}
+.orange{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--chart-4,#e3982e)}
+.purple{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--chart-3,#775fc2)}
+</style>
+</head>
+<body>
+<header><h3>连续发布三个版本，跳过中间版</h3>
+<nav aria-label="发布节奏"><button id="slow">间隔 2.6 秒</button><button id="fast">间隔 440 毫秒</button></nav>
+<nav aria-label="试运行结果"><button id="upgrade">正常升级</button><button id="crash">新版崩溃回退</button></nav></header>
+<div class="stats">
+<div><b id="total"></b><small>回答总时长</small></div>
+<div><b id="cost"></b><small>窗口交接</small></div>
+<div><b id="count"></b><small>模型输出段数</small></div>
+<div><b id="outcome"></b><small id="metric"></small></div>
+</div>
+<div class="row range"><span><i class="purple"></i>后台候选　<i class="blue"></i>前台 v1　<i class="green"></i>前台 v4<span id="recover" hidden>　<i class="orange"></i>恢复中</span></span>
+<div class="row" id="controls"><span id="time"></span><button id="play">播放</button></div></div>
+<div id="tracks"><div id="hidden"></div><div id="bars"></div><span id="marker"></span></div>
+<input id="seek" type="range" min="0" step="1" aria-label="拖动回看生成进度">
+<div id="steps" class="steps"></div>
+<section id="box">
+<div class="row"><b id="title"></b><small id="progress"></small></div>
+<div id="waiting"></div>
+<div id="copy"></div>
+</section>
+<small>拖动时间轴或点击事件，可查看各阶段已写入数据库的内容。上轨显示候选从启动到退出或开始交接，下轨显示前台宿主。每组目标回复都只请求了一次。</small>
+<script>
+const runs=/*CAPTURE*/{};
+const $=id=>document.getElementById(id);
+let data,spaced=true,crash=false,animation;
+function pause(){
+  cancelAnimationFrame(animation);
+  animation=undefined;
+  $('play').textContent='播放';
+}
+function at(ms) {
+  $('seek').value=ms;
+  const current=data.events.findLastIndex(e=>e[0]<=ms);
+  const [,name,ver]=data.events[current];
+  const count=data.times.filter(n=>n<=ms).length;
+  $('time').textContent=(ms/1000).toFixed(3)+' 秒';
+  $('marker').style.left='clamp(0px, '+100*ms/data.elapsed+'% - 1px, 100% - 2px)';
+  const hidden=data.hidden.find(([a,b])=>ms>=a&&ms<b);
+  $('waiting').textContent=hidden?'后台 v'+hidden[2]+' · PID '+hidden[3]+' · 未接管窗口':'此刻没有后台候选';
+  $('seek').setAttribute('aria-valuetext',$('time').textContent+'，'+name);
+  $('title').textContent=name+' · '+(ver?'窗口 PID '+data.pid[ver]:'等待原窗口恢复');
+  $('progress').textContent='模型 PID '+data.engine+' · '+count+' / '+data.pieces.length+' 段';
+  $('copy').textContent=data.pieces.slice(0,count).join('');
+  $('copy').scrollTop=$('copy').scrollHeight;
+  [...$('steps').children].forEach((button,i)=>button.setAttribute('aria-pressed',i===current));
+}
+function mode() {
+  pause();
+  data=runs[spaced?(crash?'spaced-crash':'spaced'):(crash?'crash':'upgrade')];
+  for (const [id,state] of Object.entries({slow:spaced,fast:!spaced,upgrade:!crash,crash})) {
+    $(id).setAttribute('aria-pressed',state);
+  }
+  $('hidden').replaceChildren();
+  for(const [a,b,v,pid] of data.hidden) {
+    const bar=document.createElement('span');
+    bar.style.left=(100*a/data.elapsed)+'%';
+    bar.style.width=(100*(b-a)/data.elapsed)+'%';
+    bar.title='v'+v+' · PID '+pid+' · '+(b-a)+' ms';
+    $('hidden').append(bar);
+  }
+  $('seek').max=data.elapsed;
+  $('cost').textContent=data.switchMs+' ms';
+  $('recover').hidden=!crash;
+  $('metric').textContent=crash?'退出至原窗口恢复':'目标回复请求';
+  const stamp=event=>data.events.find(e=>e[1]===event)[0];
+  $('outcome').textContent=crash?(stamp('v1 恢复')-stamp('v4 异常退出'))+' ms':'1 次';
+  $('count').textContent=data.pieces.length;
+  $('total').textContent=(data.elapsed/1000).toFixed(2)+' 秒';
+  $('steps').replaceChildren();
+  $('bars').replaceChildren();
+  data.events.forEach(([ms,label,v],i)=>{
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.title=(ms/1000).toFixed(3)+' 秒';
+    b.onclick=()=>{pause();at(ms);};
+    $('steps').append(b);
+    if(i+1<data.events.length){
+      const segment=document.createElement('i');
+      segment.dataset.ver=v;
+      segment.style.flexGrow=data.events[i+1][0]-ms;
+      $('bars').append(segment);
+    }
+  });
+  at(data.events.find(e=>e[1].endsWith('等待输入结束'))[0]);
+}
+$('seek').oninput=e=>{pause();at(+e.target.value);};
+$('upgrade').onclick=()=>{crash=false;mode();};
+$('crash').onclick=()=>{crash=true;mode();};
+$('slow').onclick=()=>{spaced=true;mode();};
+$('fast').onclick=()=>{spaced=false;mode();};
+$('play').onclick=()=>{
+  if(animation!==undefined){pause();return;}
+  const from=+$('seek').value;
+  const start=performance.now()-(from===data.elapsed?0:from);
+  $('play').textContent='暂停';
+  function step(now){
+    const ms=Math.max(0,Math.min(Math.round(now-start),data.elapsed));
+    at(ms);
+    if(ms===data.elapsed){pause();return;}
+    animation=requestAnimationFrame(step);
+  }
+  animation=requestAnimationFrame(step);
+};
+mode();
+</script>
+</body></html>
