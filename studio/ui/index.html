@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>QuietShift Studio</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/studio.css">
+<script defer src="/controls.js"></script>
+<script defer src="/view.js"></script>
+</head>
+<body>
+<aside>
+  <a class="brand" href="/" data-do="home"><img src="/icon.svg" width="35" height="35" alt="">QuietShift <small>STUDIO</small></a>
+  <div id="chooser"></div>
+  <nav aria-label="管理页面"></nav>
+  <footer><div id="system"></div><button data-do="power" id="power">停止服务</button></footer>
+</aside>
+<div id="shell">
+  <header><div class="line" id="crumb"></div><div class="line actions" id="tools"></div></header>
+  <main aria-live="off"></main>
+</div>
+<dialog aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请开启 JavaScript 使用 QuietShift Studio。</noscript>
+</body>
+</html>

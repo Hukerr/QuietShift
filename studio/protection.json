@@ -1,0 +1,304 @@
+{
+  "platform": "win32",
+  "engine": "v24.22.3",
+  "program": "7cb09a387239eea674d55d4e54d1b4a3fdf2127fe464b54f49b3829aa9e51d0b",
+  "cycles": [
+    {
+      "version": 2,
+      "mode": "pause",
+      "started": 0,
+      "trace": [
+        {
+          "pid": 51136,
+          "hwnd": 141235578,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 1,
+          "origin": 1,
+          "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+        },
+        {
+          "pid": 14764,
+          "hwnd": 136839660,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "observing",
+          "version": 2,
+          "origin": 2,
+          "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+        },
+        {
+          "pid": 51136,
+          "hwnd": 141235578,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 1,
+          "origin": 1,
+          "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+        },
+        {
+          "pid": 66412,
+          "hwnd": 239207946,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 3,
+          "origin": 1,
+          "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+        }
+      ],
+      "first": {
+        "pid": 54596,
+        "hwnd": 4853976,
+        "rect": [
+          1311,
+          651,
+          2551,
+          1565
+        ],
+        "active": true,
+        "phase": "idle",
+        "version": 1,
+        "origin": 1,
+        "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+      },
+      "confirmed": {
+        "pid": 49952,
+        "hwnd": 6165792,
+        "rect": [
+          1311,
+          651,
+          2551,
+          1565
+        ],
+        "active": true,
+        "phase": "idle",
+        "version": 2,
+        "origin": 2,
+        "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+      },
+      "good": 3447,
+      "outage": 5337,
+      "local": 5737,
+      "disk": {
+        "pending": 1,
+        "reason": "health",
+        "version": 2
+      },
+      "reopened": {
+        "pid": 72856,
+        "hwnd": 3342738,
+        "rect": [
+          1311,
+          651,
+          2551,
+          1565
+        ],
+        "active": true,
+        "phase": "idle",
+        "version": 1,
+        "origin": 1,
+        "draft": "5a08eda87b65055cfe4152b83ab49a8c4e6c457e57dd01bccb551b0f15f1c524"
+      },
+      "online": 6595,
+      "decision": 6671,
+      "guard": {
+        "project": "studio.safety",
+        "version": 2,
+        "mode": "pause",
+        "minimum": 2,
+        "threshold": 50,
+        "state": "paused",
+        "reason": "1 / 2 台失败",
+        "changed": 1798343274432,
+        "samples": 2,
+        "failures": 1
+      },
+      "newDevice": 1,
+      "finished": 9193
+    },
+    {
+      "version": 4,
+      "mode": "rollback",
+      "started": 9224,
+      "trace": [
+        {
+          "pid": 81316,
+          "hwnd": 239470090,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 3,
+          "origin": 1,
+          "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+        },
+        {
+          "pid": 22432,
+          "hwnd": 3473810,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "observing",
+          "version": 4,
+          "origin": 4,
+          "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+        },
+        {
+          "pid": 81316,
+          "hwnd": 239470090,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 3,
+          "origin": 1,
+          "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+        },
+        {
+          "pid": 28732,
+          "hwnd": 25499506,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "active": true,
+          "phase": "idle",
+          "version": 5,
+          "origin": 1,
+          "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+        }
+      ],
+      "first": {
+        "pid": 14344,
+        "hwnd": 12780112,
+        "rect": [
+          1311,
+          651,
+          2551,
+          1565
+        ],
+        "active": true,
+        "phase": "idle",
+        "version": 3,
+        "origin": 1,
+        "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+      },
+      "confirmed": {
+        "pid": 55024,
+        "hwnd": 3670902,
+        "rect": [
+          1311,
+          651,
+          2551,
+          1565
+        ],
+        "active": true,
+        "phase": "idle",
+        "version": 4,
+        "origin": 4,
+        "draft": "8673bdbb84d098d6ceb90a5c3b7c140750513429eaed33fb13bbc5bb3122def3"
+      },
+      "good": 14712,
+      "outage": 16580,
+      "local": 16977,
+      "disk": {
+        "pending": 1,
+        "reason": "health",
+        "version": 4
+      },
+      "online": 16980,
+      "decision": 18903,
+      "guard": {
+        "project": "studio.safety",
+        "version": 4,
+        "mode": "rollback",
+        "minimum": 2,
+        "threshold": 50,
+        "state": "restored",
+        "reason": "已重新签发 v5",
+        "changed": 1798343286674,
+        "samples": 2,
+        "failures": 1
+      },
+      "newDevice": 5,
+      "action": {
+        "action": "自动回退",
+        "detail": "v5 · 100% ← v3",
+        "created": 1798343286674,
+        "actor": "系统"
+      },
+      "finished": 21357
+    }
+  ],
+  "manifests": [
+    "dBfwWoDjzMNvLeELpmeV8t4KQXwVwRbsGsDgBxRkdo6BfMjqnRXDVVtx+QAwiedyHcRtExA472y0+x9aHNwJCXF1aWV0c2hpZnQvMQpzdHVkaW8uc2FmZXR5CjEKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6MSwib3JpZ2luIjoxLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4NjMyLCJzaGEyNTYiOiI3Y2IwOWEzODcyMzllZWE2NzRkNTVkNGU1NGQxYjRhM2ZkZjIxMjdmZTQ2NGI1NGY0OWIzODI5YWE5ZTUxZDBiIiwiYmxvY2tzIjpbWzg2MzIsIjdjYjA5YTM4NzIzOWVlYTY3NGQ1NWQ0ZTU0ZDFiNGEzZmRmMjEyN2ZlNDY0YjU0ZjQ5YjM4MjlhYTllNTFkMGIiXV19XSxbImFjY2VudC50eHQiLHsic2l6ZSI6Nywic2hhMjU2IjoiNjQ5Mjk5OGUzYjcyNGNjYjBjMzZmMTM5OTY3MTc2ZWE5ZmRjYzAyMmMzMzk5NTI3OGYyMzY1N2I4NWFhODI3MyIsImJsb2NrcyI6W1s3LCI2NDkyOTk4ZTNiNzI0Y2NiMGMzNmYxMzk5NjcxNzZlYTlmZGNjMDIyYzMzOTk1Mjc4ZjIzNjU3Yjg1YWE4MjczIl1dfV1dfQ==",
+    "ed0L9/7R1YPUd3gR6DxB4zxlnMgW8GNRKyseFe9l0gwCptuhqupJa1cEDtmE48R+oPgDidJZWC6ZwmCcZPURB3F1aWV0c2hpZnQvMQpzdHVkaW8uc2FmZXR5CjIKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Miwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4NjMyLCJzaGEyNTYiOiI3Y2IwOWEzODcyMzllZWE2NzRkNTVkNGU1NGQxYjRhM2ZkZjIxMjdmZTQ2NGI1NGY0OWIzODI5YWE5ZTUxZDBiIiwiYmxvY2tzIjpbWzg2MzIsIjdjYjA5YTM4NzIzOWVlYTY3NGQ1NWQ0ZTU0ZDFiNGEzZmRmMjEyN2ZlNDY0YjU0ZjQ5YjM4MjlhYTllNTFkMGIiXV19XSxbImFjY2VudC50eHQiLHsic2l6ZSI6Nywic2hhMjU2IjoiYWMzY2ZlOTQxOWFmZTkzMjRiMzU0OTBiMTUxMjM0NTliOGI5NjVmNjdjN2IxNTAxNGIyODQyMmQxYTQxNzYzNCIsImJsb2NrcyI6W1s3LCJhYzNjZmU5NDE5YWZlOTMyNGIzNTQ5MGIxNTEyMzQ1OWI4Yjk2NWY2N2M3YjE1MDE0YjI4NDIyZDFhNDE3NjM0Il1dfV1dfQ==",
+    "xrGPpaLHHHPeUjxBJN8dG7aw/ukeaIyYi+bAOOSKztJlXIPDmS7wKPrH6Y4eKHdExG6upXAENQLgX27O1k+WCXF1aWV0c2hpZnQvMQpzdHVkaW8uc2FmZXR5CjMKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Mywib3JpZ2luIjoxLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4NjMyLCJzaGEyNTYiOiI3Y2IwOWEzODcyMzllZWE2NzRkNTVkNGU1NGQxYjRhM2ZkZjIxMjdmZTQ2NGI1NGY0OWIzODI5YWE5ZTUxZDBiIiwiYmxvY2tzIjpbWzg2MzIsIjdjYjA5YTM4NzIzOWVlYTY3NGQ1NWQ0ZTU0ZDFiNGEzZmRmMjEyN2ZlNDY0YjU0ZjQ5YjM4MjlhYTllNTFkMGIiXV19XSxbImFjY2VudC50eHQiLHsic2l6ZSI6Nywic2hhMjU2IjoiNjQ5Mjk5OGUzYjcyNGNjYjBjMzZmMTM5OTY3MTc2ZWE5ZmRjYzAyMmMzMzk5NTI3OGYyMzY1N2I4NWFhODI3MyIsImJsb2NrcyI6W1s3LCI2NDkyOTk4ZTNiNzI0Y2NiMGMzNmYxMzk5NjcxNzZlYTlmZGNjMDIyYzMzOTk1Mjc4ZjIzNjU3Yjg1YWE4MjczIl1dfV1dfQ==",
+    "YQpSg5ROvzsteVTeQFxzyXKHWt995I2yxpiW3hVDc8dRTyscxabQcjyG1YGF292x5+RSCmfIEAQrvQ6mjaxWAnF1aWV0c2hpZnQvMQpzdHVkaW8uc2FmZXR5CjQKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NCwib3JpZ2luIjo0LCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4NjMyLCJzaGEyNTYiOiI3Y2IwOWEzODcyMzllZWE2NzRkNTVkNGU1NGQxYjRhM2ZkZjIxMjdmZTQ2NGI1NGY0OWIzODI5YWE5ZTUxZDBiIiwiYmxvY2tzIjpbWzg2MzIsIjdjYjA5YTM4NzIzOWVlYTY3NGQ1NWQ0ZTU0ZDFiNGEzZmRmMjEyN2ZlNDY0YjU0ZjQ5YjM4MjlhYTllNTFkMGIiXV19XSxbImFjY2VudC50eHQiLHsic2l6ZSI6Nywic2hhMjU2IjoiZWZkMjliMWE3NzQ1NmE2M2YyMzU1ZDUzMzhmODAxNzU0NmFjYzEyMDU5YWE0YzE0NWM1MmNmMWMwZjhiNjIxZiIsImJsb2NrcyI6W1s3LCJlZmQyOWIxYTc3NDU2YTYzZjIzNTVkNTMzOGY4MDE3NTQ2YWNjMTIwNTlhYTRjMTQ1YzUyY2YxYzBmOGI2MjFmIl1dfV1dfQ==",
+    "rVxbSfRTjocUEcMAr0VpRBjhh/JNxeC8vhA88+o62Q30G/njxR1/kK6psD6v6T2qQQv2wQWztU/4z2vdC1AAAHF1aWV0c2hpZnQvMQpzdHVkaW8uc2FmZXR5CjUKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NSwib3JpZ2luIjoxLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4NjMyLCJzaGEyNTYiOiI3Y2IwOWEzODcyMzllZWE2NzRkNTVkNGU1NGQxYjRhM2ZkZjIxMjdmZTQ2NGI1NGY0OWIzODI5YWE5ZTUxZDBiIiwiYmxvY2tzIjpbWzg2MzIsIjdjYjA5YTM4NzIzOWVlYTY3NGQ1NWQ0ZTU0ZDFiNGEzZmRmMjEyN2ZlNDY0YjU0ZjQ5YjM4MjlhYTllNTFkMGIiXV19XSxbImFjY2VudC50eHQiLHsic2l6ZSI6Nywic2hhMjU2IjoiNjQ5Mjk5OGUzYjcyNGNjYjBjMzZmMTM5OTY3MTc2ZWE5ZmRjYzAyMmMzMzk5NTI3OGYyMzY1N2I4NWFhODI3MyIsImJsb2NrcyI6W1s3LCI2NDkyOTk4ZTNiNzI0Y2NiMGMzNmYxMzk5NjcxNzZlYTlmZGNjMDIyYzMzOTk1Mjc4ZjIzNjU3Yjg1YWE4MjczIl1dfV1dfQ=="
+  ],
+  "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0V84VTJ6HVGaKoa5BULqG08rDAe7MKjdybbyHW+Da1M=\n-----END PUBLIC KEY-----\n",
+  "series": [
+    {
+      "version": 5,
+      "ok": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "version": 4,
+      "ok": 1,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "version": 3,
+      "ok": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "version": 2,
+      "ok": 1,
+      "failed": 1,
+      "skipped": 0
+    }
+  ]
+}

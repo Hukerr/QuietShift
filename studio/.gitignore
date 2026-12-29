@@ -1,0 +1,10 @@
+node_modules/
+sample/
+__pycache__/
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.qsbak
+*.studio.json
+tauri/target/

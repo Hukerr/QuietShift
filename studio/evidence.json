@@ -1,0 +1,382 @@
+{
+  "electron": {
+    "engine": "v24.22.3",
+    "editor": [
+      {
+        "version": 1,
+        "pid": 7584,
+        "hwnd": 129827804,
+        "rect": [
+          1125,
+          506,
+          2715,
+          1585
+        ],
+        "focused": true
+      },
+      {
+        "version": 2,
+        "pid": 62752,
+        "hwnd": 3410178,
+        "rect": [
+          1125,
+          506,
+          2715,
+          1585
+        ],
+        "focused": true,
+        "feature": "lines",
+        "draft": "a92c550ed665fb8f8f0df9851bf086ecbbf028b16bf457bce4cc42d87ef4792c",
+        "start": 12,
+        "end": 21,
+        "direction": "backward",
+        "scroll": 193.3333282470703,
+        "preview": 142,
+        "signed": "13c9e4233fdbc7be68b8b5108c7d9e0704c8eec194a8ac2cf144001abef67725",
+        "reused": 113299,
+        "downloaded": 1924
+      },
+      {
+        "version": 3,
+        "pid": 76876,
+        "hwnd": 8657476,
+        "rect": [
+          1125,
+          506,
+          2715,
+          1585
+        ],
+        "focused": true,
+        "feature": "bytes",
+        "draft": "b4d451ea2e0a353bfeedf0a1ca4e24770efc6fd11718ef84e40a413552f213fa",
+        "start": 12,
+        "end": 21,
+        "direction": "backward",
+        "scroll": 193.3333282470703,
+        "preview": 142,
+        "signed": "260e9d233e24381e24a7c9677133525f0442c044cb36cf9e344d3357ade661f2",
+        "reused": 115232,
+        "downloaded": 0
+      }
+    ],
+    "stats": {
+      "attempts": 2,
+      "reporting": 1,
+      "success": 2,
+      "failed": 0,
+      "skipped": 0,
+      "avgMs": 1546,
+      "saved": 228531,
+      "downloaded": 1924,
+      "devices": 1,
+      "lab": false,
+      "reasons": [],
+      "recent": [
+        {
+          "version": 3,
+          "duration": 1561,
+          "result": "success",
+          "reason": "",
+          "reused": 115232,
+          "resumed": 0,
+          "downloaded": 0,
+          "created": 1798343313583
+        },
+        {
+          "version": 2,
+          "duration": 1530,
+          "result": "success",
+          "reason": "",
+          "reused": 113299,
+          "resumed": 0,
+          "downloaded": 1924,
+          "created": 1798343311770
+        }
+      ],
+      "series": [
+        {
+          "version": 3,
+          "ok": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "version": 2,
+          "ok": 1,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "delayed": 0
+    },
+    "initialPercent": 1,
+    "bucket": 2704
+  },
+  "native": [
+    {
+      "kind": "python",
+      "program": "7cb09a387239eea674d55d4e54d1b4a3fdf2127fe464b54f49b3829aa9e51d0b",
+      "windows": [
+        {
+          "version": 1,
+          "origin": 1,
+          "phase": "idle",
+          "hwnd": 6554500,
+          "active": true,
+          "pid": 53628,
+          "visible": true,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "6fb4182c957763b843aaac0c49f4607085df36737ea29b48f75ae4ec7171daa9"
+        },
+        {
+          "version": 2,
+          "origin": 2,
+          "phase": "idle",
+          "hwnd": 7340328,
+          "active": true,
+          "pid": 22904,
+          "visible": true,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "8ec5604162b5d03f28e7218ff7dcc7f051b30946e98986316082ec5602c7c7ad"
+        },
+        {
+          "version": 3,
+          "origin": 1,
+          "phase": "idle",
+          "hwnd": 4327176,
+          "active": true,
+          "pid": 34548,
+          "visible": true,
+          "rect": [
+            1311,
+            651,
+            2551,
+            1565
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "b2d3d992e8af79224e734f579a1c56253e2013630242677a09bba58a6957bd96"
+        }
+      ],
+      "stats": {
+        "attempts": 2,
+        "reporting": 1,
+        "success": 2,
+        "failed": 0,
+        "skipped": 0,
+        "avgMs": 2417,
+        "saved": 17271,
+        "downloaded": 7,
+        "devices": 1,
+        "lab": false,
+        "reasons": [],
+        "recent": [
+          {
+            "version": 3,
+            "duration": 2405,
+            "result": "success",
+            "reason": "",
+            "reused": 8639,
+            "resumed": 0,
+            "downloaded": 0,
+            "created": 1798343928299
+          },
+          {
+            "version": 2,
+            "duration": 2428,
+            "result": "success",
+            "reason": "",
+            "reused": 8632,
+            "resumed": 0,
+            "downloaded": 7,
+            "created": 1798343925530
+          }
+        ],
+        "series": [
+          {
+            "version": 3,
+            "ok": 1,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "version": 2,
+            "ok": 1,
+            "failed": 0,
+            "skipped": 0
+          }
+        ],
+        "delayed": 0
+      }
+    },
+    {
+      "kind": "tauri",
+      "program": "0235a801ed6a1f23bc09c11aacdb9478045aa849190c307cd073a4dc4742bb73",
+      "windows": [
+        {
+          "version": 1,
+          "origin": 1,
+          "phase": "idle",
+          "hwnd": 7605754,
+          "active": true,
+          "pid": 41816,
+          "visible": true,
+          "rect": [
+            1300,
+            592,
+            2540,
+            1506
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "6fb4182c957763b843aaac0c49f4607085df36737ea29b48f75ae4ec7171daa9"
+        },
+        {
+          "version": 2,
+          "origin": 2,
+          "phase": "observing",
+          "hwnd": 11798006,
+          "active": true,
+          "pid": 52040,
+          "visible": true,
+          "rect": [
+            1300,
+            592,
+            2540,
+            1506
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "8ec5604162b5d03f28e7218ff7dcc7f051b30946e98986316082ec5602c7c7ad"
+        },
+        {
+          "version": 1,
+          "origin": 1,
+          "phase": "idle",
+          "hwnd": 7605754,
+          "active": true,
+          "pid": 41816,
+          "visible": true,
+          "rect": [
+            1300,
+            592,
+            2540,
+            1506
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "8ec5604162b5d03f28e7218ff7dcc7f051b30946e98986316082ec5602c7c7ad"
+        },
+        {
+          "version": 3,
+          "origin": 1,
+          "phase": "idle",
+          "hwnd": 240649738,
+          "active": true,
+          "pid": 26104,
+          "visible": true,
+          "rect": [
+            1300,
+            592,
+            2540,
+            1506
+          ],
+          "minimized": false,
+          "maximized": false,
+          "draft": "b2d3d992e8af79224e734f579a1c56253e2013630242677a09bba58a6957bd96"
+        }
+      ],
+      "waits": [
+        {
+          "mode": "minimize",
+          "pid": 41816,
+          "version": 2,
+          "phase": "waiting",
+          "ms": 726,
+          "minimized": true,
+          "visible": true,
+          "active": true
+        },
+        {
+          "mode": "hide",
+          "pid": 41816,
+          "version": 3,
+          "phase": "waiting",
+          "ms": 728,
+          "minimized": false,
+          "visible": false,
+          "active": true
+        }
+      ],
+      "stats": {
+        "attempts": 2,
+        "reporting": 1,
+        "success": 1,
+        "failed": 1,
+        "skipped": 0,
+        "avgMs": 2442,
+        "saved": 7582215,
+        "downloaded": 7,
+        "devices": 1,
+        "lab": false,
+        "reasons": [
+          {
+            "reason": "health",
+            "n": 1
+          }
+        ],
+        "recent": [
+          {
+            "version": 3,
+            "duration": 2442,
+            "result": "success",
+            "reason": "",
+            "reused": 7582215,
+            "resumed": 0,
+            "downloaded": 0,
+            "created": 1798343934203
+          },
+          {
+            "version": 2,
+            "duration": 1800,
+            "result": "failure",
+            "reason": "health",
+            "reused": 7582208,
+            "resumed": 0,
+            "downloaded": 7,
+            "created": 1798343931311
+          }
+        ],
+        "series": [
+          {
+            "version": 3,
+            "ok": 1,
+            "failed": 0,
+            "skipped": 0
+          },
+          {
+            "version": 2,
+            "ok": 0,
+            "failed": 1,
+            "skipped": 0
+          }
+        ],
+        "delayed": 0
+      }
+    }
+  ]
+}
