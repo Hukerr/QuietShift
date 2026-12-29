@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietshift-assist"
+version = "0.9.8"
+description = "QuietShift project inspector and handover adapter for Python Tk"
+requires-python = ">=3.11"
+
+[project.scripts]
+qs-assist = "quietshift_assist.cli:main"
+
+[tool.setuptools]
+packages = ["quietshift_assist", "quietshift_assist.assets"]
+
+[tool.setuptools.package-data]
+quietshift_assist = ["assets/*.cjs", "assets/*.py", "assets/*.tgz"]

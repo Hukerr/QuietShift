@@ -1,0 +1,123 @@
+{
+  "windows": [
+    {
+      "kind": "ledger",
+      "title": "Expense Tracker",
+      "hwnd": 10358244,
+      "active": true,
+      "pid": 36344,
+      "visible": true,
+      "rect": [
+        228,
+        228,
+        1010,
+        784
+      ]
+    },
+    {
+      "kind": "ledger",
+      "title": "Expense Tracker",
+      "hwnd": 397396,
+      "active": true,
+      "pid": 41764,
+      "visible": true,
+      "rect": [
+        228,
+        228,
+        1010,
+        784
+      ]
+    }
+  ],
+  "records": [
+    [
+      2360,
+      "Food"
+    ]
+  ],
+  "wheel": "5bf35bc172b285ed413afc761831f4e8c60a09330edbcb8f1a4cbb1433187eb9",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+QnZQB++FvaXUg7Usq6pDjG6VZMVCwARwmt2ce2xXj4=\n-----END PUBLIC KEY-----\n",
+  "release": "1RZSpZpK9W/dV6VdKLWqkyD/9fIOnYTggHIkHJUsVGvgMPNNao6PU0ddaUEtTjJiTRjXNJ+Kxw34+qk3KkyrDnF1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LmFzc2lzdC5sZWRnZXIKMgp7ImZvcm1hdCI6InF1aWV0c2hpZnQvbmF0aXZlLzEiLCJ2ZXJzaW9uIjoyLCJvcmlnaW4iOjIsImZyYW1ld29yayI6InB5dGhvbiIsImVudHJ5IjoiaW1hZ2UvYWRhcHRlci5weSIsIm9zIjoid2luMzIiLCJhcmNoIjoieDY0IiwiZW50cmllcyI6W1siaW1hZ2UvYWRhcHRlci5weSIseyJzaXplIjo0NTEsInNoYTI1NiI6IjAzNzE0OTMwNmZkOGMwNzUzYmU0NDhkZGFiMmYxZjM0NDM4ODJhNzJhYjEwZmIzOWRlYzg4YTg5MmUyNWFmY2IiLCJibG9ja3MiOltbNDUxLCIwMzcxNDkzMDZmZDhjMDc1M2JlNDQ4ZGRhYjJmMWYzNDQzODgyYTcyYWIxMGZiMzlkZWM4OGE4OTJlMjVhZmNiIl1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvX19pbml0X18ucHkiLHsic2l6ZSI6ODUsInNoYTI1NiI6IjY2ZTAxMGU3MzAyMzAyZWEzMGRmMTkwODMzOTIzMmY3NjhmNjQ3MmMyMTJkMDhiMjY3YTMwMzRjZjBjOWI4NzgiLCJibG9ja3MiOltbODUsIjY2ZTAxMGU3MzAyMzAyZWEzMGRmMTkwODMzOTIzMmY3NjhmNjQ3MmMyMTJkMDhiMjY3YTMwMzRjZjBjOWI4NzgiXV19XSxbImltYWdlL2V4cGVuc2VfdHJhY2tlci9fX21haW5fXy5weSIseyJzaXplIjo0MzYsInNoYTI1NiI6Ijg0YTM5N2MwM2Y1YzNiZWRmOGVmOWJhODQzOGRhZDkxMDM3NmM5ZTJjZWJiNDlhZGY2MDEyNTNjMDY0ZWQ4MGEiLCJibG9ja3MiOltbNDM2LCI4NGEzOTdjMDNmNWMzYmVkZjhlZjliYTg0MzhkYWQ5MTAzNzZjOWUyY2ViYjQ5YWRmNjAxMjUzYzA2NGVkODBhIl1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvYXBwLnB5Iix7InNpemUiOjU3NTAsInNoYTI1NiI6ImNmZmZiNjI2MjFjNzZmNjllMzQ3YTNjODE1ZmVkYWVkZTNhNjgwYjRiNGYxODhkNDcwY2NkNDA0YTU5ZDA2MzMiLCJibG9ja3MiOltbNTc1MCwiY2ZmZmI2MjYyMWM3NmY2OWUzNDdhM2M4MTVmZWRhZWRlM2E2ODBiNGI0ZjE4OGQ0NzBjY2Q0MDRhNTlkMDYzMyJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2RiLnB5Iix7InNpemUiOjIzMTUsInNoYTI1NiI6IjQ5ZWE2MzA0ZjE2MTA2OGUzZDY5NzBhYTVlZDA2Y2M0MzVkYmQ5ODUyNmUyY2I0NjdiY2E1MzQ1MTIyODhiNDkiLCJibG9ja3MiOltbMjMxNSwiNDllYTYzMDRmMTYxMDY4ZTNkNjk3MGFhNWVkMDZjYzQzNWRiZDk4NTI2ZTJjYjQ2N2JjYTUzNDUxMjI4OGI0OSJdXX1dLFsiaW1hZ2UvZXhwZW5zZV90cmFja2VyL2V4cG9ydC5weSIseyJzaXplIjo2NDUsInNoYTI1NiI6IjQ3M2FjOTRmM2Y0ZDg1NTMzNmMxYjRhYTE1NmM3Zjc4ZmVhMWZiNzYxZjA3MWQxMDkzNDFkNjczM2YwMjZiOTAiLCJibG9ja3MiOltbNjQ1LCI0NzNhYzk0ZjNmNGQ4NTUzMzZjMWI0YWExNTZjN2Y3OGZlYTFmYjc2MWYwNzFkMTA5MzQxZDY3MzNmMDI2YjkwIl1dfV0sWyJpbWFnZS9leHBlbnNlX3RyYWNrZXIvbW9kZWxzLnB5Iix7InNpemUiOjEwOTAsInNoYTI1NiI6ImRjNmNlM2RmZThjMWI3MzAxOGVlZWE0YzgyNDNkMGEwM2Q5NjQ5ODMwN2NkMGRkYTYxNWI1OGU0ODI0ZDNiNjMiLCJibG9ja3MiOltbMTA5MCwiZGM2Y2UzZGZlOGMxYjczMDE4ZWVlYTRjODI0M2QwYTAzZDk2NDk4MzA3Y2QwZGRhNjE1YjU4ZTQ4MjRkM2I2MyJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvX19pbml0X18ucHkiLHsic2l6ZSI6MTEzLCJzaGEyNTYiOiI3ODAwYmRjYTFmZjc3OTI1OTA0MjdiMjVlMTZiNjI0ODUxNTMwNjcxOWFlMDdiMzY3OTMxNGJmNWJjM2IzYmEwIiwiYmxvY2tzIjpbWzExMywiNzgwMGJkY2ExZmY3NzkyNTkwNDI3YjI1ZTE2YjYyNDg1MTUzMDY3MTlhZTA3YjM2NzkzMTRiZjViYzNiM2JhMCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3QvZGF0YWJhc2UucHkiLHsic2l6ZSI6NTY2MCwic2hhMjU2IjoiNmMxYzZkM2JkZjYxMDBlNjI3MGZmYzM5NjZmZmQ0NTNlMDgyYTIyMGFjOGQxMDM3YTIzYThkYjc3NTIxMGRlNCIsImJsb2NrcyI6W1s1NjYwLCI2YzFjNmQzYmRmNjEwMGU2MjcwZmZjMzk2NmZmZDQ1M2UwODJhMjIwYWM4ZDEwMzdhMjNhOGRiNzc1MjEwZGU0Il1dfV0sWyJpbWFnZS9xdWlldHNoaWZ0X2Fzc2lzdC9ydW50aW1lLnB5Iix7InNpemUiOjk2MzgsInNoYTI1NiI6IjI4OWFiZTdkZTNjYjkxN2I2NjljOTc0Y2E0YmFiMTEyM2M5Yjg0YTM0YjdjZjBjNTNkOGZiNDZmNTQ4ZWFjOWQiLCJibG9ja3MiOltbOTYzOCwiMjg5YWJlN2RlM2NiOTE3YjY2OWM5NzRjYTRiYWIxMTIzYzliODRhMzRiN2NmMGM1M2Q4ZmI0NmY1NDhlYWM5ZCJdXX1dLFsiaW1hZ2UvcXVpZXRzaGlmdF9hc3Npc3Qvc3RhdGUucHkiLHsic2l6ZSI6ODU0NSwic2hhMjU2IjoiM2I3Yjk4ZjMwOGM1NmQzYjhlZjkwNGQ2MTI3MzdiOTc1NGE1MzUyN2FmNTU4M2I4ZmY5YmUwNjQxZWJjYTJjMyIsImJsb2NrcyI6W1s4NTQ1LCIzYjdiOThmMzA4YzU2ZDNiOGVmOTA0ZDYxMjczN2I5NzU0YTUzNTI3YWY1NTgzYjhmZjliZTA2NDFlYmNhMmMzIl1dfV1dfQ==",
+  "buildMs": 1248,
+  "report": {
+    "format": "quietshift/assist/1",
+    "ready": true,
+    "roots": [
+      {
+        "module": "expense_tracker.app",
+        "name": "ExpenseApp",
+        "args": 1,
+        "initial_focus": "amount_entry",
+        "refresh": true
+      }
+    ],
+    "repositories": [
+      {
+        "module": "expense_tracker.db",
+        "name": "ExpenseRepository",
+        "attribute": "_conn"
+      }
+    ],
+    "files": {
+      "expense_tracker/__init__.py": "66e010e7302302ea30df1908339232f768f6472c212d08b267a3034cf0c9b878",
+      "expense_tracker/__main__.py": "84a397c03f5c3bedf8ef9ba8438dad910376c9e2cebb49adf601253c064ed80a",
+      "expense_tracker/app.py": "cfffb62621c76f69e347a3c815fedaede3a680b4b4f188d470ccd404a59d0633",
+      "expense_tracker/db.py": "49ea6304f161068e3d6970aa5ed06cc435dbd98526e2cb467bca534512288b49",
+      "expense_tracker/export.py": "473ac94f3f4d855336c1b4aa156c7f78fea1fb761f071d109341d6733f026b90",
+      "expense_tracker/models.py": "dc6ce3dfe8c1b73018eeea4c8243d0a03d96498307cd0dda615b58e4824d3b63"
+    },
+    "findings": [
+      {
+        "file": "__main__.py",
+        "line": 17,
+        "level": "review",
+        "code": "LIFETIME",
+        "suggestion": "交由宿主管理主循环与关闭动作"
+      },
+      {
+        "file": "app.py",
+        "line": 117,
+        "level": "review",
+        "code": "MODAL",
+        "suggestion": "模态操作需在结束后再交接"
+      },
+      {
+        "file": "app.py",
+        "line": 130,
+        "level": "review",
+        "code": "MODAL",
+        "suggestion": "模态操作需在结束后再交接"
+      },
+      {
+        "file": "app.py",
+        "line": 135,
+        "level": "review",
+        "code": "MODAL",
+        "suggestion": "模态操作需在结束后再交接"
+      },
+      {
+        "file": "app.py",
+        "line": 144,
+        "level": "review",
+        "code": "MODAL",
+        "suggestion": "模态操作需在结束后再交接"
+      },
+      {
+        "file": "db.py",
+        "line": 26,
+        "level": "review",
+        "code": "SQLITE",
+        "suggestion": "仓库需支持内存初始化、固定结构及单一连接，写权限由 SDK 切换"
+      },
+      {
+        "file": "export.py",
+        "line": 13,
+        "level": "review",
+        "code": "IO",
+        "suggestion": "确认文件输出仅由活动窗口执行"
+      }
+    ]
+  },
+  "adapter": "from quietshift_assist.runtime import run\n\n\ndef build(session):\n    from expense_tracker.app import ExpenseApp as Window\n    from expense_tracker.db import ExpenseRepository as Store\n    root = Window(session.sqlite(Store, 'application.db', '_conn'))\n    session.refresh = root.refresh\n    session.initial_focus = vars(root).get('amount_entry')\n    return root\n\n\ndef configure(session):\n    pass\n\n\nif __name__ == \"__main__\":\n    run(build, configure)\n",
+  "python": "3.14.2"
+}

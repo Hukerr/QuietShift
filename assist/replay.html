@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简账 · 更新与回退实测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 var(--font-sans,system-ui),"Microsoft YaHei",sans-serif;color:var(--foreground,#172623);background:var(--background,#fff)}
+h2{font-size:18px;letter-spacing:-.25px;margin:0 0 4px}
+p{margin:6px 0 14px}
+small,dt,summary{color:var(--muted-foreground,#536660)}
+small{display:block;font-size:12px;margin:0 0 12px}
+.switch{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+label{padding:8px 0;border-radius:var(--radius,10px);font-weight:550;font-size:13px;text-align:center;cursor:pointer;color:var(--muted-foreground,#536660);background:var(--muted,#eef3f0)}
+label:hover,summary:hover{color:var(--accent-foreground,#17322e);background:var(--accent,#dbe9e5)}
+.switch:focus-visible ~ nav{outline:2px solid var(--ring,#157363)}
+#s0:checked~nav label:nth-child(1),#s1:checked~nav label:nth-child(2),#s2:checked~nav label:nth-child(3),#s3:checked~nav label:nth-child(4),#s4:checked~nav label:nth-child(5){color:var(--primary-foreground,#fff);background:var(--primary,#17463c)}
+article{display:none;margin:10px 0;padding:16px;border:1px solid var(--border,#dce4e1);border-radius:var(--radius,12px);background:var(--card,#fff);color:var(--card-foreground,#16211e)}
+#s0:checked~.p0,#s1:checked~.p1,#s2:checked~.p2,#s3:checked~.p3,#s4:checked~.p4{display:block}
+header{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+b{font-size:16px}strong{font-size:20px;font-variant-numeric:tabular-nums;color:var(--chart-2,#18735d)}
+dl{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin:10px 0 0;border-top:1px solid var(--border,#dce4e1);padding-top:12px}
+dt{font-size:12px}dd{font-weight:550;font-size:14px;margin:2px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+summary{cursor:pointer;padding:8px 0;font-size:13px}
+.pictures{display:grid;grid-template-columns:2.54fr 1fr;align-items:start;gap:8px;margin-bottom:14px;max-width:1690px}
+img{display:block;width:100%;height:auto;border-radius:var(--radius,8px);border:1px solid var(--border,#dce4e1)}
+@media(max-width:560px){dl{grid-template-columns:1fr 1fr}nav{gap:3px}label{font-size:12px}dd{font-size:13px}.pictures{grid-template-columns:1fr}.pictures img+img{max-width:240px}}
+</style>
+</head>
+<body>
+<h2>简账 · 一次故障回退的前后</h2>
+<small>选择阶段查看同一轮实测。对照第 3、4 步的账目和备忘，再对照两次 v2 的窗口句柄。</small>
+<input class="switch" id="s0" name="s" type="radio"><input class="switch" id="s1" name="s" type="radio">
+<input class="switch" id="s2" name="s" type="radio"><input class="switch" id="s3" name="s" type="radio" checked>
+<input class="switch" id="s4" name="s" type="radio">
+<nav aria-label="切换阶段"><label for="s0">v1 就绪</label><label for="s1">v2 接手</label><label for="s2">v3 试用</label><label for="s3">退回 v2</label><label for="s4">v4 确认</label></nav>
+<article class="p0"><header><b>v1 就绪</b><strong>等待采样 1108 ms</strong></header><p>数据库仍有未结束的写事务。v2 已启动，两个候选窗口保持隐藏。</p><dl><div><dt>进程 PID</dt><dd>42120</dd></div><div><dt>已入账</dt><dd>48 笔</dd></div><div><dt>待入账</dt><dd>¥ 13.60</dd></div><div><dt>窗口句柄</dt><dd>462950 / 1642636</dd></div><div><dt>备忘选区</dt><dd>32.2 – 35.2</dd></div><div><dt>备忘摘要</dt><dd>48fdadbe8a…</dd></div></dl></article><article class="p1"><header><b>v2 接手</b><strong>交接 118 ms</strong></header><p>事务结束，v2 接手。原来选中的第 19 笔和编辑到一半的备注都还在。</p><dl><div><dt>进程 PID</dt><dd>42724</dd></div><div><dt>已入账</dt><dd>48 笔</dd></div><div><dt>待入账</dt><dd>¥ 13.60</dd></div><div><dt>窗口句柄</dt><dd>200794 / 4132944</dd></div><div><dt>备忘选区</dt><dd>32.2 – 35.2</dd></div><div><dt>备忘摘要</dt><dd>48fdadbe8a…</dd></div></dl></article><article class="p2"><header><b>v3 试用</b><strong>交接 109 ms</strong></header><p>观察期内再入账一笔、编辑备忘，收到快照后主动终止 v3。</p><dl><div><dt>进程 PID</dt><dd>6440</dd></div><div><dt>已入账</dt><dd>50 笔</dd></div><div><dt>待入账</dt><dd>¥ 85.27</dd></div><div><dt>窗口句柄</dt><dd>594068 / 855884</dd></div><div><dt>备忘选区</dt><dd>32.2 – 35.2</dd></div><div><dt>备忘摘要</dt><dd>1fda2c59ca…</dd></div></dl></article><article class="p3"><header><b>退回 v2</b><strong>恢复 207 ms</strong></header><p>原来的 v2 进程和两个窗口句柄都恢复了。v3 已提交的账目仍在库中。</p><dl><div><dt>进程 PID</dt><dd>42724</dd></div><div><dt>已入账</dt><dd>50 笔</dd></div><div><dt>待入账</dt><dd>¥ 85.27</dd></div><div><dt>窗口句柄</dt><dd>200794 / 4132944</dd></div><div><dt>备忘选区</dt><dd>32.2 – 35.2</dd></div><div><dt>备忘摘要</dt><dd>1fda2c59ca…</dd></div></dl></article><article class="p4"><header><b>v4 确认</b><strong>交接 119 ms</strong></header><p>v2 内容按 v4 重新签发。之后再新增一笔、删除一笔，断开更新源仍能重开 50 笔。</p><dl><div><dt>进程 PID</dt><dd>39408</dd></div><div><dt>已入账</dt><dd>50 笔</dd></div><div><dt>待入账</dt><dd>¥ 85.27</dd></div><div><dt>窗口句柄</dt><dd>2820902 / 2166824</dd></div><div><dt>备忘选区</dt><dd>32.2 – 35.2</dd></div><div><dt>备忘摘要</dt><dd>1fda2c59ca…</dd></div></dl></article>
+<small>Windows 独立桌面单次记录。交接从切换开始计至观察期，恢复从请求终止计至旧版就绪。</small>
+<details><summary>查看体验程序的双窗口截图 · v2 分类小计</summary>
+<div class="pictures"><img src="evidence/ledger2.png" alt="简账第二版主窗口"><img src="evidence/memo2.png" alt="票据备忘"></div></details>
+<details><summary>查看体验程序的双窗口截图 · v4 重新签发</summary>
+<div class="pictures"><img src="evidence/ledger4.png" alt="简账第四版主窗口"><img src="evidence/memo4.png" alt="票据备忘"></div></details>
+<small>截图来自另一次无故障的体验程序运行，使用 48 笔样例。上方记录来自带测试指令的版本。</small>
+</body></html>
