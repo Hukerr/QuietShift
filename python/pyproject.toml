@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietshift"
+version = "0.2.0"
+description = "Embedded signed component updates with task-level version pinning"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=42"]
+readme = "README.md"
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.setuptools]
+packages = ["quietshift"]

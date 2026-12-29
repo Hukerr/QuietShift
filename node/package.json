@@ -1,0 +1,20 @@
+{
+  "name": "quietshift",
+  "version": "0.2.0",
+  "description": "Embeddable signed component updates with per-task version pinning for Node.js.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "bin": {
+    "quietshift": "bin.cjs"
+  },
+  "files": [
+    "*.cjs",
+    "index.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
