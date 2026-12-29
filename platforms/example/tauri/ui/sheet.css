@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 4%; height: 100vh; display: flex; flex-direction: column;
+  font: 13px "Microsoft YaHei UI", sans-serif; background: #faf7ef; color: #254c49;
+}
+header, .status, footer { display: flex; align-items: center; gap: 12px; }
+header { min-height: 64px; }
+strong { font: bold 24px "SimSun", serif; letter-spacing: 4px; }
+b { color: #c66945; }
+#version { margin-left: auto; border: 1px solid #d8cdbc; padding: 4px 12px; border-radius: 24px; font-size: 12px; }
+section { background: #e7e0cc; }
+canvas { width: 100%; height: clamp(80px, 18vw, 33vh); display: block; image-rendering: pixelated; }
+#progress { width: 0; background-color: #c96543; height: 3px; }
+.status, footer { justify-content: space-between; color: #596c63; font-size: 12px; }
+.status { min-height: 42px; font-variant-numeric: tabular-nums; }
+footer { min-height: 48px; border-top: 1px solid #dddacf; }
+textarea { flex: 1; width: 100%; min-height: 32px; border: 0; outline: 0; background: transparent; color: #213a37;
+  font: 17px/1.8 "Microsoft YaHei UI", sans-serif; resize: none; padding: 6px 0; }
+textarea::selection { background: #f6ca9d; }

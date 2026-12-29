@@ -1,0 +1,1193 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32",
+  "arch": "x64",
+  "hosts": [
+    {
+      "ms": 921,
+      "pid": 30680,
+      "version": 1,
+      "framework": "python",
+      "origin": 1
+    },
+    {
+      "ms": 2276,
+      "pid": 31408,
+      "version": 2,
+      "framework": "tauri",
+      "origin": 2,
+      "hidden": 1
+    },
+    {
+      "ms": 4817,
+      "pid": 10524,
+      "version": 3,
+      "framework": "python",
+      "origin": 3,
+      "hidden": 1
+    },
+    {
+      "ms": 7806,
+      "pid": 34716,
+      "version": 4,
+      "framework": "tauri",
+      "origin": 2,
+      "hidden": 1
+    },
+    {
+      "ms": 10024,
+      "pid": 34504,
+      "version": 5,
+      "framework": "python",
+      "origin": 3
+    },
+    {
+      "ms": 11117,
+      "pid": 75136,
+      "version": 6,
+      "framework": "python",
+      "origin": 6
+    },
+    {
+      "ms": 11317,
+      "pid": 14244,
+      "version": 7,
+      "framework": "python",
+      "origin": 3
+    },
+    {
+      "ms": 13510,
+      "pid": 28892,
+      "version": 8,
+      "framework": "tauri",
+      "origin": 2
+    },
+    {
+      "ms": 15611,
+      "pid": 72268,
+      "version": 7,
+      "framework": "python",
+      "origin": 3
+    }
+  ],
+  "phases": [
+    {
+      "ms": 1209,
+      "phase": "idle",
+      "pid": 30680,
+      "version": 1
+    },
+    {
+      "ms": 2099,
+      "phase": "preparing",
+      "pid": 30680,
+      "version": 1
+    },
+    {
+      "ms": 2772,
+      "phase": "waiting",
+      "pid": 30680,
+      "version": 1
+    },
+    {
+      "ms": 3393,
+      "phase": "switching",
+      "pid": 30680,
+      "version": 1
+    },
+    {
+      "ms": 3673,
+      "phase": "observing",
+      "pid": 31408,
+      "version": 2
+    },
+    {
+      "ms": 4548,
+      "phase": "idle",
+      "pid": 31408,
+      "version": 2
+    },
+    {
+      "ms": 4803,
+      "phase": "preparing",
+      "pid": 31408,
+      "version": 2
+    },
+    {
+      "ms": 5229,
+      "phase": "waiting",
+      "pid": 31408,
+      "version": 2
+    },
+    {
+      "ms": 5816,
+      "phase": "switching",
+      "pid": 31408,
+      "version": 2
+    },
+    {
+      "ms": 6009,
+      "phase": "observing",
+      "pid": 10524,
+      "version": 3
+    },
+    {
+      "ms": 6884,
+      "phase": "idle",
+      "pid": 10524,
+      "version": 3
+    },
+    {
+      "ms": 7656,
+      "phase": "preparing",
+      "pid": 10524,
+      "version": 3
+    },
+    {
+      "ms": 8229,
+      "phase": "waiting",
+      "pid": 10524,
+      "version": 3
+    },
+    {
+      "ms": 8871,
+      "phase": "switching",
+      "pid": 10524,
+      "version": 3
+    },
+    {
+      "ms": 8943,
+      "phase": "observing",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 9813,
+      "phase": "idle",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 10011,
+      "phase": "preparing",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 10461,
+      "phase": "switching",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 10545,
+      "phase": "observing",
+      "pid": 34504,
+      "version": 5
+    },
+    {
+      "ms": 10812,
+      "phase": "recovering",
+      "pid": 34504,
+      "version": 5
+    },
+    {
+      "ms": 10928,
+      "phase": "idle",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 11105,
+      "phase": "preparing",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 11202,
+      "phase": "idle",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 11306,
+      "phase": "preparing",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 11682,
+      "phase": "switching",
+      "pid": 34716,
+      "version": 4
+    },
+    {
+      "ms": 11753,
+      "phase": "observing",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 12634,
+      "phase": "idle",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 13347,
+      "phase": "preparing",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 13900,
+      "phase": "switching",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 13986,
+      "phase": "observing",
+      "pid": 28892,
+      "version": 8
+    },
+    {
+      "ms": 14279,
+      "phase": "recovering",
+      "pid": 28892,
+      "version": 8
+    },
+    {
+      "ms": 14547,
+      "phase": "idle",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 14728,
+      "phase": "closed",
+      "pid": 14244,
+      "version": 7
+    },
+    {
+      "ms": 16144,
+      "phase": "idle",
+      "pid": 72268,
+      "version": 7
+    }
+  ],
+  "releases": [
+    {
+      "ms": 2056,
+      "type": "queued",
+      "version": 2,
+      "offline": false
+    },
+    {
+      "ms": 2098,
+      "type": "selected",
+      "version": 2
+    },
+    {
+      "ms": 4548,
+      "type": "activated",
+      "version": 2
+    },
+    {
+      "ms": 4764,
+      "type": "queued",
+      "version": 3,
+      "offline": false
+    },
+    {
+      "ms": 4803,
+      "type": "selected",
+      "version": 3
+    },
+    {
+      "ms": 6884,
+      "type": "activated",
+      "version": 3
+    },
+    {
+      "ms": 7075,
+      "type": "queued",
+      "version": 4,
+      "offline": false
+    },
+    {
+      "ms": 7656,
+      "type": "selected",
+      "version": 4
+    },
+    {
+      "ms": 9813,
+      "type": "activated",
+      "version": 4
+    },
+    {
+      "ms": 9970,
+      "type": "queued",
+      "version": 5,
+      "offline": false
+    },
+    {
+      "ms": 10010,
+      "type": "selected",
+      "version": 5
+    },
+    {
+      "ms": 10928,
+      "type": "quarantined",
+      "version": 5
+    },
+    {
+      "ms": 11057,
+      "type": "queued",
+      "version": 6,
+      "offline": false
+    },
+    {
+      "ms": 11105,
+      "type": "selected",
+      "version": 6
+    },
+    {
+      "ms": 11202,
+      "type": "quarantined",
+      "version": 6
+    },
+    {
+      "ms": 11260,
+      "type": "queued",
+      "version": 7,
+      "offline": false
+    },
+    {
+      "ms": 11306,
+      "type": "selected",
+      "version": 7
+    },
+    {
+      "ms": 12634,
+      "type": "activated",
+      "version": 7
+    },
+    {
+      "ms": 12761,
+      "type": "queued",
+      "version": 8,
+      "offline": false
+    },
+    {
+      "ms": 13346,
+      "type": "selected",
+      "version": 8
+    },
+    {
+      "ms": 14547,
+      "type": "quarantined",
+      "version": 8
+    }
+  ],
+  "samples": [
+    {
+      "ms": 1631,
+      "version": 1,
+      "pid": 30680,
+      "tag": "base",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。",
+        "start": 2,
+        "end": 7,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 1,
+      "next": 15,
+      "worker": 39500,
+      "phase": "running",
+      "created": true
+    },
+    {
+      "ms": 3047,
+      "version": 1,
+      "pid": 30680,
+      "tag": "prewarm",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️",
+        "start": 4,
+        "end": 12,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 1,
+      "next": 86,
+      "worker": 39500,
+      "phase": "running",
+      "created": true
+    },
+    {
+      "ms": 4707,
+      "version": 2,
+      "pid": 31408,
+      "tag": "confirmed",
+      "active": true,
+      "created": false,
+      "focused": true,
+      "framework": "tauri",
+      "next": 105,
+      "origin": 2,
+      "phase": "running",
+      "state": {
+        "backward": true,
+        "end": 12,
+        "schema": 1,
+        "start": 4,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️"
+      },
+      "worker": 39500
+    },
+    {
+      "ms": 5459,
+      "version": 2,
+      "pid": 31408,
+      "tag": "prewarm",
+      "active": true,
+      "created": false,
+      "focused": true,
+      "framework": "tauri",
+      "next": 115,
+      "origin": 2,
+      "phase": "running",
+      "state": {
+        "backward": true,
+        "end": 12,
+        "schema": 1,
+        "start": 4,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️\n第 2 版预热时继续写 ✍️"
+      },
+      "worker": 39500
+    },
+    {
+      "ms": 7025,
+      "version": 3,
+      "pid": 10524,
+      "tag": "confirmed",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️\n第 2 版预热时继续写 ✍️",
+        "start": 4,
+        "end": 12,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 133,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 8550,
+      "version": 3,
+      "pid": 10524,
+      "tag": "prewarm",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️\n第 2 版预热时继续写 ✍️\n第 3 版预热时继续写 ✍️",
+        "start": 4,
+        "end": 12,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 151,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 9947,
+      "version": 4,
+      "pid": 34716,
+      "tag": "confirmed",
+      "active": true,
+      "created": false,
+      "focused": true,
+      "framework": "tauri",
+      "next": 168,
+      "origin": 2,
+      "phase": "running",
+      "state": {
+        "backward": true,
+        "end": 12,
+        "schema": 1,
+        "start": 4,
+        "text": "写给 🍃 远方的信\n从 Python 出发，抵达 Tauri。\n第 1 版预热时继续写 ✍️\n第 2 版预热时继续写 ✍️\n第 3 版预热时继续写 ✍️"
+      },
+      "worker": 39500
+    },
+    {
+      "ms": 10732,
+      "version": 5,
+      "pid": 34504,
+      "tag": "trial",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "第 5 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳",
+        "start": 3,
+        "end": 10,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 178,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 11026,
+      "version": 4,
+      "pid": 34716,
+      "tag": "recovered",
+      "active": true,
+      "created": false,
+      "focused": true,
+      "framework": "tauri",
+      "next": 182,
+      "origin": 2,
+      "phase": "running",
+      "state": {
+        "backward": true,
+        "end": 10,
+        "schema": 1,
+        "start": 3,
+        "text": "第 5 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳"
+      },
+      "worker": 39500
+    },
+    {
+      "ms": 12724,
+      "version": 7,
+      "pid": 14244,
+      "tag": "confirmed",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "第 5 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳",
+        "start": 3,
+        "end": 10,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 202,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 14178,
+      "version": 8,
+      "pid": 28892,
+      "tag": "trial",
+      "active": true,
+      "created": false,
+      "focused": true,
+      "framework": "tauri",
+      "next": 219,
+      "origin": 2,
+      "phase": "running",
+      "state": {
+        "backward": true,
+        "end": 10,
+        "schema": 1,
+        "start": 3,
+        "text": "第 8 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳"
+      },
+      "worker": 39500
+    },
+    {
+      "ms": 14676,
+      "version": 7,
+      "pid": 14244,
+      "tag": "recovered",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "第 8 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳",
+        "start": 3,
+        "end": 10,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 225,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 16361,
+      "version": 7,
+      "pid": 72268,
+      "tag": "offline",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "第 8 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳",
+        "start": 3,
+        "end": 10,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 246,
+      "worker": 39500,
+      "phase": "running",
+      "created": false
+    },
+    {
+      "ms": 22304,
+      "version": 7,
+      "pid": 72268,
+      "tag": "done",
+      "framework": "python",
+      "state": {
+        "schema": 1,
+        "text": "第 8 版 🍃 试用中刚写下的草稿\n旧窗口接回 🇨🇳",
+        "start": 3,
+        "end": 10,
+        "backward": true
+      },
+      "active": true,
+      "focused": true,
+      "origin": 3,
+      "next": 320,
+      "worker": 39500,
+      "phase": "completed",
+      "created": false
+    }
+  ],
+  "downloads": [
+    {
+      "ms": 2054,
+      "phase": "verified",
+      "version": 2,
+      "offline": false,
+      "manifestBytes": 1467,
+      "totalBytes": 7583744,
+      "verifiedBytes": 7583744,
+      "reusedBytes": 0,
+      "resumedBytes": 0,
+      "downloadedBytes": 7583744,
+      "localBytes": 0,
+      "requests": 16
+    },
+    {
+      "ms": 4761,
+      "phase": "verified",
+      "version": 3,
+      "offline": false,
+      "manifestBytes": 321,
+      "totalBytes": 8899,
+      "verifiedBytes": 8899,
+      "reusedBytes": 0,
+      "resumedBytes": 0,
+      "downloadedBytes": 8899,
+      "localBytes": 0,
+      "requests": 1
+    },
+    {
+      "ms": 7071,
+      "phase": "verified",
+      "version": 4,
+      "offline": false,
+      "manifestBytes": 1467,
+      "totalBytes": 7583744,
+      "verifiedBytes": 7583744,
+      "reusedBytes": 7583744,
+      "resumedBytes": 0,
+      "downloadedBytes": 0,
+      "localBytes": 0,
+      "requests": 0
+    },
+    {
+      "ms": 9967,
+      "phase": "verified",
+      "version": 5,
+      "offline": false,
+      "manifestBytes": 321,
+      "totalBytes": 8899,
+      "verifiedBytes": 8899,
+      "reusedBytes": 8899,
+      "resumedBytes": 0,
+      "downloadedBytes": 0,
+      "localBytes": 0,
+      "requests": 0
+    },
+    {
+      "ms": 11055,
+      "phase": "verified",
+      "version": 6,
+      "offline": false,
+      "manifestBytes": 317,
+      "totalBytes": 53,
+      "verifiedBytes": 53,
+      "reusedBytes": 0,
+      "resumedBytes": 0,
+      "downloadedBytes": 53,
+      "localBytes": 0,
+      "requests": 1
+    },
+    {
+      "ms": 11257,
+      "phase": "verified",
+      "version": 7,
+      "offline": false,
+      "manifestBytes": 321,
+      "totalBytes": 8899,
+      "verifiedBytes": 8899,
+      "reusedBytes": 8899,
+      "resumedBytes": 0,
+      "downloadedBytes": 0,
+      "localBytes": 0,
+      "requests": 0
+    },
+    {
+      "ms": 12759,
+      "phase": "verified",
+      "version": 8,
+      "offline": false,
+      "manifestBytes": 1467,
+      "totalBytes": 7583744,
+      "verifiedBytes": 7583744,
+      "reusedBytes": 7583744,
+      "resumedBytes": 0,
+      "downloadedBytes": 0,
+      "localBytes": 0,
+      "requests": 0
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 2
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 2
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 3
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 3
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 4
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 4
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 5
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 5
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 5
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 6
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 6
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 7
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 7
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "version": 8
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 8
+    },
+    {
+      "method": "GET",
+      "status": 304,
+      "version": 8
+    }
+  ],
+  "errors": [
+    "Host 5 closed the channel",
+    "Host 6 closed the channel",
+    "Host 8 closed the channel"
+  ],
+  "windows": [
+    {
+      "version": 1,
+      "hwnd": 856280,
+      "active": true,
+      "pid": 30680,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 1,
+      "hwnd": 856280,
+      "active": true,
+      "pid": 30680,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 2,
+      "hwnd": 5309250,
+      "active": true,
+      "pid": 31408,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 2,
+      "hwnd": 5309250,
+      "active": true,
+      "pid": 31408,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 3,
+      "hwnd": 1247478,
+      "active": true,
+      "pid": 10524,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 3,
+      "hwnd": 1247478,
+      "active": true,
+      "pid": 10524,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 4,
+      "hwnd": 113840508,
+      "active": true,
+      "pid": 34716,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 5,
+      "hwnd": 204280018,
+      "active": true,
+      "pid": 34504,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 4,
+      "hwnd": 113840508,
+      "active": true,
+      "pid": 34716,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 7,
+      "hwnd": 7081958,
+      "active": true,
+      "pid": 14244,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 8,
+      "hwnd": 80285142,
+      "active": true,
+      "pid": 28892,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 7,
+      "hwnd": 7081958,
+      "active": true,
+      "pid": 14244,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 7,
+      "hwnd": 58656562,
+      "active": true,
+      "pid": 72268,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    {
+      "version": 7,
+      "hwnd": 58656562,
+      "active": true,
+      "pid": 72268,
+      "visible": true,
+      "rect": [
+        554,
+        254,
+        1382,
+        865
+      ],
+      "minimized": false,
+      "maximized": false
+    }
+  ],
+  "rejected": [
+    "bad signature",
+    "framework policy",
+    "damaged block",
+    "python private read + cancel",
+    "tauri private read + cancel",
+    "broken Python initialization"
+  ],
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzCRzxFI9zc5HzO2A9wB5MuhNhkyqC6tyK66x3+Vtxw8=\n-----END PUBLIC KEY-----\n",
+  "bundles": {
+    "2": "ni+RDKTn4TEKSxu8dQqZKuswlPPqC3yU5lGG4lAWDNMbFPCvB+RyAqWjXH1HGVoIfQ6z+AolmyWZta8O4CtxCXF1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjIKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Miwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJ0YXVyaSIsImVudHJ5Ijoid2VhdmUuZXhlIiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJ3ZWF2ZS5leGUiLHsic2l6ZSI6NzU4Mzc0NCwic2hhMjU2IjoiNmU4MWQzMzA4OGYxYjFhMGE1MzI3ZWFhZWE0ODdiYTljYWRkMjE2YTAxM2YwZDMwOWM2YTA4YmM1MTBmNDA0ZiIsImJsb2NrcyI6W1szNTYwNTgsIjBjODIzNGI4ZjRiNmYwMDUzNjA4ZGQyNjJlY2E3OGI1YTM0Y2RkZTk4MTJkOWMzZjMwOWM5N2M1NzJjNGI2MzUiXSxbMzM3NzM5LCI3NzM4NzRkN2ZjNTRmOTA3MGJhYTdjYjM2MmIwMjYzYTFkZmViYzk0ZmQyNmI2MzM1NWI4NDAxYjJlZDZiNzc2Il0sWzc4NTc0NiwiM2NhOWQxNzRmMmEwYzkzZjFkY2E0NTg4MzJlNTNhZjBjYWE3MzQwNDFkMGE0ZWI5ZmJjNjMyZDg5ODZkNDk4OCJdLFs5MjQzMzksImZjNDk3NWE2OWM0YjQ3MTc2MmUyMjNjYTJjNmYzZjcyYjAwMjVjNWYzZDUxMjAwODliMzFiOGRmNjU3NzEyZTEiXSxbMTQ4ODU5LCI1YTAzZjBhYjQ3ZmU1ZmFiMWQxYjlhMDhlYjgxOTkwNWU3NzNmMGVhNzE0YTRiNGUyMTA5MzY4NWFiZjlkMzUyIl0sWzgxNzY5NSwiOTVkZTlmMjgwZjBiYTlhZGE3MmVjZDcxZmQzMjllNzNhMDFhZTNlYzBlMTZjYjBhZTVmMGYyMzI3OWM2NzI1ZiJdLFszNjE4NTksIjU3MGNhMDRiNTkwYzI3ZTE4NGE4MzcxNmJhMDZlMGFkNzgxZDZhODgxMGQ3NGI3M2FkY2UwNTE3MTcwOWFkOTYiXSxbNDc1MjA5LCI2MDEwY2MwYzRiMWM0N2IxOTExYTZlZjcxMjYzNzFlNmJhZTg2Y2FlZmI0OWEyMzM1NjU1NGFiZWQzY2UzYmI3Il0sWzU5MTE1OCwiMjBiZGI0NTk3MzBhYmI5Y2ZhMDhmNDUyYTBjYmQ2ODcxOWRiNmQ4MmU5ZDAwZmNlZDM4YzhkYTFlMmYyYWJiNiJdLFs4NzQyMjIsImI1MmZlZDViZTUwZmZiZDExMTA3NmVjZjgwMTIwZThhNjFjMjU2NDY0YzA3NjNlYmQ2ZjcyMDdiMmZhMzFmOTQiXSxbMjM4MzgyLCIxYjM5ZTRmY2Q2NzhjMDNkMWQwYzBhODljODRjMGMxYWYxN2YxY2U1ZmI4OGNhZWMyNDZkYjYzMzY4NzRhZTUzIl0sWzMzNDcxOSwiMjFkMjg0OGM5OWZiZDk4NDJmNmQ5NjkzOGEyMDZkZjJkMjQzMzMzM2NhODg5ODFkNDQxYjY1NjUyODU3ZTA5NyJdLFs1MDE3MjMsIjc1NmQ0OTY1NTcyNDUxMzYwODBjMjdiYTQ2OTk3NWYxM2NhNWIxY2ZlN2VkOGVlZmQ1ZGM3NjI2MThkNDkxOWEiXSxbMjAxODIzLCIwODJjYjEyNWZhOWYwOGFhODJiYTIxNzdkZDczMWU5M2Q4NzBmODljOTViODEyMzRiN2JhMDBlNjJlMDdjMGZkIl0sWzQ3NzA5NSwiMTZhM2JiYjVhYzE3OTFmMDVhMzI2MzU2MTkzYzQ4NTZhY2RhMDFjZjAzMDU4ZWIzN2Y5NDI1NjViMjQ1NWMyZiJdLFsxNTcxMTgsImM5NDRiOTIwYTUxOTZjN2M0ZDIxZmE2MTg0MzQ3N2JiMDFlMWZlNTBiYzNlZTFiZTdlYmQxNDRlNjhjMzU2M2QiXV19XV19",
+    "3": "073KQah4ZUjkh7u/Hrjd1GNhU2RtHLDROCTamw/gYtzViwf3lySsPq5yoB1pSfZA/UW4fsWb6C1V4uHROm7SBXF1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjMKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Mywib3JpZ2luIjozLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4ODk5LCJzaGEyNTYiOiIwYTVjODZlMTYzOGIwNTk1MmMyYTNiZTM0NjA1YWFlMjIyZDZhMzE0OTEyYzkyMDAwNzdkNGJlODVlN2U2MDcxIiwiYmxvY2tzIjpbWzg4OTksIjBhNWM4NmUxNjM4YjA1OTUyYzJhM2JlMzQ2MDVhYWUyMjJkNmEzMTQ5MTJjOTIwMDA3N2Q0YmU4NWU3ZTYwNzEiXV19XV19",
+    "4": "rZM3314I68HBcbh0l8Sg9Fra76CpXRyamx1Fsj5qu3OzzyHhRQJiZ4MVC3++iZQV9TO3nz8xqw1vutjxjPlIDnF1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjQKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NCwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJ0YXVyaSIsImVudHJ5Ijoid2VhdmUuZXhlIiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJ3ZWF2ZS5leGUiLHsic2l6ZSI6NzU4Mzc0NCwic2hhMjU2IjoiNmU4MWQzMzA4OGYxYjFhMGE1MzI3ZWFhZWE0ODdiYTljYWRkMjE2YTAxM2YwZDMwOWM2YTA4YmM1MTBmNDA0ZiIsImJsb2NrcyI6W1szNTYwNTgsIjBjODIzNGI4ZjRiNmYwMDUzNjA4ZGQyNjJlY2E3OGI1YTM0Y2RkZTk4MTJkOWMzZjMwOWM5N2M1NzJjNGI2MzUiXSxbMzM3NzM5LCI3NzM4NzRkN2ZjNTRmOTA3MGJhYTdjYjM2MmIwMjYzYTFkZmViYzk0ZmQyNmI2MzM1NWI4NDAxYjJlZDZiNzc2Il0sWzc4NTc0NiwiM2NhOWQxNzRmMmEwYzkzZjFkY2E0NTg4MzJlNTNhZjBjYWE3MzQwNDFkMGE0ZWI5ZmJjNjMyZDg5ODZkNDk4OCJdLFs5MjQzMzksImZjNDk3NWE2OWM0YjQ3MTc2MmUyMjNjYTJjNmYzZjcyYjAwMjVjNWYzZDUxMjAwODliMzFiOGRmNjU3NzEyZTEiXSxbMTQ4ODU5LCI1YTAzZjBhYjQ3ZmU1ZmFiMWQxYjlhMDhlYjgxOTkwNWU3NzNmMGVhNzE0YTRiNGUyMTA5MzY4NWFiZjlkMzUyIl0sWzgxNzY5NSwiOTVkZTlmMjgwZjBiYTlhZGE3MmVjZDcxZmQzMjllNzNhMDFhZTNlYzBlMTZjYjBhZTVmMGYyMzI3OWM2NzI1ZiJdLFszNjE4NTksIjU3MGNhMDRiNTkwYzI3ZTE4NGE4MzcxNmJhMDZlMGFkNzgxZDZhODgxMGQ3NGI3M2FkY2UwNTE3MTcwOWFkOTYiXSxbNDc1MjA5LCI2MDEwY2MwYzRiMWM0N2IxOTExYTZlZjcxMjYzNzFlNmJhZTg2Y2FlZmI0OWEyMzM1NjU1NGFiZWQzY2UzYmI3Il0sWzU5MTE1OCwiMjBiZGI0NTk3MzBhYmI5Y2ZhMDhmNDUyYTBjYmQ2ODcxOWRiNmQ4MmU5ZDAwZmNlZDM4YzhkYTFlMmYyYWJiNiJdLFs4NzQyMjIsImI1MmZlZDViZTUwZmZiZDExMTA3NmVjZjgwMTIwZThhNjFjMjU2NDY0YzA3NjNlYmQ2ZjcyMDdiMmZhMzFmOTQiXSxbMjM4MzgyLCIxYjM5ZTRmY2Q2NzhjMDNkMWQwYzBhODljODRjMGMxYWYxN2YxY2U1ZmI4OGNhZWMyNDZkYjYzMzY4NzRhZTUzIl0sWzMzNDcxOSwiMjFkMjg0OGM5OWZiZDk4NDJmNmQ5NjkzOGEyMDZkZjJkMjQzMzMzM2NhODg5ODFkNDQxYjY1NjUyODU3ZTA5NyJdLFs1MDE3MjMsIjc1NmQ0OTY1NTcyNDUxMzYwODBjMjdiYTQ2OTk3NWYxM2NhNWIxY2ZlN2VkOGVlZmQ1ZGM3NjI2MThkNDkxOWEiXSxbMjAxODIzLCIwODJjYjEyNWZhOWYwOGFhODJiYTIxNzdkZDczMWU5M2Q4NzBmODljOTViODEyMzRiN2JhMDBlNjJlMDdjMGZkIl0sWzQ3NzA5NSwiMTZhM2JiYjVhYzE3OTFmMDVhMzI2MzU2MTkzYzQ4NTZhY2RhMDFjZjAzMDU4ZWIzN2Y5NDI1NjViMjQ1NWMyZiJdLFsxNTcxMTgsImM5NDRiOTIwYTUxOTZjN2M0ZDIxZmE2MTg0MzQ3N2JiMDFlMWZlNTBiYzNlZTFiZTdlYmQxNDRlNjhjMzU2M2QiXV19XV19",
+    "5": "tTN3iyYCtMmymlhRdtcFh16T12UJHFSCHR2Xqvkw6VWvrGoGH3ffbluiSuXSuwT1BJjFkLyksFWZ18V0+ZOhB3F1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjUKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6NSwib3JpZ2luIjozLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4ODk5LCJzaGEyNTYiOiIwYTVjODZlMTYzOGIwNTk1MmMyYTNiZTM0NjA1YWFlMjIyZDZhMzE0OTEyYzkyMDAwNzdkNGJlODVlN2U2MDcxIiwiYmxvY2tzIjpbWzg4OTksIjBhNWM4NmUxNjM4YjA1OTUyYzJhM2JlMzQ2MDVhYWUyMjJkNmEzMTQ5MTJjOTIwMDA3N2Q0YmU4NWU3ZTYwNzEiXV19XV19",
+    "6": "yIoBV8E5NNVava8N0bEGsI02r9S4/KxuFIMjly/vrl9hYeTC6PS7oVjGbVEmQTm88QJlyt6jV33gB/JfCeH6CHF1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjYKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Niwib3JpZ2luIjo2LCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo1Mywic2hhMjU2IjoiYTIwZTc0MWQzMjQxYjRjMWU5YWQ2NjdlYjI4MmY5Mjg2ZmQxY2Q0NGNhYzllYzhhZjFjN2RiMzZkMmMyYmRiYSIsImJsb2NrcyI6W1s1MywiYTIwZTc0MWQzMjQxYjRjMWU5YWQ2NjdlYjI4MmY5Mjg2ZmQxY2Q0NGNhYzllYzhhZjFjN2RiMzZkMmMyYmRiYSJdXX1dXX0=",
+    "7": "cs/ACOzHTabqfEYgVB2MxQ1KSAd+ZDth89kooMZH56k1kGyxBBx9oO8C4APbLYY1oQfEtKGL3lDdFasVP53/A3F1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjcKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6Nywib3JpZ2luIjozLCJmcmFtZXdvcmsiOiJweXRob24iLCJlbnRyeSI6InBhcGVyLnB5Iiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJwYXBlci5weSIseyJzaXplIjo4ODk5LCJzaGEyNTYiOiIwYTVjODZlMTYzOGIwNTk1MmMyYTNiZTM0NjA1YWFlMjIyZDZhMzE0OTEyYzkyMDAwNzdkNGJlODVlN2U2MDcxIiwiYmxvY2tzIjpbWzg4OTksIjBhNWM4NmUxNjM4YjA1OTUyYzJhM2JlMzQ2MDVhYWUyMjJkNmEzMTQ5MTJjOTIwMDA3N2Q0YmU4NWU3ZTYwNzEiXV19XV19",
+    "8": "NgnKazkjHKfz8MdFR7aWJUQ/GoEW52f1vUE4YAa8vFL5pOHBT0tRhZcC9R3+yjYWOvVdiQTpZLQtW7uhgHaPB3F1aWV0c2hpZnQvMQpxdWlldHNoaWZ0LndlYXZlCjgKeyJmb3JtYXQiOiJxdWlldHNoaWZ0L25hdGl2ZS8xIiwidmVyc2lvbiI6OCwib3JpZ2luIjoyLCJmcmFtZXdvcmsiOiJ0YXVyaSIsImVudHJ5Ijoid2VhdmUuZXhlIiwib3MiOiJ3aW4zMiIsImFyY2giOiJ4NjQiLCJlbnRyaWVzIjpbWyJ3ZWF2ZS5leGUiLHsic2l6ZSI6NzU4Mzc0NCwic2hhMjU2IjoiNmU4MWQzMzA4OGYxYjFhMGE1MzI3ZWFhZWE0ODdiYTljYWRkMjE2YTAxM2YwZDMwOWM2YTA4YmM1MTBmNDA0ZiIsImJsb2NrcyI6W1szNTYwNTgsIjBjODIzNGI4ZjRiNmYwMDUzNjA4ZGQyNjJlY2E3OGI1YTM0Y2RkZTk4MTJkOWMzZjMwOWM5N2M1NzJjNGI2MzUiXSxbMzM3NzM5LCI3NzM4NzRkN2ZjNTRmOTA3MGJhYTdjYjM2MmIwMjYzYTFkZmViYzk0ZmQyNmI2MzM1NWI4NDAxYjJlZDZiNzc2Il0sWzc4NTc0NiwiM2NhOWQxNzRmMmEwYzkzZjFkY2E0NTg4MzJlNTNhZjBjYWE3MzQwNDFkMGE0ZWI5ZmJjNjMyZDg5ODZkNDk4OCJdLFs5MjQzMzksImZjNDk3NWE2OWM0YjQ3MTc2MmUyMjNjYTJjNmYzZjcyYjAwMjVjNWYzZDUxMjAwODliMzFiOGRmNjU3NzEyZTEiXSxbMTQ4ODU5LCI1YTAzZjBhYjQ3ZmU1ZmFiMWQxYjlhMDhlYjgxOTkwNWU3NzNmMGVhNzE0YTRiNGUyMTA5MzY4NWFiZjlkMzUyIl0sWzgxNzY5NSwiOTVkZTlmMjgwZjBiYTlhZGE3MmVjZDcxZmQzMjllNzNhMDFhZTNlYzBlMTZjYjBhZTVmMGYyMzI3OWM2NzI1ZiJdLFszNjE4NTksIjU3MGNhMDRiNTkwYzI3ZTE4NGE4MzcxNmJhMDZlMGFkNzgxZDZhODgxMGQ3NGI3M2FkY2UwNTE3MTcwOWFkOTYiXSxbNDc1MjA5LCI2MDEwY2MwYzRiMWM0N2IxOTExYTZlZjcxMjYzNzFlNmJhZTg2Y2FlZmI0OWEyMzM1NjU1NGFiZWQzY2UzYmI3Il0sWzU5MTE1OCwiMjBiZGI0NTk3MzBhYmI5Y2ZhMDhmNDUyYTBjYmQ2ODcxOWRiNmQ4MmU5ZDAwZmNlZDM4YzhkYTFlMmYyYWJiNiJdLFs4NzQyMjIsImI1MmZlZDViZTUwZmZiZDExMTA3NmVjZjgwMTIwZThhNjFjMjU2NDY0YzA3NjNlYmQ2ZjcyMDdiMmZhMzFmOTQiXSxbMjM4MzgyLCIxYjM5ZTRmY2Q2NzhjMDNkMWQwYzBhODljODRjMGMxYWYxN2YxY2U1ZmI4OGNhZWMyNDZkYjYzMzY4NzRhZTUzIl0sWzMzNDcxOSwiMjFkMjg0OGM5OWZiZDk4NDJmNmQ5NjkzOGEyMDZkZjJkMjQzMzMzM2NhODg5ODFkNDQxYjY1NjUyODU3ZTA5NyJdLFs1MDE3MjMsIjc1NmQ0OTY1NTcyNDUxMzYwODBjMjdiYTQ2OTk3NWYxM2NhNWIxY2ZlN2VkOGVlZmQ1ZGM3NjI2MThkNDkxOWEiXSxbMjAxODIzLCIwODJjYjEyNWZhOWYwOGFhODJiYTIxNzdkZDczMWU5M2Q4NzBmODljOTViODEyMzRiN2JhMDBlNjJlMDdjMGZkIl0sWzQ3NzA5NSwiMTZhM2JiYjVhYzE3OTFmMDVhMzI2MzU2MTkzYzQ4NTZhY2RhMDFjZjAzMDU4ZWIzN2Y5NDI1NjViMjQ1NWMyZiJdLFsxNTcxMTgsImM5NDRiOTIwYTUxOTZjN2M0ZDIxZmE2MTg0MzQ3N2JiMDFlMWZlNTBiYzNlZTFiZTdlYmQxNDRlNjhjMzU2M2QiXV19XV19"
+  },
+  "gap": {
+    "before": {
+      "workerPid": 39500,
+      "seq": 228,
+      "state": "running"
+    },
+    "after": {
+      "workerPid": 39500,
+      "seq": 238,
+      "state": "running"
+    },
+    "ms": 852
+  },
+  "result": {
+    "columns": 320,
+    "sha256": "8b5423451b2e1b25beeba6366609cd14a88c5fb01ec540ad7af2ca202fbc99aa"
+  },
+  "singles": [
+    {
+      "toolkit": "python",
+      "windows": [
+        {
+          "phase": "idle",
+          "pid": 75764,
+          "version": 1
+        },
+        {
+          "phase": "idle",
+          "pid": 49924,
+          "version": 2
+        }
+      ],
+      "frame": {
+        "hwnd": 5511738,
+        "active": true,
+        "pid": 49924,
+        "visible": true,
+        "rect": [
+          554,
+          254,
+          1382,
+          865
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "exit": 0
+    },
+    {
+      "toolkit": "tauri",
+      "windows": [
+        {
+          "phase": "idle",
+          "pid": 14280,
+          "version": 1
+        },
+        {
+          "phase": "idle",
+          "pid": 63864,
+          "version": 2
+        }
+      ],
+      "frame": {
+        "hwnd": 135075344,
+        "active": true,
+        "pid": 63864,
+        "visible": true,
+        "rect": [
+          546,
+          214,
+          1374,
+          825
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "exit": 0
+    }
+  ],
+  "artifacts": {
+    "quietshift-0.6.0.tgz": "b502a2ddc7c06f29837ea326eaf914244680221ec9db8c36a35828a59632828c",
+    "quietshift-native-0.7.0.tgz": "4ba6fa38a0e091a7f733a0f1d1fed489a7c29156642cbd0c09b142a18ec7bc12",
+    "weave.exe": "6e81d33088f1b1a0a5327eaaea487ba9cadd216a013f0d309c6a08bc510f404f",
+    "weave.cjs": "0b7f3199a06f40b42e43ec4a4b4a5fd8ce8498fe5758b10fd68c3b3d0da688df",
+    "paper.py": "0a5c86e1638b05952c2a3be34605aae222d6a314912c9200077d4be85e7e6071"
+  },
+  "python": "Python 3.14.2"
+}

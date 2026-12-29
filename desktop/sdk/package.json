@@ -1,0 +1,20 @@
+{
+  "name": "quietshift-desktop",
+  "version": "0.2.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Cooperative desktop process handover for QuietShift.",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "files": [
+    "*.cjs",
+    "index.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "quietshift": "^0.2.0"
+  }
+}

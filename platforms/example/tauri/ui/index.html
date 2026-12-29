@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>织笺 · QuietShift</title>
+  <link rel="stylesheet" href="sheet.css">
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <header><strong>织笺</strong><b>／</b> 旅途手记 <span id="version"></span></header>
+  <section>
+    <canvas width="320" height="64" id="scene" aria-label="逐列织出的日落山水图"></canvas>
+    <div id="progress"></div>
+  </section>
+  <div class="status"><span id="task">正在接回画卷…</span><span id="worker"></span></div>
+  <textarea id="note" aria-label="手记正文" spellcheck="false" placeholder="记下你正在想的事…"></textarea>
+  <footer><span id="count"></span><span id="tip">可继续写字，停笔片刻后自动交接</span></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/build/
+/hosts/tauri/gen/
+/hosts/tauri/target/
+__pycache__/

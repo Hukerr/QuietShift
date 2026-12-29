@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietshift-tk"
+version = "0.7.0"
+requires-python = ">=3.10"
+description = "QuietShift cooperative window and task adapter for Tk"
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.setuptools]
+packages = ["quietshift_tk"]
+
+[tool.setuptools.package-data]
+quietshift_tk = ["py.typed"]

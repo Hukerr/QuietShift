@@ -1,0 +1,26 @@
+{
+  "name": "quietshift-native",
+  "version": "0.7.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Signed Python/Tk and Tauri app updates with cooperative task handover",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "bin": {
+    "quietshift-native": "bin.cjs"
+  },
+  "files": [
+    "*.cjs",
+    "index.d.ts",
+    "desktop",
+    "shared",
+    "python",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "quietshift": "0.6.0"
+  }
+}

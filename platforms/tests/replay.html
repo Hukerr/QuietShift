@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>织笺 · 跨框架交接实测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#1d2c2a);font:14px/1.55 var(--font-sans,"Microsoft YaHei UI",sans-serif);font-variant-numeric:tabular-nums}
+header,.bar,.caption,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:3px 0 13px}h1{margin:0;font-size:18px;letter-spacing:.02em}
+button,select{font:inherit;border:1px solid var(--border,#c8d2ce);border-radius:var(--radius,8px);padding:5px 10px;color:inherit;background:var(--card,#fff);cursor:pointer}
+button:hover,select:hover{background:var(--accent,#e5f1ef);color:var(--accent-foreground,#1a403a)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ring,#117168);outline-offset:2px}
+#play{background:var(--primary,#21534c);color:var(--primary-foreground,#fff);border-color:transparent}
+#play:hover{opacity:.88}
+.board{background:#faf6eb;color:#244740;border-radius:var(--radius,12px);padding:16px;box-shadow:inset 0 0 0 1px #d8d3bc}
+.title{font:700 20px/1.2 "Songti SC",SimSun,serif;letter-spacing:.12em}
+#edition{font-size:13px}canvas{display:block;width:100%;height:auto;max-height:190px;image-rendering:pixelated;margin:12px 0 0;background:#e7e0cc}
+#meter{height:3px;background:#cd633c}
+.caption{font-size:12px;margin-top:8px;color:#405a51;gap:3px 12px}
+#letter{border-top:1px solid #d8d3bc;margin-top:12px;padding-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;min-height:70px}
+mark{background:#ffd1a7;color:#2f362d}
+.row{margin:13px 0 5px;gap:5px 10px}
+#stamp{font-size:13px;color:var(--muted-foreground,#52615e)}
+.controls{flex-wrap:nowrap;gap:8px}
+#seek{width:100%;min-width:25px;accent-color:var(--chart-1,#157f73);cursor:pointer}
+.controls button{flex:none}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+nav button{font-size:12px;padding:4px 9px}
+nav button[aria-current=true]{border-color:var(--chart-1,#157f73);font-weight:700}
+#story{margin:9px 0;font-size:14px}
+small{display:block;font-size:12px;color:var(--muted-foreground,#57675e)}
+@media(max-width:425px){.controls{gap:4px}button,select{font-size:13px;padding:5px 7px}h1{font-size:16px}#letter{font-size:14px}.title{font-size:17px}}
+</style></head>
+<body>
+<header><h1>同一幅画，两个窗口框架</h1>
+<select id="run" aria-label="选择测试轮次"><option value="0">第一轮</option><option value="1" selected>第二轮</option></select></header>
+<section class="board" aria-label="根据实测数据复原的手记">
+<div class="bar"><span class="title">织笺</span><span id="edition"></span></div>
+<canvas width="320" height="64" id="picture" aria-label="以实测事件顺序重绘的日落山水"></canvas><div id="meter"></div>
+<div class="caption"><span id="columns"></span><span id="worker"></span></div>
+<div id="letter"></div>
+<div class="caption"><span id="selection"></span><span id="window"></span></div>
+</section>
+<div class="row"><strong id="stage" aria-live="polite"></strong><span id="stamp"></span></div>
+<div class="controls"><button id="play">播放</button><button id="prev" aria-label="上一个样本">‹</button>
+<input type="range" id="seek" min="0" max="13" value="8" aria-label="14 个实测样本">
+<button id="next" aria-label="下一个样本">›</button></div>
+<nav aria-label="定位交接记录">
+<button data-n="2">首次交接</button><button data-n="6">复用旧版</button>
+<button data-n="8">v5 崩溃</button><button data-n="11">v8 崩溃</button>
+<button data-n="12">离线重开</button><button data-n="13">画卷完成</button>
+</nav>
+<p id="story"></p>
+<small>根据 Windows 实测记录和绘图结果重绘。拖动滑块查看文字、反向选区和进程。按样本播放，每步间隔相同，时间戳以测试启动为起点。</small>
+<script>
+'use strict';
+const data=/*VERIFIED*/;
+const $=id=>document.getElementById(id),label=(id,value)=>$(id).textContent=value;
+const palette=['#80b3ac','#a6c6b0','#f9e1b0','#d65132','#84a19b','#528385','#2e615e','#ed9651','#aac5ae','#74a59c','#203d40'];
+const ctx=$('picture').getContext('2d');
+function paint(count){
+  ctx.clearRect(0,0,320,64);
+  for(let i=0;i<count;i++){
+    const p=Math.floor(i/80),x=i%80*4+[0,2,1,3][p];
+    for(let y=0;y<64;y++){
+      ctx.fillStyle=palette[parseInt(data.colors[x*64+y],16)];
+      ctx.fillRect(x,y,[4,2,1,1][p],1);
+    }
+  }
+}
+function draw(pos){
+  const run=data.runs[Number($('run').value)];
+  $('seek').value=pos;
+  const i=Number($('seek').value),s=run.samples[i],g=run.gap,v=s.version;
+  const state=s.state,chars=Array.from(state.text),mark=document.createElement('mark');
+  mark.textContent=chars.slice(state.start,state.end).join('');
+  $('letter').replaceChildren(chars.slice(0,state.start).join(''), mark, chars.slice(state.end).join(''));
+  label('selection','反向选区  '+state.end+' → '+state.start);
+  label('edition','第 '+v+' 版   ·   '+(s.framework==='tauri'?'Tauri':'Python / Tk'));
+  label('columns','落日归帆　'+s.next+' / 320 列');
+  label('worker','绘图进程 '+s.worker);
+  label('window','窗口进程 '+s.pid);
+  paint(s.next); $('meter').style.width=(s.next/3.2)+'%';
+  label('stamp',(i+1)+' / 14　'+(s.ms/1000).toFixed(3)+' 秒');
+  label('stage',({base:'开始写手记',prewarm:'新窗口在后台准备',confirmed:'新版本已确认',trial:'观察期内继续写字',recovered:'原窗口接回草稿',offline:'离线重开',done:'绘图完成'})[s.tag]);
+  const d=run.durations[v], t='切换到观察期用时 '+d+' 毫秒。';
+  label('story',({base:'首次提交绘图任务。留意后续的窗口进程和绘图进程。',prewarm:'候选窗口仍隐藏。旧窗口可以继续编辑，选中的文字随草稿一同交接。',
+    confirmed:(v===4?'v4 重新签发 v2，程序资源全部从本地复用。':v===7?'v6 初始化失败，v4 继续服务，随后由 v7 接手。':'新窗口接回了上一帧的文字与选区。')+t,
+    trial:t+'测试在提交新草稿后终止这个窗口。向前一步查看恢复结果。',
+    recovered:'v'+run.samples[Math.max(i-1,0)].version+' 退出后，之前的 v'+v+' 原窗口接回最近已提交的编辑。绘图没有重开。',
+    offline:'所有窗口与任务客户端关闭 '+g.ms+' 毫秒，绘图仍从第 '+g.before.seq+' 列推进到第 '+g.after.seq+' 列。离线重开用保存的快照恢复草稿。',
+    done:'同一工作进程绘完 320 列。最终窗口收齐全部数据，画卷摘要与任务结果一致。'})[s.tag]);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.n)===i));
+  $('seek').setAttribute('aria-valuetext','样本 '+(i+1)+'，第 '+v+' 版，'+s.next+' 列');
+}
+let playback;
+function stop(){clearInterval(playback);playback=null;label('play','播放')}
+function go(i){stop();draw(i)}
+$('seek').oninput=()=>go($('seek').value);
+$('run').onchange=()=>go($('seek').value);
+$('prev').onclick=()=>go(Number($('seek').value)-1);
+$('next').onclick=()=>go(Number($('seek').value)+1);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.n));
+$('play').onclick=()=>{
+  if(playback){stop();return}
+  if($('seek').value==='13') draw(0);
+  label('play','暂停');
+  playback=setInterval(()=>{draw(Number($('seek').value)+1);if($('seek').value==='13')stop()},1400);
+};
+draw(8);
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>QuietShift · 随手笺</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="view.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#17554b"/>
+        <path d="M25 28a10 10 0 1 1 4-4" fill="none" stroke="#fffef2" stroke-width="4"/>
+        <path d="m21 21 10 10" stroke="#dcf78b" stroke-width="4"/>
+      </svg>
+      <div><strong>QuietShift</strong><span>随手笺</span></div>
+    </div>
+    <div class="build"><span id="platform"></span><b id="version"></b></div>
+  </header>
+  <main>
+    <section class="sheet">
+      <div class="top">
+        <label for="note">工作草稿</label>
+        <div class="counts">
+          <span id="stats"></span>
+          <span class="counter" id="count"></span>
+        </div>
+      </div>
+      <textarea id="note" aria-label="工作草稿" maxlength="30000" placeholder="在这里继续输入…" readonly spellcheck="false"></textarea>
+      <div class="foot">
+        <span>临时体验 · 关闭后不保存</span>
+        <span id="position"></span>
+      </div>
+    </section>
+    <section class="activity" aria-live="polite">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path d="M3 16h7l4-10 5 20 4-10h6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><strong id="stage">可以继续输入</strong><p id="detail">窗口将在短暂停笔时交接。</p></div>
+      <button id="start" type="button" disabled>立即体验</button>
+    </section>
+  </main>
+  <footer><span id="job">本地演示 · 离线运行</span><span id="pid"></span></footer>
+</body>
+</html>

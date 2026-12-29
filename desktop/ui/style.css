@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #203e37;
+  background: #f2f5ef;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: auto;
+  max-width: 1080px;
+  padding: 0 clamp(22px, 5vw, 56px);
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 88px 1fr 56px;
+}
+header, footer, .brand, .build, .top, .foot, .activity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { gap: 12px; }
+.brand strong { font-size: 21px; letter-spacing: -.6px; }
+.brand span { padding-left: 14px; font-size: 14px; color: #59726b; }
+.build { gap: 10px; font-size: 13px; }
+.build b { background: #e0ebdf; padding: 5px 12px; border-radius: 24px; }
+body.new .build b { background: #dff596; }
+main { display: grid; grid-template-rows: 1fr auto; gap: 18px; min-height: 0; }
+.sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+  background: #fffffc;
+  border-radius: 18px;
+  border: 1px solid #dbe4d9;
+  box-shadow: 0 5px 16px -12px #193c2d33;
+  padding: 0 28px;
+}
+.sheet:focus-within { border-color: #aac9b6; }
+.top { padding: 20px 0 15px; font-size: 16px; font-weight: 650; border-bottom: 1px solid #e4eae3; }
+.counts { display: flex; align-items: center; gap: 14px; }
+#stats { font-size: 12px; color: #1d6651; font-weight: 600; font-variant-numeric: tabular-nums; }
+#stats:empty { display: none; }
+.counter, .foot, footer { font-weight: normal; font-size: 12px; color: #61746a; font-variant-numeric: tabular-nums; }
+.foot { padding: 14px 0 18px; border-top: 1px solid #e4eae3; }
+textarea {
+  margin: 14px 0;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  font: 16px/1.95 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #203832;
+  background: transparent;
+  caret-color: #16864f;
+}
+::selection { background: #d5edba; }
+.activity {
+  min-height: 90px;
+  border-radius: 16px;
+  padding: 16px 23px;
+  justify-content: start;
+  background: #164d44;
+  color: white;
+  gap: 18px;
+}
+.activity svg { color: #ddf789; flex: none; }
+.activity strong { font-size: 15px; }
+.activity p { margin: 5px 0 0; line-height: 1.6; font-size: 13px; color: #d6e6df; }
+button {
+  background: #e1fa94;
+  color: #143f37;
+  margin-left: auto;
+  padding: 10px 17px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  font: 600 13px "Microsoft YaHei UI", sans-serif;
+  border-radius: 10px;
+}
+button:hover { background: #efffc0; }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+button:disabled { display: none; }
+@media (max-height: 540px) {
+  body { grid-template-rows: 64px 1fr 38px; }
+  .activity { min-height: 72px; padding: 10px 18px; }
+  .top, .foot { padding: 10px 0; }
+}
