@@ -1,5 +1,6 @@
 """Create three exact allow-listed deliverables. Verify the shipped demo independently of the Node SDK."""
 import argparse
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -60,7 +61,7 @@ def toolkit():
 
 def sources(kit):
     result = {'auto/quietshift-auto/'+k: v for k, v in kit.items()}
-    # The RC2 archive ships its own README and standalone release tool. All SDK files stay live.
+    # The source ZIP ships its original homepage and a standalone release tool.
     metadata = {
         '.github/README.md': '55d269ab75efeb986ca6cd740c8cbc3be803707899a3c011f9b066da33a3d64d',
         'auto/release.py': '344ac6f62306cd500a10e6dd34b623d65ffdbc5fdc820a2dfcc359ced26c8d0a',
@@ -78,12 +79,19 @@ def sources(kit):
     return result
 
 
+def original_rc2(runner):
+    # Identify the exact pre-GitHub demo, never other changes to run.cjs.
+    return VERSION == '1.0.0-rc.2' and sha(runner) == (
+        'a1646c125e991d602ea4f921e02080c4fb2b47b1e912fc7cb4adf7b1535e8c54')
+
+
 def portable(app, kit):
     result = {k: read(app/k) for k in PIN}
     for name, digest in PIN.items():
         need(sha(result[name]) == digest, 'Pinned runtime '+name)
     result['licenses/QuietShift.txt'] = kit['LICENSE']
-    result['run.cjs'] = read(HERE/'demo/run.cjs')
+    runner = read(app/'run.cjs')
+    result['run.cjs'] = runner if original_rc2(runner) else read(HERE/'demo/run.cjs')
     for k, v in kit.items():
         if k.startswith('sdk/') or k in ('start.cjs', 'common.cjs', 'LICENSE'):
             result['editor/'+k] = v
@@ -205,8 +213,21 @@ def release(out, app, create):
     out.mkdir(exist_ok=True, parents=True)
     receipt()
     kit = toolkit()
-    release_files = [('kit', KIT.name, kit), ('source', 'QuietShift', sources(kit)),
-                     ('win-x64', APP, portable(app, kit))]
+    source = sources(kit)
+    demo = portable(app, kit)
+    if original_rc2(demo['run.cjs']):
+        # Four files now resolve short TEMP paths. Only the already-shipped
+        # demo may use their old bytes, from the independently pinned ZIP.
+        old = STEM+'-source.zip'
+        blob = read(out/old if (out/old).exists() else DIST/old)
+        need(sha(blob) == '8cb0979944b041e1754620e96d2bf30f57de09ab8c27bbdf2a5dc25996f7ce47',
+             'Expected original RC2 source ZIP')
+        with ZipFile(BytesIO(blob)) as z:
+            for name in ('quietshift-auto/github.cjs', 'demo/run.cjs', 'tests/auto.test.cjs', 'tests/other.cjs'):
+                source['auto/'+name] = z.read('QuietShift/auto/'+name)
+            kit['github.cjs'] = source['auto/quietshift-auto/github.cjs']
+    release_files = [('kit', KIT.name, kit), ('source', 'QuietShift', source),
+                     ('win-x64', APP, demo)]
     with TemporaryDirectory(prefix='qs-release-', dir=out) as tmp:
         check = Path(tmp) if create else out
         names = [archive(check, label, prefix, items, create) for label, prefix, items in release_files]

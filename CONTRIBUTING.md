@@ -37,6 +37,8 @@ python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs 
 
 各阶段的 `VALIDATION.md` 记录当时的机器、输入和测试结果。源码仓库不包含历史 `dist/`、安装器、运行时或模型权重。旧脚本中涉及特定归档、上游运行时、离线编译缓存的命令需要另行准备这些输入。Auto 文件夹已包含它运行所需的 SDK，日常开发无需重建旧包。
 
+公开仓库已修正 Windows 临时目录使用 8.3 短路径时的签发问题。若核验或复建修正前的 RC2 便携包，`auto/release.py` 会从 `--out` 或 `dist/` 中读取 SHA-256 固定的原始 `quietshift-auto-1.0.0-rc.2-source.zip`，以匹配当时发布的四份脚本。新接入请使用仓库里的 `auto/quietshift-auto/`。
+
 ## 提交修改
 
 - 说明平台、复现步骤、变更行为和测试命令。涉及窗口接管请验证草稿、输入、焦点和失败路径。涉及更新分发请同时测试旧版本与坏签名。
