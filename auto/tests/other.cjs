@@ -79,7 +79,7 @@ async function test(work,kind) {
   } finally {await app.close();}
 }
 async function main() {
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'qs release '));
+  const tmp=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'qs release '));
   try { for(const kind of ['electron','python']) await test(tmp,kind); }
   finally { fs.rmSync(tmp,{force:true,recursive:true,maxRetries:5}); }
 }

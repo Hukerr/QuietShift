@@ -26,7 +26,9 @@ function deliver(root, event) {
   must(config.repository, '未设置公开仓库。');
   const tag = parseEvent(event,config.repository);
   if (!tag) return {status:'skipped'};
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'qs-publish-'));
+  // TEMP can contain a Windows 8.3 alias. Use the physical parent for our
+  // own staging area. All application and resource path checks still apply.
+  const tmp = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'qs-publish-'));
   try {
     const {QUIETSHIFT_SIGNING_KEY:unused,...clean} = process.env;
     const env = {...clean,GIT_INDEX_FILE:path.join(tmp,'index'),GIT_TERMINAL_PROMPT:'0',

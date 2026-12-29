@@ -20,7 +20,7 @@ function interpreter() {
 
 async function main(test) {
   const runtime = interpreter();
-  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'quietshift-example-'));
+  const folder = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'quietshift-example-'));
   const project = path.join(folder, 'app');
   const client = path.join(folder, 'install');
   const feed = path.join(folder, 'updates');

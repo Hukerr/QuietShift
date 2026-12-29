@@ -8,7 +8,7 @@ const {wire} = require('./editor/common.cjs');
 async function run({observe=()=>{},publishAfter=7000}={}) {
   // Every run has its own temporary channel, cache and editor profile.
   // Only the publisher is timed. The client learns of the update from its poll.
-  const work = await fs.mkdtemp(path.join(os.tmpdir(),'qs-note-'));
+  const work = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'qs-note-'));
   const editor = path.join(__dirname,'editor');
   const source = path.join(work,'latest.qsu');
   const feed = path.join(__dirname,'release');

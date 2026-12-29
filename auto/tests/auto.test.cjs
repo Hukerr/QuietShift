@@ -11,7 +11,7 @@ const {parseEvent} = require(lib+'/github.cjs');
 const read = p => fs.readFileSync(p,'utf8');
 const parse = p => JSON.parse(read(p));
 function fixture(t, kind='python') {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(),'qs 自动 '));
+  const d = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'qs 自动 '));
   t.after(()=>fs.rmSync(d,{recursive:true,force:true,maxRetries:5}));
   const root = path.join(d,'client');
   const key = path.join(d,'key.pem');
