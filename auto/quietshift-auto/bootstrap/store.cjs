@@ -5,13 +5,13 @@ const wire=require('../sdk/quietshift/engine/wire.cjs');
 const {data,exists}=require('../sdk/support.cjs');
 const {directory}=require('../common.cjs');
 const {need,policy,version,trust,unpack,BUNDLED}=require('./format.cjs');
+const {sdkInterval}=require('./sdk-clock.cjs');
 
 function options(config,home,overrides={}) {
   const rule=policy(overrides.sdk??config.sdk);
   if (!rule.enabled) return {rule};
   const authority=trust(require('./trust.json'),config.publicKey);
-  const interval=overrides.sdkInterval??21600000;
-  need(Number.isInteger(interval) && interval>=100 && interval<=2147483647,'interval');
+  const interval=overrides.sdkInterval===undefined?sdkInterval(config.sdkInterval):sdkInterval(overrides.sdkInterval,true);
   const folder=path.resolve(home,'runtime-v1',authority.identity);
   return {rule,authority,interval,folder};
 }

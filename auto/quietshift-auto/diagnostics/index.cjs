@@ -9,7 +9,7 @@ const {interactive,dialog}=require('./prompt.cjs');
 function begin(root,options) {
   const ctx=context(root,options.home);
   const log=journal(ctx,{ask:options.prompt!==false && interactive()?ask:null,
-    onDiagnostic:options.onDiagnostic});
+    inSDKTrial:options.inSDKTrial,onDiagnostic:options.onDiagnostic});
   function observer(name,record) {
     const fn=options[name];
     if (fn!==undefined && typeof fn!=='function') throw TypeError('Invalid '+name);

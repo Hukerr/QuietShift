@@ -67,7 +67,7 @@ function save(folder,row,allowPrompt) {
 const tag=n=>Number.isSafeInteger(n) && n>0?releaseTag(n):null;
 const phaseNames={preparing:'prepare',waiting:'prepare',switching:'switch',observing:'health',recovering:'recover'};
 
-function journal({folder,framework}, {ask,onDiagnostic}={}) {
+function journal({folder,framework}, {ask,onDiagnostic,inSDKTrial}={}) {
   const history=[], seen=new WeakSet(), repeats=new Map();
   let stage='configuration', current=null, transfer, trial, busy=false;
   function event(name,version) {
@@ -142,8 +142,9 @@ function journal({folder,framework}, {ask,onDiagnostic}={}) {
       row.transfer={totalBytes,verifiedBytes,downloadedBytes,reusedBytes,requests};
     }
     let file=null;
-    try { file=save(folder,row,Boolean(ask)&&!busy); }
-    catch { row.prompted=Boolean(ask)&&!busy; }
+    const canAsk=Boolean(ask)&&!busy && where!=='sdk' && !inSDKTrial?.();
+    try { file=save(folder,row,canAsk); }
+    catch { row.prompted=canAsk; }
     if (row.prompted) {
       busy=true;
       // No awaits in the release/rollback path. A dismissed prompt, a missing

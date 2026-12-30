@@ -1,0 +1,670 @@
+{
+  "base": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721",
+  "bundled": "1.0.0-rc.6",
+  "timing": {
+    "stoppedPolling": {
+      "at": 4184,
+      "choice": "off",
+      "defaultInterval": 235,
+      "intervalMs": 0,
+      "enabled": false,
+      "presets": [
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "6h",
+        "24h",
+        "off"
+      ],
+      "invalid": false,
+      "online": true,
+      "failures": 0,
+      "lastCheckedAt": 1798603267334,
+      "lastSuccessAt": 1798603267334,
+      "nextCheckAt": null,
+      "checking": false,
+      "closed": false
+    },
+    "resumedPolling": {
+      "at": 6806,
+      "choice": "default",
+      "defaultInterval": 235,
+      "intervalMs": 235,
+      "enabled": true,
+      "presets": [
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "6h",
+        "24h",
+        "off"
+      ],
+      "invalid": false,
+      "online": true,
+      "failures": 0,
+      "lastCheckedAt": 1798603267334,
+      "lastSuccessAt": 1798603267334,
+      "nextCheckAt": 1798603270018,
+      "checking": false,
+      "closed": false
+    },
+    "cold": {
+      "choice": "5m",
+      "defaultInterval": 235,
+      "intervalMs": 300000,
+      "enabled": true,
+      "presets": [
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "6h",
+        "24h",
+        "off"
+      ],
+      "invalid": false,
+      "online": true,
+      "failures": 1,
+      "lastCheckedAt": 1798603280047,
+      "lastSuccessAt": null,
+      "nextCheckAt": 1798603927796,
+      "checking": false,
+      "closed": false
+    }
+  },
+  "background": {
+    "recoveries": [
+      {
+        "offline": 2420,
+        "online": 2420,
+        "finished": 2833,
+        "signals": 4
+      },
+      {
+        "offline": 3871,
+        "online": 3886,
+        "finished": 3934,
+        "signals": 4
+      },
+      {
+        "offline": 4184,
+        "online": 4194,
+        "finished": 4225,
+        "signals": 4
+      },
+      {
+        "offline": 4430,
+        "online": 5530,
+        "finished": 5797,
+        "signals": 4
+      },
+      {
+        "offline": 5969,
+        "online": 5984,
+        "finished": 6247,
+        "signals": 4
+      },
+      {
+        "offline": 9048,
+        "online": 9049,
+        "finished": 9112,
+        "signals": 4
+      },
+      {
+        "offline": 11238,
+        "online": 11239,
+        "finished": 11494,
+        "signals": 4
+      }
+    ],
+    "prompts": 0
+  },
+  "typed": {
+    "direction": "forward",
+    "end": 20,
+    "start": 20,
+    "text": "周末去看海，记得带上相机。今晚去看星星。",
+    "top": 0
+  },
+  "held": {
+    "direction": "forward",
+    "end": 20,
+    "start": 20,
+    "text": "周末去看海，记得带上相机。今晚去看星星。",
+    "top": 0
+  },
+  "upgraded": {
+    "direction": "forward",
+    "end": 20,
+    "start": 20,
+    "text": "周末去看海，记得带上相机。今晚去看星星。",
+    "top": 0
+  },
+  "fixedAt": 5798,
+  "newAppAt": 6975,
+  "offlineAt": 12180,
+  "window": {
+    "hwnd": 7866862,
+    "active": true,
+    "focus": 13699778,
+    "pid": 55368,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "handover": {
+    "hwnd": 7866862,
+    "active": true,
+    "focus": 13699778,
+    "pid": 55368,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "restored": {
+    "hwnd": 7866862,
+    "active": true,
+    "focus": 13699778,
+    "pid": 55368,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "newHost": {
+    "hwnd": 2432276,
+    "active": true,
+    "focus": 6822826,
+    "pid": 42956,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "last": {
+    "hwnd": 1646236,
+    "active": true,
+    "focus": 6691366,
+    "pid": 10868,
+    "visible": true,
+    "rect": [
+      1370,
+      609,
+      2469,
+      1490
+    ],
+    "minimized": false,
+    "maximized": false
+  },
+  "events": [
+    {
+      "at": 1306,
+      "host": 55368,
+      "tag": "v1.0.0"
+    },
+    {
+      "at": 2409,
+      "sdk": "error",
+      "version": "1.0.0-rc.6"
+    },
+    {
+      "at": 2468,
+      "sdk": "staged",
+      "version": "1.0.1"
+    },
+    {
+      "at": 3665,
+      "sdk": "activated",
+      "version": "1.0.1"
+    },
+    {
+      "at": 4205,
+      "sdk": "error",
+      "version": "1.0.1"
+    },
+    {
+      "at": 5595,
+      "sdk": "staged",
+      "version": "1.0.2"
+    },
+    {
+      "at": 5775,
+      "sdk": "rollback",
+      "version": "1.0.2"
+    },
+    {
+      "at": 5775,
+      "sdk": "error",
+      "version": "1.0.1"
+    },
+    {
+      "at": 6025,
+      "sdk": "staged",
+      "version": "1.0.3"
+    },
+    {
+      "at": 6235,
+      "sdk": "activated",
+      "version": "1.0.3"
+    },
+    {
+      "at": 7689,
+      "app": "queued"
+    },
+    {
+      "at": 7895,
+      "app": "selected"
+    },
+    {
+      "at": 8131,
+      "host": 42956,
+      "tag": "v2.0.0"
+    },
+    {
+      "at": 9101,
+      "sdk": "staged",
+      "version": "1.0.4"
+    },
+    {
+      "at": 10186,
+      "app": "activated"
+    },
+    {
+      "at": 10907,
+      "sdk": "activated",
+      "version": "1.0.4"
+    },
+    {
+      "at": 11271,
+      "sdk": "staged",
+      "version": "1.0.5"
+    },
+    {
+      "at": 11484,
+      "sdk": "activated",
+      "version": "1.0.5"
+    },
+    {
+      "at": 12752,
+      "host": 61720,
+      "tag": "v2.0.0"
+    },
+    {
+      "at": 14012,
+      "sdk": "rollback",
+      "version": "1.0.5"
+    },
+    {
+      "at": 14016,
+      "sdk": "error",
+      "version": "1.0.0-rc.6"
+    },
+    {
+      "at": 14551,
+      "host": 10868,
+      "tag": "v2.0.0"
+    },
+    {
+      "at": 15301,
+      "sdk": "activated",
+      "version": "1.0.4"
+    },
+    {
+      "at": 15322,
+      "sdk": "error",
+      "version": "1.0.4"
+    },
+    {
+      "at": 16861,
+      "error": "TypeError"
+    }
+  ],
+  "calls": [
+    {
+      "at": 2388,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 2392,
+      "part": "app",
+      "status": 200,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 2425,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 2784,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 3064,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 3328,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 3583,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 3842,
+      "part": "app",
+      "status": 200,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 3913,
+      "part": "sdk",
+      "status": 304
+    },
+    {
+      "at": 4142,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 4200,
+      "part": "sdk",
+      "status": 503
+    },
+    {
+      "at": 5554,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 6006,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 6839,
+      "part": "app",
+      "status": 200,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 7172,
+      "part": "app",
+      "status": 304,
+      "sha": "d1e1886c6087ee698a3ff729cd3395981e2e837a38d15bcbe62d831f805b8721"
+    },
+    {
+      "at": 7445,
+      "part": "app",
+      "status": 200,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 7458,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7484,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7500,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7512,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7523,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7532,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7544,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7559,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7568,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7575,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7585,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7593,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7624,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7632,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7650,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7658,
+      "part": "block",
+      "status": 200
+    },
+    {
+      "at": 7685,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 8135,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 8387,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 8668,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 9050,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 9060,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 9315,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 9569,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 9841,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 10105,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 10379,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 10697,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 10940,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 11240,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    },
+    {
+      "at": 11248,
+      "part": "sdk",
+      "status": 200
+    },
+    {
+      "at": 11497,
+      "part": "app",
+      "status": 304,
+      "sha": "2a69dcb7288828a798c7539edf784824d33d7b7a2d683ff4fa60f2b0eb12d1a1"
+    }
+  ],
+  "coldSDK": {
+    "enabled": true,
+    "policy": "compatible",
+    "bundled": "1.0.0-rc.6",
+    "active": "1.0.4",
+    "host": "1.0.4",
+    "pending": null,
+    "previous": null,
+    "blocked": "1.0.5",
+    "checking": false,
+    "closed": false
+  },
+  "witness": [
+    "1.0.1",
+    "1.0.1",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.3",
+    "1.0.4",
+    "1.0.4",
+    "1.0.5",
+    "1.0.4"
+  ],
+  "faults": [
+    [
+      "sdk",
+      "SIGNATURE"
+    ],
+    [
+      "sdk",
+      "SDK"
+    ],
+    [
+      "sdk",
+      "SDK"
+    ],
+    [
+      "sdk",
+      "NETWORK"
+    ],
+    [
+      "check",
+      "NETWORK"
+    ]
+  ]
+}
