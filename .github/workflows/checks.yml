@@ -27,7 +27,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Test signed releases against a disposable Git remote
-        run: node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs
+        run: node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
       - name: Test the component SDK
         run: node --test tests/node.test.cjs
       - name: Exercise a streaming handover

@@ -4,6 +4,8 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -14,7 +16,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0-rc.4'
+VERSION = '1.0.0-rc.6'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -25,13 +27,13 @@ PIN = {
     'licenses/crates.txt': 'e8ae805e7f116025f301fd8150acacd4f5932fb3bd72e870aae6306c0467b4f6',
 }
 DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'.split()
-KIT_FILES = ('.gitattributes README.md LICENSE package.json index.cjs common.cjs publish.cjs github.cjs '
+KIT_FILES = ('.gitattributes AGENTS.md README.md LICENSE package.json doctor.cjs index.cjs common.cjs publish.cjs github.cjs '
              'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs')
-BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs trust.json'.split()
+BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs clock.cjs sdk-clock.cjs controls.cjs policy.cjs trust.json'.split()
 SOURCES = {
-    '': 'LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
+    '': 'AGENTS.md LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
     '.github/workflows/': 'checks.yml sdk-channel.yml',
-    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md',
+    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md',
     'auto/maintainer/': 'README.md key.cjs runtime-files.json pack.cjs deliver.cjs',
     'auto/native/': 'README.md quietshift.go quietshift_windows.go quietshift.rs',
     'node/': 'README.md bin.cjs index.cjs index.d.ts owner.cjs package.json wire.cjs',
@@ -41,9 +43,10 @@ SOURCES = {
     'auto/': 'README.md VALIDATION.md demo.py deps.py release.py shortcut.py',
     'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
     'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
-    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json',
+    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json clock.json sdk-clock.json',
     'auto/tests/': ('auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
-                    'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py'),
+                    'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py clock.test.cjs '
+                    'sdk-clock.test.cjs doctor.test.cjs'),
     'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
     'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
     'platforms/': 'example/paper.py tests/probe.py',
@@ -223,13 +226,26 @@ def prior(app):
         return 2
     if not (app/'editor/bootstrap').exists():
         return 3
+    if not (app/'editor/bootstrap/clock.cjs').exists():
+        return 4
+    if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
+        return 5
     return None
 
 
 def verify_prior(out, app, number):
     # Identify installers only by exact archived bytes, never just a version flag.
     stem = f'quietshift-auto-1.0.0-rc.{number}'
+    # Pin the previous launcher independently of the current scheduling code.
     hashes = {
+        'kit': 'c39b741f04afc19f5dfdb04b9fdc3c1e944b1df7f036e4d95835d6f2731a81db',
+        'source': '6a86c058e7da999094b4b34abce770a798422e6d19f0f0042c79060b4aa0db4d',
+        'win-x64': '141fbb00c9a94a76985b8c58fc18d1c9e5cefef8a5c75dda232ac2b04b64e004',
+    } if number == 5 else {
+        'kit': 'd016f8fc2b9dc561ff4ba035705c1230dc13f5d683ee1a569ab727942c8a6ab8',
+        'source': 'f0491777d6e397c25654f0b6ade6d1ca9d2a048929b66084d44d710bd78c8fc2',
+        'win-x64': '5885a9f4497cf34e152801cfaaf88b0829c611b14e51fda25b681659b764388b',
+    } if number == 4 else {
         'kit': '9497786ab0dffaeb49497263fe65cc45893c1476c9dd1f10550028db7bbf39b3',
         'source': '8cb0979944b041e1754620e96d2bf30f57de09ab8c27bbdf2a5dc25996f7ce47',
         'win-x64': '043d8a70c64a1f067cbbbdd09494d66d4047bd0f851d6106a0e9006c4c803138',
@@ -260,6 +276,7 @@ def release(out, app, create):
     if number := prior(app):
         need(not create, 'Use a fresh demo build to archive a new version')
         return verify_prior(out, app, number)
+    subprocess.run([sys.executable, '-B', '-X', 'utf8', HERE/'tests/sdk_audit.py'], check=True)
     kit = toolkit()
     source = sources(kit)
     demo = portable(app, kit)

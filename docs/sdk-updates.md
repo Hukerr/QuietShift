@@ -8,9 +8,15 @@
 | 自己写的 Rust、Go 等更新器读取 `latest.qsu`，没有运行 Auto | [原生接入指南与两个项目的迁移清单](../auto/native/README.md) |
 | 只在构建机用 QuietShift 签发文件 | 先选择前面一种方式把运行时装进客户端。单改构建脚本不会更新用户电脑 |
 
+## 交给编程助手检查
+
+将 [AGENTS.md](../auto/quietshift-auto/AGENTS.md) 随 `quietshift-auto` 一起保留。在应用的根说明文件放一行提示，如“涉及更新、签发或检查频率，先读 `vendor/quietshift-auto/AGENTS.md`，在本目录执行 `node vendor/quietshift-auto doctor`”。路径改为实际的工具位置。这一步让下次维护项目的助手能找到配置。
+
+要验收**当前应用的安装包**，在应用根目录用可信的同版工具执行 `node quietshift-auto doctor --installed ../new-install --expect bundle`。原生桥接包改用 `--expect bridge`。可重复加 `--host 相对路径` 以检查自有启动代码和设置页中的旧计时器。分别查看 `project.sdk`、`installed.sdk` 和 `host`，即使前两项相同，也要核实真正执行计划的进程。
+
 ## 已接入的标准 Auto 应用
 
-1. 备份当前安装包与配置。把 [quietshift-auto](../auto/quietshift-auto) 整个目录更新到 RC4 或更新的兼容版本。保留项目根目录的 `quietshift.auto.json`、`quietshift.project.json`、应用公私钥、原有构建步骤及交接代码。若维护过本地补丁，先对比并移植。不要对已接入的项目重跑 `init`。
+1. 备份当前安装包与配置。把 [quietshift-auto](../auto/quietshift-auto) 整个目录更新到 RC6 或更新的兼容版本。保留项目根目录的 `quietshift.auto.json`、`quietshift.project.json`、应用公私钥、原有构建步骤及交接代码。若维护过本地补丁，先对比并移植。不要对已接入的项目重跑 `init`。
 2. 在**应用仓库根目录**运行下面的命令。用你准备发给用户的实际应用版本替换 `v1.2.3`，输出目录应是全新路径。如应用私钥存放在其他路径，继续给 `bundle` 传 `--key` 或使用原来的受保护签名环境。
 
 ```sh
@@ -26,10 +32,33 @@ node quietshift-auto bundle v1.2.3 ../my-app-install
 
 | 谁发布 | 客户端检查什么 | 生效时间 |
 | --- | --- | --- |
-| 应用作者 | 你自己的 `quietshift-updates/latest.qsu` 和资源块，使用你的应用公钥 | 启动即查，默认每 15 分钟再查。窗口空闲时按原协议交接 |
-| QuietShift 维护者 | [官方 SDK 通道](https://github.com/Hukerr/QuietShift/tree/quietshift-sdk)，独立的 `auto-v1.qsu` 和公钥 | 启动后后台检查，默认每 6 小时再查。更新检查逻辑在安全空档接手，完整的宿主适配器和诊断模块在下次正常启动时加载 |
+| 应用作者 | 你自己的 `quietshift-updates/latest.qsu` 和资源块，使用你的应用公钥 | 启动后检查，默认间隔 15 分钟加少量延迟。RC5 起可[独立调节](checks.md)。窗口空闲时按原协议交接 |
+| QuietShift 维护者 | [官方 SDK 通道](https://github.com/Hukerr/QuietShift/tree/quietshift-sdk)，独立的 `auto-v1.qsu` 和公钥 | 启动时检查，默认每小时再查，监测到恢复联网时补查。更新检查逻辑在安全空档接手，完整的宿主适配器和诊断模块在下次正常启动时加载 |
 
-两者都可能受网络和 GitHub CDN 缓存影响。普通代码推送、标签或预发布不会向已安装客户端推送 SDK。通道初次建立时提供与安装包相同的签名基线，`high` 可以是 RC4 而 `current` 为空。这表示没有更高的可用版本。
+两者都可能受网络和 GitHub CDN 缓存影响。普通代码推送、标签或预发布不会向已安装客户端推送 SDK。初始通道中的 RC4 用于验签基线。安装的版本更新时，较旧的包不会生效。`current` 为空通常表示客户端在使用随安装包交付的版本。
+
+## 开发者设置 SDK 检查频率
+
+RC6 把 SDK 检查放在启动器后台。**打开 `compatible` 或 `patch` 就会使用默认的 1 小时**。普通用户没有 SDK 间隔选项。应用的 `checksUI`、`checks.json`、`app.checks` 和手动检查按钮均只管理应用版本。即使用户选择关闭应用自动检查，SDK 仍会按开发者配置运行。
+
+| 在应用源码根目录执行 | 作用 |
+| --- | --- |
+| `node quietshift-auto sdk interval` | 查看开发者配置及对应毫秒数 |
+| `node quietshift-auto sdk interval 30m` | 将 `quietshift.auto.json` 的 `sdkInterval` 写为 `"30m"` |
+| `node quietshift-auto sdk interval default` | 删除自定义值，恢复 1 小时 |
+| `node quietshift-auto sdk off` | 完全关闭 SDK 自更新，使用随安装包交付的版本 |
+
+新项目可给 `init` 加 `--sdk compatible --sdk-interval 30m`。只设置间隔不会授权下载。时长为 1 秒至 168 小时的正整数，单位 `s`、`m`、`h`，例如 `30s`、`5m` 和 `2h`。秒级仅建议用于测试。标准启动器读取顺序为受信的 `openAuto(root, {sdkInterval: '30m'})` 参数、安装配置、内置默认值。旧版 JS 毫秒参数仍支持 100 至 2147483647 的整数。设置文件只接受带单位的字符串。
+
+**交付一次新引导器。** 配置随 `bundle` 或 `bridge` 打包。旧引导器的定时逻辑不会被在线 SDK 包替换。仅更改开发者工作区无法改变已安装客户端。配置来自本机可信安装目录，有文件访问权的人可以查看它。不要把它转发到设置页、前端 IPC、用户偏好或用户导出的配置文件。
+
+### 启动、断网与回退
+
+- 应用窗口可用后异步检查一次，完成后等待设定时长再检查。启动时若检测到离线，首次请求推迟到联网。手动检查和自动检查重叠时共用一次请求。
+- 对远程 HTTPS 地址，标准 Auto 每 10 秒读取本机非环回网卡地址，无需访问第三方探测站。检测到离线后暂停。恢复时立即补查一次。若上次请求失败，更换地址也会触发补查。网卡没变时，代理或上游网络恢复可能要等到下一轮。环回地址和本地文件不依赖外部网络。
+- 宿主有更准确的系统事件时，离线调用 `app.sdk?.setOnline(false)`，联网调用 `app.sdk?.setOnline(true)`。`null` 恢复网卡检测。连续多次联网通知只补查一次。如果恢复时已有检查在进行，成功就沿用结果，失败再补查。只在受信启动代码里调用。应用的 `app.checks.setOnline` 单独管理。
+- 缺少网络、签名错误、间隔配置损坏或新版探测失败时，保留可用版本，必要时退回内置版本。SDK 故障只做本地诊断，不弹出反馈框。已验签的候选等待应用空闲时每 500 毫秒在本机重试，不重复下载。
+- 原生宿主使用 [Rust 或 Go 后台接口](../auto/native/README.md)。宿主负责传入网络事件并移除原来的定时器。除了代码和安装包，还要检查页面是否曾自行显示 SDK 检查频率。
 
 ## 版本控制
 
@@ -49,7 +78,7 @@ node quietshift-auto bundle v1.2.3 ../my-app-install
 - `node start.cjs sdk` 只读安装策略和磁盘缓存。`bundled` 是内置版，`current` 是已确认的外部版本，`pending` 是候选，`previous` 是上一个可恢复版本，`blocked` 是最近被隔离的版本，`high` 是已记录的最高版本。离线策略或禁用时以实际生效版本为准。
 - 使用 JS API 可通过 `app.sdk?.status()` 读到 `active` 与 `host`。前者负责应用更新通道，后者是当前桌面宿主所用的 SDK。两者暂时不同时无需重启用户的窗口。`await app.sdk?.check()` 可提前检查。未启用或退回纯内置路径时 `app.sdk` 可能不存在。
 - 本机故障写入 [诊断日志](diagnostics.md)。SDK 后台失败不会弹出反馈窗口，不会自动提交到 GitHub。离线时保留可用版本，正常的应用更新签名、下载、试运行仍按原规则处理。
-- 复测可运行 `node --test auto/tests/sdk.test.cjs`。[实机记录](../auto/VALIDATION.md)包含程序版本一直不变时 SDK 独立接手、损坏签名、版本隔离与离线恢复。
+- 复测可运行 `node --test auto/tests/sdk.test.cjs auto/tests/sdk-clock.test.cjs`。[实机记录](../auto/VALIDATION.md)包含程序版本一直不变时 SDK 独立接手、损坏签名、版本隔离与离线恢复。
 
 ## 信任范围
 

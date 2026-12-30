@@ -61,6 +61,11 @@ def files():
                     needle = b'await openReleaseChannel({'
                     need(raw.count(needle) == 1, name)
                     raw = raw.replace(needle, b'await ('+options+b'.openAppChannel ?? openReleaseChannel)({')
+                if name == 'quietshift-'+adapter+'/task-bridge.cjs':
+                    # Opt-in settings use the same active-window transport on all hosts.
+                    needle = b'function taskBridge(options) {'
+                    need(raw.count(needle) == 1, name)
+                    raw = raw.replace(needle, needle+b'\n  if (options?.checks) return options.checks(taskBridge(options.tasks));')
             result[name] = raw
     return result
 

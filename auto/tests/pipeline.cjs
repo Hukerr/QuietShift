@@ -83,10 +83,14 @@ async function main() {
   git('remote','add','origin',origin);
   const c=cmd('init',repo,'--kind','tauri','--entry','notes.exe');
   cmd('bundle','v1.0.0',install);
-  let feed=publish(1),bad=false;
+  let feed=publish(1),bad=false,unavailable=false;
   const tls=https.createServer({key:read(path.join(work,'tls-key.pem')),cert:read(path.join(work,'loopback.pem'))},(q,r)=>{
     const row=feed.get(q.url);
     if(!row) {r.writeHead(404);r.end();return;}
+    if(unavailable) {
+      calls.push({at:time(),kind:'outage',status:503,size:0});
+      r.writeHead(503);r.end();return;
+    }
     const corrupt=bad && q.url.endsWith('latest.qsu');
     const raw=Buffer.from(row.bytes);
     if (corrupt) raw[0]^=1;
@@ -146,6 +150,35 @@ async function main() {
     assert.equal(transfer.downloadedBytes+transfer.reusedBytes,transfer.totalBytes);
     assert.equal(calls.filter(q=>q.kind==='resource').reduce((s,q)=>s+q.size,0),transfer.downloadedBytes);
     assert(transfer.downloadedBytes>0 && transfer.reusedBytes>0);
+
+    // Force a failed automatic HTTPS request, then change to a long interval.
+    // The explicit host link signal must wake the app well before that deadline.
+    await until(()=>!app.checks.status().checking);
+    unavailable=true;
+    await until(()=>app.checks.status().failures===1);
+    const retry=await app.checks.set('30m');
+    assert.equal(retry.failures,1);
+    assert(retry.nextCheckAt-retry.lastCheckedAt>=3600000);
+    assert(retry.nextCheckAt-retry.lastCheckedAt<=3660000);
+    const paused=app.checks.setOnline(false);
+    assert.equal(paused.nextCheckAt,null);
+    const silence=calls.length;
+    unavailable=false;
+    await delay(850);
+    assert.equal(calls.length,silence);
+    const resumed=time();
+    app.checks.setOnline(true);
+    app.checks.setOnline(true);
+    await until(()=>app.checks.status().failures===0,6000);
+    await delay(400);
+    const healthy=app.checks.status();
+    assert.equal(calls.length,silence+1);
+    assert.equal(calls.at(-1).status,304);
+    assert.equal(healthy.intervalMs,1800000);
+    assert(healthy.nextCheckAt-healthy.lastCheckedAt>=1800000);
+    assert(healthy.nextCheckAt-healthy.lastCheckedAt<=1860000);
+    assert.equal(app.status().pid,next.pid);
+    const timing={retry,paused,resumed,healthy};
     await app.close();
     await new Promise(resolve=>tls.close(resolve));
     events.push({at:time(),event:'offline'});
@@ -158,7 +191,7 @@ async function main() {
     assert.equal(faults.at(-1).record.from,'v2.0.0');
     assert(!String(read(faults.at(-1).file)).includes('今晚出发'));
     await app.close();
-    const report={events,calls,before,after,typed,restored:next.result.state,cold:{pid:cold.pid,version:cold.result.version}};
+    const report={events,calls,timing,before,after,typed,restored:next.result.state,cold:{pid:cold.pid,version:cold.result.version}};
     fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');
     console.log('PASS local release events via two shallow clones, Git feed, HTTPS, bad signature, automatic update, offline restart',JSON.stringify(report));
   } finally {if (tls.listening) tls.close();await app?.close();}

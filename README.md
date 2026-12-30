@@ -12,6 +12,14 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 上图来自 Windows 上的 [Tauri 晴笺演示](auto/demo)。下面的简版便笺使用 Python/Tk，克隆后即可运行。
 
+## 让 AI 维护已接入的项目
+
+把下面这段话交给应用项目里的编程助手。它会先定位现有配置和真正负责定时检查的代码，再核对安装包。
+
+> 阅读 https://github.com/Hukerr/QuietShift/blob/v1.0.0-rc.6/auto/quietshift-auto/AGENTS.md ，将本项目现有 QuietShift 接入升级到 RC6。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
+
+[AI 维护手册](auto/quietshift-auto/AGENTS.md) 随工具包分发。以后在应用根运行 `node quietshift-auto doctor` 可只读查看项目配置。已有 Rust 或 Go 更新器还需同步修改并重新编译宿主。[原生迁移步骤](auto/native/README.md)
+
 ## 本机试跑
 
 准备 Git、Node.js 24.5+、带 Tk 的 Python 3.11+ 和可用的图形桌面。建议先在 Windows x64 上体验。
@@ -40,11 +48,19 @@ node examples/quickstart/run.cjs
 
 命令从 Git 的 `origin` 识别你的公开仓库。按[完整步骤](docs/getting-started.md)核对文件清单、保存签名密钥、配置 GitHub Actions，把带启动器的首版交给用户。旧用户需要先装一次接入后的版本。
 
-**以后照常发版**。在自己的 GitHub 仓库发布 `v1.0.1` 这样的正式 Release。工作流把签名清单和资源块写到独立的 `quietshift-updates` 分支。默认客户端启动时检查，运行中每 15 分钟检查一次，实际到达时间还受网络和缓存影响。
+**以后照常发版**。在自己的 GitHub 仓库发布 `v1.0.1` 这样的正式 Release。工作流把签名清单和资源块写到独立的 `quietshift-updates` 分支。客户端启动后检查，运行中默认间隔 15 分钟。检查时间还受随机偏移、网络和缓存影响。
+
+## 用户能选多久检查一次应用更新吗
+
+可以。新项目在 `init` 后加 `--interval 15m --checks-ui`，再把设置页接到 [检查间隔接口](docs/checks.md)。支持秒、分钟、小时或关闭，修改后立即生效。已安装程序也能在安装目录运行 `node start.cjs checks 1m` 改为每分钟检查，`node start.cjs checks default` 恢复默认。
+
+本机可运行 `node examples/quickstart/run.cjs`，试试先选「关闭」，等控制台显示新版已发布，再选「1 分钟」。重新开启时会先检查一次。已有自管启动器的应用请看 [WinDeck 和 AirPane 接入步骤](auto/native/README.md)。
 
 ## 应用不发版时，QuietShift 也能更新吗
 
-**可以，由开发者一次性开启。** 已有标准 Auto 项目先换成 RC4 或更新的工具目录，在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。之后用户的应用版本可以保持不变。兼容的 SDK 正式版会独立验签，更新检查逻辑运行中接手，完整宿主在下次自然启动时使用新版。默认关闭。
+**可以，由开发者一次性开启。** 已有标准 Auto 项目先换成 RC6 或更新的工具目录，在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。之后用户的应用版本可以保持不变。兼容的 SDK 正式版会独立验签，更新检查逻辑运行中接手，完整宿主在下次自然启动时使用新版。默认关闭。
+
+RC6 启用后，QuietShift 在应用启动时检查一次自己的 SDK，之后默认每小时检查，检测到恢复联网时补查。只有开发者通过 `sdkInterval` 配置频率。应用设置页不展示这个选项，用户关闭应用更新检查也不影响它。
 
 [标准项目的迁移步骤与版本锁定](docs/sdk-updates.md) · [WinDeck、AirPane 等 Rust / Go 更新器](auto/native/README.md) · [维护者如何签发 SDK](auto/maintainer/README.md)
 
@@ -64,7 +80,7 @@ node examples/quickstart/run.cjs
 
 ## 项目状态与入口
 
-当前候选版为 **QuietShift Auto 1.0.0-rc.4**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前源码候选版为 **QuietShift Auto 1.0.0-rc.6**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

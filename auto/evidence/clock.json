@@ -1,0 +1,1018 @@
+{
+  "dual": {
+    "base": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea",
+    "bundled": "1.0.0-rc.5",
+    "timing": {
+      "stoppedPolling": {
+        "at": 2154,
+        "choice": "off",
+        "defaultInterval": 235,
+        "intervalMs": 0,
+        "enabled": false,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": true,
+        "failures": 0,
+        "lastCheckedAt": 1798561923165,
+        "lastSuccessAt": 1798561923165,
+        "nextCheckAt": null,
+        "checking": false,
+        "closed": false
+      },
+      "resumedPolling": {
+        "at": 3534,
+        "choice": "default",
+        "defaultInterval": 235,
+        "intervalMs": 235,
+        "enabled": true,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": true,
+        "failures": 0,
+        "lastCheckedAt": 1798561923165,
+        "lastSuccessAt": 1798561923165,
+        "nextCheckAt": 1798561924710,
+        "checking": false,
+        "closed": false
+      },
+      "cold": {
+        "choice": "5m",
+        "defaultInterval": 235,
+        "intervalMs": 300000,
+        "enabled": true,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": true,
+        "failures": 1,
+        "lastCheckedAt": 1798561932089,
+        "lastSuccessAt": null,
+        "nextCheckAt": 1798562591024,
+        "checking": false,
+        "closed": false
+      }
+    },
+    "typed": {
+      "direction": "forward",
+      "end": 20,
+      "start": 20,
+      "text": "周末去看海，记得带上相机。今晚去看星星。",
+      "top": 0
+    },
+    "held": {
+      "direction": "forward",
+      "end": 20,
+      "start": 20,
+      "text": "周末去看海，记得带上相机。今晚去看星星。",
+      "top": 0
+    },
+    "upgraded": {
+      "direction": "forward",
+      "end": 20,
+      "start": 20,
+      "text": "周末去看海，记得带上相机。今晚去看星星。",
+      "top": 0
+    },
+    "fixedAt": 2507,
+    "newAppAt": 3639,
+    "offlineAt": 7746,
+    "window": {
+      "hwnd": 10623620,
+      "active": true,
+      "focus": 9046698,
+      "pid": 40724,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "handover": {
+      "hwnd": 10623620,
+      "active": true,
+      "focus": 9046698,
+      "pid": 40724,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "restored": {
+      "hwnd": 10623620,
+      "active": true,
+      "focus": 9046698,
+      "pid": 40724,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "newHost": {
+      "hwnd": 14094820,
+      "active": true,
+      "focus": 74387376,
+      "pid": 29460,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "last": {
+      "hwnd": 22744892,
+      "active": true,
+      "focus": 48237712,
+      "pid": 67904,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "events": [
+      {
+        "at": 664,
+        "host": 40724,
+        "tag": "v1.0.0"
+      },
+      {
+        "at": 1244,
+        "sdk": "error",
+        "version": "1.0.0-rc.5"
+      },
+      {
+        "at": 1589,
+        "sdk": "staged",
+        "version": "1.0.1"
+      },
+      {
+        "at": 1709,
+        "sdk": "activated",
+        "version": "1.0.1"
+      },
+      {
+        "at": 2396,
+        "sdk": "staged",
+        "version": "1.0.2"
+      },
+      {
+        "at": 2487,
+        "sdk": "rollback",
+        "version": "1.0.2"
+      },
+      {
+        "at": 2489,
+        "sdk": "error",
+        "version": "1.0.1"
+      },
+      {
+        "at": 2832,
+        "sdk": "staged",
+        "version": "1.0.3"
+      },
+      {
+        "at": 2957,
+        "sdk": "activated",
+        "version": "1.0.3"
+      },
+      {
+        "at": 3923,
+        "app": "queued"
+      },
+      {
+        "at": 4126,
+        "app": "selected"
+      },
+      {
+        "at": 4248,
+        "host": 29460,
+        "tag": "v2.0.0"
+      },
+      {
+        "at": 4783,
+        "sdk": "staged",
+        "version": "1.0.4"
+      },
+      {
+        "at": 5841,
+        "app": "activated"
+      },
+      {
+        "at": 6443,
+        "sdk": "activated",
+        "version": "1.0.4"
+      },
+      {
+        "at": 6799,
+        "sdk": "staged",
+        "version": "1.0.5"
+      },
+      {
+        "at": 6931,
+        "sdk": "activated",
+        "version": "1.0.5"
+      },
+      {
+        "at": 8027,
+        "host": 66780,
+        "tag": "v2.0.0"
+      },
+      {
+        "at": 8984,
+        "sdk": "rollback",
+        "version": "1.0.5"
+      },
+      {
+        "at": 8986,
+        "sdk": "error",
+        "version": "1.0.0-rc.5"
+      },
+      {
+        "at": 9269,
+        "host": 67904,
+        "tag": "v2.0.0"
+      },
+      {
+        "at": 9560,
+        "sdk": "activated",
+        "version": "1.0.4"
+      },
+      {
+        "at": 9580,
+        "sdk": "error",
+        "version": "1.0.4"
+      },
+      {
+        "at": 9912,
+        "sdk": "error",
+        "version": "1.0.4"
+      },
+      {
+        "at": 10254,
+        "sdk": "error",
+        "version": "1.0.4"
+      },
+      {
+        "at": 10596,
+        "sdk": "error",
+        "version": "1.0.4"
+      },
+      {
+        "at": 10922,
+        "error": "TypeError"
+      },
+      {
+        "at": 11012,
+        "sdk": "error",
+        "version": "1.0.4"
+      },
+      {
+        "at": 11351,
+        "sdk": "error",
+        "version": "1.0.4"
+      }
+    ],
+    "calls": [
+      {
+        "at": 1233,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 1235,
+        "part": "app",
+        "status": 200,
+        "sha": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea"
+      },
+      {
+        "at": 1483,
+        "part": "app",
+        "status": 304,
+        "sha": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea"
+      },
+      {
+        "at": 1574,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 1748,
+        "part": "app",
+        "status": 200,
+        "sha": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea"
+      },
+      {
+        "at": 1996,
+        "part": "app",
+        "status": 304,
+        "sha": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea"
+      },
+      {
+        "at": 2046,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 2385,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 2822,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 3290,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 3550,
+        "part": "app",
+        "status": 200,
+        "sha": "b2312e26d9b790ec014aa5f933cefb516309cf47e6884f42304ab118b1ee2cea"
+      },
+      {
+        "at": 3755,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 3798,
+        "part": "app",
+        "status": 200,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 3806,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3813,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3835,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3841,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3848,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3853,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3858,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3866,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3872,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3877,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3882,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3887,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3893,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3898,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3909,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3914,
+        "part": "block",
+        "status": 200
+      },
+      {
+        "at": 3920,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 4096,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 4254,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 4425,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 4516,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 4769,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 4771,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 5015,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 5278,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 5526,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 5776,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 6027,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 6274,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 6537,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 6786,
+        "part": "sdk",
+        "status": 200
+      },
+      {
+        "at": 6794,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 7048,
+        "part": "app",
+        "status": 304,
+        "sha": "966f4485d13419e0a5eb75aac1ee77c64b116976007f60f5d68e49b8f5980be9"
+      },
+      {
+        "at": 7269,
+        "part": "sdk",
+        "status": 304
+      },
+      {
+        "at": 7611,
+        "part": "sdk",
+        "status": 304
+      }
+    ],
+    "coldSDK": {
+      "enabled": true,
+      "policy": "compatible",
+      "bundled": "1.0.0-rc.5",
+      "active": "1.0.4",
+      "host": "1.0.4",
+      "pending": null,
+      "previous": null,
+      "blocked": "1.0.5",
+      "checking": true,
+      "closed": false
+    },
+    "witness": [
+      "1.0.1",
+      "1.0.1",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.3",
+      "1.0.4",
+      "1.0.4",
+      "1.0.5",
+      "1.0.4"
+    ],
+    "faults": [
+      [
+        "sdk",
+        "SIGNATURE"
+      ],
+      [
+        "sdk",
+        "SDK"
+      ],
+      [
+        "sdk",
+        "SDK"
+      ],
+      [
+        "sdk",
+        "NETWORK"
+      ],
+      [
+        "check",
+        "NETWORK"
+      ]
+    ]
+  },
+  "network": {
+    "events": [
+      {
+        "at": 4005,
+        "status": "published",
+        "tag": "v1.0.0",
+        "sha256": "be01671bdaa14af19541c3f4500670bd115ae47fefd4cc1764a900cef97c1854"
+      },
+      {
+        "at": 4226,
+        "pid": 62668,
+        "serial": 1000000000001
+      },
+      {
+        "at": 9848,
+        "status": "published",
+        "tag": "v2.0.0",
+        "sha256": "d01c4acd9a0338326d164bdc995e15a2bf1193a03a97a8bb06ea209e192bd3de"
+      },
+      {
+        "at": 9857,
+        "error": "Invalid bundle signature"
+      },
+      {
+        "at": 10623,
+        "stats": {
+          "phase": "verified",
+          "version": 2000000000001,
+          "offline": false,
+          "manifestBytes": 1569,
+          "totalBytes": 7600128,
+          "verifiedBytes": 7600128,
+          "reusedBytes": 273918,
+          "resumedBytes": 0,
+          "downloadedBytes": 7326210,
+          "localBytes": 0,
+          "requests": 16
+        }
+      },
+      {
+        "at": 10624,
+        "event": "queued"
+      },
+      {
+        "at": 11439,
+        "event": "selected"
+      },
+      {
+        "at": 11589,
+        "pid": 10200,
+        "serial": 2000000000001
+      },
+      {
+        "at": 12990,
+        "event": "activated"
+      },
+      {
+        "at": 13192,
+        "error": "Invalid update response, HTTP 503"
+      },
+      {
+        "at": 15670,
+        "event": "offline"
+      },
+      {
+        "at": 15830,
+        "pid": 62276,
+        "serial": 2000000000001
+      },
+      {
+        "at": 16211,
+        "error": "fetch failed"
+      }
+    ],
+    "calls": [
+      {
+        "at": 4704,
+        "kind": "manifest",
+        "status": 200,
+        "size": 1902
+      },
+      {
+        "at": 5047,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 9853,
+        "kind": "corrupted",
+        "status": 200,
+        "size": 1675
+      },
+      {
+        "at": 10521,
+        "kind": "manifest",
+        "status": 200,
+        "size": 1675
+      },
+      {
+        "at": 10529,
+        "kind": "resource",
+        "status": 200,
+        "size": 341309
+      },
+      {
+        "at": 10538,
+        "kind": "resource",
+        "status": 200,
+        "size": 1048576
+      },
+      {
+        "at": 10547,
+        "kind": "resource",
+        "status": 200,
+        "size": 590867
+      },
+      {
+        "at": 10555,
+        "kind": "resource",
+        "status": 200,
+        "size": 293356
+      },
+      {
+        "at": 10560,
+        "kind": "resource",
+        "status": 200,
+        "size": 148859
+      },
+      {
+        "at": 10564,
+        "kind": "resource",
+        "status": 200,
+        "size": 479555
+      },
+      {
+        "at": 10569,
+        "kind": "resource",
+        "status": 200,
+        "size": 769487
+      },
+      {
+        "at": 10577,
+        "kind": "resource",
+        "status": 200,
+        "size": 233896
+      },
+      {
+        "at": 10581,
+        "kind": "resource",
+        "status": 200,
+        "size": 207434
+      },
+      {
+        "at": 10585,
+        "kind": "resource",
+        "status": 200,
+        "size": 411373
+      },
+      {
+        "at": 10590,
+        "kind": "resource",
+        "status": 200,
+        "size": 252658
+      },
+      {
+        "at": 10594,
+        "kind": "resource",
+        "status": 200,
+        "size": 623172
+      },
+      {
+        "at": 10600,
+        "kind": "resource",
+        "status": 200,
+        "size": 167660
+      },
+      {
+        "at": 10605,
+        "kind": "resource",
+        "status": 200,
+        "size": 1048576
+      },
+      {
+        "at": 10613,
+        "kind": "resource",
+        "status": 200,
+        "size": 133386
+      },
+      {
+        "at": 10616,
+        "kind": "resource",
+        "status": 200,
+        "size": 576046
+      },
+      {
+        "at": 10622,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 10953,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 11265,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 11590,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 11914,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 12228,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 12539,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 12879,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      },
+      {
+        "at": 13189,
+        "kind": "outage",
+        "status": 503,
+        "size": 0
+      },
+      {
+        "at": 14578,
+        "kind": "manifest",
+        "status": 304,
+        "size": 0
+      }
+    ],
+    "timing": {
+      "retry": {
+        "choice": "30m",
+        "defaultInterval": 300,
+        "intervalMs": 1800000,
+        "enabled": true,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": true,
+        "failures": 1,
+        "lastCheckedAt": 1798561617896,
+        "lastSuccessAt": 1798561617585,
+        "nextCheckAt": 1798565223870,
+        "checking": false,
+        "closed": false
+      },
+      "paused": {
+        "choice": "30m",
+        "defaultInterval": 300,
+        "intervalMs": 1800000,
+        "enabled": true,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": false,
+        "failures": 1,
+        "lastCheckedAt": 1798561617896,
+        "lastSuccessAt": 1798561617585,
+        "nextCheckAt": null,
+        "checking": false,
+        "closed": false
+      },
+      "resumed": 14082,
+      "healthy": {
+        "choice": "30m",
+        "defaultInterval": 300,
+        "intervalMs": 1800000,
+        "enabled": true,
+        "presets": [
+          "1m",
+          "5m",
+          "15m",
+          "30m",
+          "1h",
+          "6h",
+          "24h",
+          "off"
+        ],
+        "invalid": false,
+        "online": true,
+        "failures": 0,
+        "lastCheckedAt": 1798561619284,
+        "lastSuccessAt": 1798561619284,
+        "nextCheckAt": 1798563463821,
+        "checking": false,
+        "closed": false
+      }
+    },
+    "before": {
+      "hwnd": 4988182,
+      "active": true,
+      "focus": 9771840,
+      "pid": 62668,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "after": {
+      "hwnd": 38277424,
+      "active": true,
+      "focus": 10295132,
+      "pid": 10200,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "typed": {
+      "direction": "forward",
+      "end": 22,
+      "start": 22,
+      "text": "周末去看海，记得带上相机。风很轻。今晚出发。",
+      "top": 0
+    },
+    "restored": {
+      "direction": "forward",
+      "end": 22,
+      "start": 22,
+      "text": "周末去看海，记得带上相机。风很轻。今晚出发。",
+      "top": 0
+    },
+    "cold": {
+      "pid": 62276,
+      "version": "2.0"
+    }
+  }
+}

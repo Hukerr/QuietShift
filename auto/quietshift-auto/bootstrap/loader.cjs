@@ -9,6 +9,9 @@ const store=require('./store.cjs');
 const {need,BUNDLED}=require('./format.cjs');
 const {load}=require('./probe.cjs');
 const {switchboard}=require('./switch.cjs');
+const {preferences,delayFor}=require('./policy.cjs');
+const {controls}=require('./controls.cjs');
+const {createSDKClock}=require('./sdk-clock.cjs');
 const installed=path.join(__dirname,'..');
 const base=()=>load(installed,BUNDLED);
 
@@ -61,6 +64,34 @@ async function fetchSDK(opts,cache,signal) {
   return raw;
 }
 
+function scheduling(root,options,cfg) {
+  const store=preferences(root,options);
+  const ui=options.checksUI??cfg.checksUI??false;
+  const jitter=options.checkJitter===undefined?0.1:options.checkJitter;
+  need(typeof ui==='boolean','checksUI');
+  delayFor(1,0,'normal',jitter);
+  return {store,ui,jitter,source:options.source??cfg.url,onChange:options.onCheckSchedule};
+}
+
+// The installed clock owns the timer even while the signed runtime changes.
+// Underlying runtimes only see the original numeric ABI and run in manual mode.
+async function openWindow(root,options,api,board,schedule) {
+  const tasks=schedule.ui?controls(board,options.tasks):options.tasks;
+  const checkInterval=schedule.store.resolve('default').intervalMs || 900000;
+  return api.openAuto(root,{...options,tasks,checkInterval,openAppChannel:board.open});
+}
+
+async function standalone(root,options,schedule) {
+  const api=base();
+  const board=switchboard(api,async()=>{},schedule);
+  try {
+    const app=await openWindow(root,options,api,board,schedule);
+    if(Object.isFrozen(app)) return Object.freeze({...app,checks:board.checks});
+    Object.defineProperty(app,'checks',{value:board.checks,enumerable:true});
+    return app;
+  } catch(error) {await board.close();throw error;}
+}
+
 function session(root,options) {
   const config=settings(root);
   const ctx=context(root,options.home);
@@ -69,7 +100,7 @@ function session(root,options) {
   const controller=new AbortController();
   const {signal}=controller;
   const log=journal(ctx,{onDiagnostic:options.onDiagnostic});
-  let cache,board,timer,flight,closing,active=base(),host=active.version,hotDir;
+  let cache,board,clock,closing,active=base(),host=active.version,hotDir;
 
   function emit(type,version) {
     try {
@@ -87,7 +118,7 @@ function session(root,options) {
     const info=cache?.info();
     return Object.freeze({enabled:Boolean(cache),policy:rule.setting,bundled:BUNDLED,
       active:active.version,host,pending:info?.pending?.version??null,previous:info?.previous?.version??null,
-      blocked:info?.blocked?.version??null,checking:Boolean(flight),closed:signal.aborted});
+      blocked:info?.blocked?.version??null,checking:clock?.checking()??false,closed:signal.aborted});
   }
   async function prepare() {
     if(!rule.enabled) return;
@@ -168,55 +199,39 @@ function session(root,options) {
     return run(active);
   }
 
-  function schedule(ms) {
-    clearTimeout(timer);
-    if(!cache || signal.aborted) return;
-    timer=setTimeout(()=>check().catch(report),ms);
-    timer.unref();
+  function pending() {
+    const row=cache.info().pending;
+    return Boolean(row && rule.accepts(row.version));
   }
   async function update() {
-    if(!cache) return status();
-    const pending=cache.info().pending;
-    if(!pending || !rule.accepts(pending.version)) await get();
-    const next=cache.info().pending;
-    if(!next || !rule.accepts(next.version)) return status();
-    if(!board.idle()) return status();
-    await candidate(next,api=>board.swap(api,cache.accept),true);
-    return status();
-  }
-  function check() {
-    if(signal.aborted) return Promise.reject(Error('SDK closed'));
-    if(!flight) {
-      clearTimeout(timer);
-      flight=update().finally(()=>{
-        flight=null;
-        const row=cache?.info().pending;
-        schedule(row && rule.accepts(row.version)?500:opts.interval);
-      }).then(status);
-    }
-    return flight;
+    if(!pending()) await get();
+    if(pending() && board.idle())
+      await candidate(cache.info().pending,api=>board.swap(api,cache.accept),true);
   }
   function finish() {
     if(!closing) {
       controller.abort();
-      clearTimeout(timer);
       closing=(async()=>{
-        await flight?.catch(()=>{});
+        await clock?.close();
         await cache?.close();
       })();
     }
     return closing;
   }
-  async function start() {
+  async function start(schedule) {
     await prepare();
-    if(!cache) return active.openAuto(root,options);
+    if(!cache) return standalone(root,options,schedule);
     let attached=false;
     const app=await boot(async api=>{
-      board=switchboard(api,async()=>{ if(attached) await finish(); });
+      board=switchboard(api,async()=>{ if(attached) await finish(); },schedule);
       let target;
       try {
-        target=await api.openAuto(root,{...options,openAppChannel:board.open});
-        need(board.ready() && target.status()?.phase==='idle' && !target.status().closed,'desktop health');
+        // A downloaded runtime may fail while opening its first window. Do
+        // not ask the user to diagnose an app outage before trying fallback.
+        const launching=api===active?options:{...options,inSDKTrial:()=>!attached};
+        target=await openWindow(root,launching,api,board,schedule);
+        need(board.ready() && ['check','job','checkpoint','status','close'].every(name=>typeof target?.[name]==='function') &&
+          target.status()?.phase==='idle' && !target.status().closed,'desktop health');
         return target;
       } catch(e) {
         // The runtime may throw after opening the real desktop but before
@@ -226,12 +241,13 @@ function session(root,options) {
       }
     });
     attached=true;
+    clock=createSDKClock({source:opts.authority.source,interval:opts.interval,run:update,pending,report});
     if(app.status().closed) await finish();
-    else schedule(0);
-    const sdk=Object.freeze({status,check});
+    else clock.start();
+    const sdk=Object.freeze({status,check:()=>clock.check().then(status),setOnline:clock.setOnline});
     return Object.freeze({check:app.check.bind(app),job:app.job.bind(app),
       checkpoint:app.checkpoint.bind(app),status:app.status.bind(app),
-      close:async()=>{try {await app.close();} finally {await finish();}},sdk});
+      close:async()=>{try {await app.close();} finally {await finish();}},sdk,checks:board.checks});
   }
 
   async function inspect(current) {
@@ -240,7 +256,7 @@ function session(root,options) {
     // must never quarantine a working SDK. Verify the app independently.
     const raw=options.manifest??(await require('../common.cjs').wire.readSource(config.url,null,12000)).raw;
     const expected=await base().inspect(root,current,raw);
-    if(cache) {
+    if(cache && !options.cachedSDK) {
       try {await get();} catch(error) {report(error);}
     }
     const offer=await boot(async api=>{
@@ -268,7 +284,8 @@ async function openAuto(root,options={}) {
   // Retain the installed diagnostic path for malformed application settings.
   let cfg;
   try {cfg=settings(root);} catch {return base().openAuto(root,options);}
-  if((options.sdk??cfg.sdk??'off')==='off') return base().openAuto(root,options);
+  const schedule=scheduling(root,options,cfg);
+  if((options.sdk??cfg.sdk??'off')==='off') return standalone(root,options,schedule);
   let app;
   try {app=session(root,options);}
   catch(error) {
@@ -276,9 +293,9 @@ async function openAuto(root,options={}) {
     // the trusted local installation and the independent app feed usable.
     const log=journal(context(root,options.home),{onDiagnostic:options.onDiagnostic});
     log.step('sdk');log.error(error,'sdk');
-    return base().openAuto(root,options);
+    return standalone(root,options,schedule);
   }
-  try {return await app.start();}
+  try {return await app.start(schedule);}
   catch(error) {await app.finish();throw error;}
 }
 async function inspect(root,current,options={}) {

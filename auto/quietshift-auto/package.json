@@ -1,6 +1,6 @@
 {
   "name": "quietshift-auto",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.6",
   "description": "Automatically deliver signed desktop updates on a regular release",
   "private": true,
   "license": "MIT",

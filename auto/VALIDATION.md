@@ -1,5 +1,52 @@
 # QuietShift Auto 验证记录
 
+## RC6 · 仅开发者配置 SDK 后台检查
+
+[配置说明](../docs/sdk-updates.md) · [原生接入](native/README.md) · [本次双通道记录](evidence/sdk-clock.json)
+
+Windows Node 24.22.3 和 WSL2 Ubuntu 24.04 Node 24.5.0 各通过 55 项 Auto 测试。另有 108 项旧版回归通过。试验使用本地测试签名、环回 HTTPS 和隔离的 Win32 桌面，未更新线上 SDK。
+
+| 验收点 | 实测 |
+| --- | --- |
+| [AI 接入与配置核对](quietshift-auto/AGENTS.md) | 5 项命令行测试覆盖只读查询、独立间隔、签名首包和信任差异、旧桥接包与构建覆盖、Go / Rust / UI 调用线索、无效输入与输出脱敏。命令没有运行被检查的启动代码。源码匹配仅供复核，实际调度还需看宿主测试 |
+| 默认频率 | 未覆盖时计划为 3,600,000 毫秒。可控计时器模拟了启动、3,599,999 毫秒与整点边界。Rust 和 Go 实际编译运行，使用 1 秒测试配置核对启动、下一轮、重复事件合并、失败补查和退出。没有连续等待一小时 |
+| 断网后补查 | 启动后首次 SDK 请求收到签名被改过的响应，客户端拒绝。随后模拟 7 组断开与重连，每组连续上报 4 次联网，只产生 7 次额外请求。一次 HTTP 503 之后保持离线 1,100 毫秒，下一次恢复后 24 毫秒收到请求。网络事件由宿主注入，另用模拟网卡验证标准启动器的自动检测，未改动系统网卡 |
+| 与应用检查隔离 | 4,184 至 6,806 毫秒间，用户关闭了应用检查。服务端只收到 3 次 SDK 请求。1.0.2 未通过探测，1.0.3 接手。原进程 55368、窗口 7866862、20 字草稿和焦点未变。SDK 自动反馈弹窗数为 0 |
+| 重启与恢复 | 重新开启应用检查后升级到 v2.0.0，SDK 1.0.4 等待应用试运行结束才接手。关闭服务器后重启，模拟的 SDK 1.0.5 启动失败，恢复到 1.0.4。应用仍在 v2.0.0，用户设置仍为 5 分钟 |
+| 用户设置 | Electron 活动窗口只能收到应用设置。Tk 和 Electron 都在应用检查关闭时升级了 SDK，应用恢复检查后才切换版本。模拟 SDK 故障和日志写入失败均未提示用户。独立 Windows 弹窗测试仍会提示应用更新错误，提交操作由测试替代 |
+| 交付与兼容 | 两种原生接入示例通过编译。RC2、RC3、RC4、RC5 的工具包、源码和便携目录逐一核验。WinDeck 和 AirPane 仍需各自重新接入并验收 |
+
+```sh
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
+python -B -X utf8 auto/tests/native.py
+python -B -X utf8 auto/tests/sdk_audit.py
+```
+
+第三条同时核对 RC4、RC5、RC6 记录，分别拒绝 14、10、12 组改动。Windows 可用下文的 `hosts` 重新运行 `python -B -X utf8 auto/tests/pipeline.py ../hosts ../sdk-clock.json --dual`，再用 `python -B -X utf8 auto/tests/sdk_audit.py --background ../sdk-clock.json` 独立验收。
+
+## RC5 · 用户可调整应用检查间隔
+
+[设置页与接入说明](../docs/checks.md) · [两次实机请求与状态记录](evidence/clock.json)
+
+Windows Node 24.22.3 与 WSL2 Ubuntu 24.04 Node 24.5.0 各通过 42 项 Auto 测试。11 项调度测试涵盖时长边界、随机偏移、退避、断网与恢复、请求合并、读写失败、外部设置变更、SDK 和应用同时启用、项目配置与窗口权限。旧版 108 项回归通过。图形测试使用 Windows 隔离桌面，版本与草稿为测试数据。
+
+| 测试 | 实测 |
+| --- | --- |
+| [Python/Tk 便笺](../examples/quickstart) | 关闭自动检查后签发 1.0.1，旧窗口保持不变。窗口里改为 1 分钟后自动发现更新，PID 14312 → 57168，草稿、光标和下拉选项保留。关闭后点「立即检查」成功，没有新定时器 |
+| 本机 HTTPS | 正式版工作流用两次浅克隆、本地 Git 和测试签名源。收到 503 后改为 30 分钟，下一次排到约 60 分钟后。宿主报告离线时取消排程，连续两次报告联网后仅有一次请求，496 ms 后服务端记录到 304，失败次数归零。这个耗时是一次本机测量，未修改电脑实际网卡 |
+| 独立 SDK | 在 2154 至 3534 ms 关闭应用检查，只收到 3 个 SDK 请求。模拟的 1.0.2 健康检查失败，1.0.3 成功接手。窗口 10623620、草稿和进程 40724 保留。恢复默认后应用升级到进程 29460。用户改选 5 分钟，断开服务并重启，SDK 1.0.5 启动失败退回 1.0.4，仍保持 5 分钟 |
+| Electron 与 Tk | 暂停应用检查时仅更新 SDK。恢复为 1 分钟后，在旧窗口忙碌时预热。应用交接、离线缓存和重新启动均验证选择保留。Electron 用实际沙箱页面发送设置请求 |
+| Rust 与 Go | 编译并运行两种原生桥接示例，验证 1 分钟、无效输入、连续失败、上线、关闭与重置。缓存模式仍验签并拒绝损坏的清单。未改动 WinDeck 或 AirPane |
+| Windows 便携版 | 无参数打开 10.42 秒后已完成一次更新并正常退出。另两次测试覆盖持续输入、确认及试运行故障恢复，最终保留 27 字。便携版使用本地快速检查，设置下拉框请看 Python 便笺 |
+
+```sh
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs
+python -B -X utf8 auto/tests/sdk_audit.py
+python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs --self-test
+```
+
+第二条分别检查保留的 RC4 记录与本次 RC5 两条记录，并拒绝 14 和 10 个篡改样本。复现这份历史记录时请使用 RC5 源码中的 `pipeline.py` 普通与 `--dual` 测试。将两份 JSON 分别作为 `network` 和 `dual` 字段存成新文件，用 `--clock 新文件` 验证。服务端恢复后仍保留相同网卡地址的情况依赖宿主网络事件或退避重试。
+
 ## RC4 · 应用和 SDK 各自更新
 
 [查看双通道实测记录](evidence/sdk.json)。实测使用测试密钥签发模拟后续版本，版本号仅用于测试。两个源通过本机 HTTPS 提供，窗口运行在独立的 Windows 桌面。SDK 测试包在执行应用检查时写入版本，记录中的 `witness` 来自实际执行的模块。
@@ -65,7 +112,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-使用 RC4 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC4 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2 和 RC3 演示保留独立的 ZIP 摘要和安装文件核验。
+使用 RC6 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC6 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4 和 RC5 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

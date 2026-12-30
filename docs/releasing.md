@@ -20,7 +20,7 @@
 
 ## 客户端何时生效
 
-1. 首包的 `start.cjs` 启动时立即检查更新，运行中默认每 15 分钟检查一次。更新入口位于 `quietshift.auto.json` 的 `url`。公开仓库默认使用 `https://raw.githubusercontent.com/owner/repo/quietshift-updates/latest.qsu`。
+1. 标准 `start.cjs` 启动后检查，运行中默认间隔 15 分钟并加少量随机延迟。RC5 起可[随时调整或关闭](checks.md)。更新入口位于 `quietshift.auto.json` 的 `url`。公开仓库默认使用 `https://raw.githubusercontent.com/owner/repo/quietshift-updates/latest.qsu`。
 2. 客户端校验 Ed25519 签名、应用 ID 和版本，下载缺少的资源块并校验摘要。网络错误会重试，可用版本保留在本机。
 3. 当窗口可交接、应用空闲、输入结束时再切换。切换期间可能出现很短的只读或焦点变化。通过健康检查后才持久确认。Raw 缓存与网络会影响到达时间，发布成功不等于所有设备已收到。
 
@@ -58,6 +58,7 @@ node quietshift-auto release v1.0.1 ../notes-feed
 | 密钥不匹配 | 检查仓库 Secret 名称、PEM 换行、公钥和首版应用 ID。不要把私钥打印到日志 |
 | Git 写入失败 | 核对 `contents: write`、组织策略和分支保护。`quietshift-updates` 只允许清单及资源块 |
 | 终端返回 404 或一直是旧版 | 检查分支中 `latest.qsu`、配置的 `url`、Raw 缓存、代理以及当前版本号。第一次正式发布前可能出现 404 |
+| 没有自动检查 | RC5 起在安装目录运行 `node start.cjs checks status`，检查用户是否选了 `off`。确认联网、服务恢复后，可在支持的窗口手动检查 |
 | 仍使用原来的程序 | 检查软件图标是否真的经 `start.cjs` 启动。让窗口恢复普通大小、位于前台，退出输入法组合状态和模态框 |
 | 新版闪过又退回 | 检查 `restore`、健康探针、数据兼容、独占锁和运行时依赖。修复后递增版本号重发 |
 

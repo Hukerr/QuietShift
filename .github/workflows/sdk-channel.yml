@@ -25,7 +25,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Check signed update mechanisms
-        run: node --test auto/tests/auto.test.cjs auto/tests/sdk.test.cjs auto/tests/diagnostics.test.cjs
+        run: node --test auto/tests/auto.test.cjs auto/tests/sdk.test.cjs auto/tests/diagnostics.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
       - name: Verify release attachment against the tagged sources and promote it
         env:
           GH_TOKEN: ${{ github.token }}

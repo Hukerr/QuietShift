@@ -19,9 +19,9 @@ def need(value, name):
         raise ValueError(name)
 
 
-def audit(r):
-    # Evidence from the RC4 run, not a requirement that future SDKs have these numbers.
-    need(r['bundled'] == '1.0.0-rc.4', 'baseline')
+def audit(r, baseline='1.0.0-rc.4'):
+    # These are the versions used in the captured experiments.
+    need(r['bundled'] == baseline, 'baseline')
     a, b, c, newer, cold = (r[k] for k in ('window', 'handover', 'restored', 'newHost', 'last'))
     need(a == b == c and all(w['visible'] and w['focus'] and w['active'] and not w['minimized']
                              for w in (a, newer, cold)), 'native desktop')
@@ -48,7 +48,8 @@ def audit(r):
     need(re.fullmatch('[a-f0-9]{64}', r['base']) and
          {q['sha'] for q in early if q['part'] == 'app'} == {r['base']}
          and not any(q['part'] == 'block' for q in early), 'application remained unchanged')
-    need({q['status'] for q in early if q['part'] == 'sdk'} == {200, 304}
+    expected = {200, 304, 503} if baseline == '1.0.0-rc.6' else {200, 304}
+    need({q['status'] for q in early if q['part'] == 'sdk'} == expected
          and sum(q['part'] == 'block' for q in calls) == 16
          and len({q['sha'] for q in calls if q['part'] == 'app'}) == 2
          and max(q['at'] for q in calls) <= offline, 'HTTP sequence')
@@ -85,6 +86,122 @@ def trace(file):
     print('PASS independent dual-channel evidence and', len(tests), 'mutations')
 
 
+def validate_clock(receipt):
+    dual, network = receipt['dual'], receipt['network']
+    audit(dual, '1.0.0-rc.5')
+    timing = dual['timing']
+    paused, resumed, cold = (timing[k] for k in ('stoppedPolling', 'resumedPolling', 'cold'))
+    need(paused['choice'] == 'off' and not paused['enabled'] and paused['nextCheckAt'] is None
+         and not paused['checking'] and paused['intervalMs'] == 0, 'off')
+    begin, end = paused['at'], resumed['at']
+    need(end-begin >= 550 and resumed['enabled'] and resumed['choice'] == 'default'
+         and resumed['lastCheckedAt'] == paused['lastCheckedAt'], 'restart automatic checks')
+    during = [c for c in dual['calls'] if begin <= c['at'] < end]
+    need(len(during) >= 2 and all(c['part'] == 'sdk' for c in during), 'independent requests')
+    need([(e['sdk'], e['version']) for e in dual['events'] if begin <= e['at'] < end
+          and e.get('sdk') in {'rollback', 'activated'}] == [('rollback', '1.0.2'), ('activated', '1.0.3')],
+         'SDK change during pause')
+    need(cold['choice'] == '5m' and cold['intervalMs'] == 300000 and cold['failures'] == 1
+         and 600000 <= cold['nextCheckAt']-cold['lastCheckedAt'] <= 660000, 'persisted choice')
+    timers = network['timing']
+    retried, offline, restored = (timers[k] for k in ('retry', 'paused', 'healthy'))
+    need(all(row['intervalMs'] == 1800000 and row['choice'] == '30m'
+             for row in (retried, offline, restored)), 'live edit')
+    need(retried['failures'] == 1 and 3600000 <= retried['nextCheckAt']-retried['lastCheckedAt'] <= 3660000
+         and offline == {**retried, 'nextCheckAt': None, 'online': False}, 'backoff')
+    need(restored['online'] and restored['failures'] == 0 and restored['lastSuccessAt'] > retried['lastCheckedAt']
+         and 1800000 <= restored['nextCheckAt']-restored['lastCheckedAt'] <= 1860000, 'backoff reset')
+    calls = network['calls']
+    need([c['status'] for c in calls[-2:]] == [503, 304] and calls[-1]['kind'] == 'manifest'
+         and calls[-1]['size'] == 0 and timers['resumed']-calls[-2]['at'] >= 850
+         and 0 <= calls[-1]['at']-timers['resumed'] <= 6000
+         and sum(c['at'] >= timers['resumed'] for c in calls) == 1, 'one recovered request')
+    need(network['typed'] == network['restored'] and network['cold']['version'] == '2.0'
+         and network['before']['pid'] != network['after']['pid'], 'window recovery')
+
+
+def clock_trace(file):
+    receipt = json.loads(file.read_bytes())
+    validate_clock(receipt)
+    mutations = [('dual.timing.stoppedPolling.enabled', True), ('dual.timing.resumedPolling.at', 0),
+                 ('dual.timing.cold.choice', 'default'), ('dual.timing.cold.intervalMs', 1000),
+                 ('network.timing.retry.failures', 0), ('network.timing.paused.online', True),
+                 ('network.timing.resumed', 0), ('network.timing.healthy.nextCheckAt', 0),
+                 ('network.restored.text', 'changed'), ('network.cold.version', '1.0')]
+    for key, value in mutations:
+        bad = deepcopy(receipt)
+        target = bad
+        parts = key.split('.')
+        for part in parts[:-1]:
+            target = target[part]
+        target[parts[-1]] = value
+        try:
+            validate_clock(bad)
+        except ValueError:
+            continue
+        raise ValueError('Accepted altered '+key)
+    print('PASS independent interval, dual-feed and reconnection checks and', len(mutations), 'mutations')
+
+
+def validate_background(r):
+    audit(r, '1.0.0-rc.6')
+    clocks = r['timing']
+    need(all(not any('sdk' in k.lower() for k in status) for status in clocks.values()), 'public settings')
+    paused, resumed = clocks['stoppedPolling'], clocks['resumedPolling']
+    need(not paused['enabled'] and paused['choice'] == 'off' and paused['nextCheckAt'] is None
+         and resumed['choice'] == 'default' and resumed['enabled']
+         and paused['lastCheckedAt'] == resumed['lastCheckedAt'], 'application settings')
+    def during_pause(e):
+        return paused['at'] <= e['at'] < resumed['at']
+
+    background = r['background']
+    need(background['prompts'] == 0 and ['sdk', 'NETWORK'] in r['faults'], 'no SDK prompt')
+    requests = [e for e in r['calls'] if e['part'] == 'sdk']
+    need([e['status'] for e in requests] == [200, 200, 304, 503, 200, 200, 200, 200],
+         'single startup and recovery requests')
+    signals = background['recoveries']
+    need(len(signals) == 7 and requests[0]['at'] <= r['events'][1]['at'] <= signals[0]['offline'],
+         'initial check')
+    end = requests[0]['at']
+    for signal, request in zip(signals, requests[1:], strict=True):
+        need(signal['signals'] == 4 and end <= signal['offline'] <= signal['online']
+             <= request['at'] <= signal['finished'], 'one check per reconnect')
+        end = signal['finished']
+    need(signals[3]['online'] - signals[3]['offline'] >= 1100, 'offline hold')
+    need([c for c in r['calls'] if during_pause(c)] == requests[3:6], 'only SDK while paused')
+    transitions = [(e['sdk'], e['version']) for e in r['events'] if during_pause(e)
+                   and e.get('sdk') in {'activated', 'rollback'}]
+    need(transitions == [('rollback', '1.0.2'), ('activated', '1.0.3')], 'background recovery')
+
+
+def background_trace(file):
+    proof = json.loads(file.read_bytes())
+    validate_background(proof)
+    mutations = [
+        lambda d: d['background'].update(prompts=1),
+        lambda d: d['background']['recoveries'][2].update(signals=1),
+        lambda d: d['background']['recoveries'][3].update(online=0),
+        lambda d: d['background']['recoveries'].pop(),
+        lambda d: d['calls'].pop(next(i for i, v in enumerate(d['calls']) if v['status'] == 503)),
+        lambda d: d['calls'].insert(0, dict(d['calls'][0], part='sdk')),
+        lambda d: d['timing']['cold'].update(sdkInterval='1h'),
+        lambda d: d['timing']['stoppedPolling'].update(enabled=True),
+        lambda d: d['timing']['resumedPolling'].update(at=0),
+        lambda d: d['window'].update(pid=0),
+        lambda d: d['held'].update(text='lost'),
+        lambda d: d['coldSDK'].update(active='1.0.5'),
+    ]
+    for mutate in mutations:
+        bad = deepcopy(proof)
+        mutate(bad)
+        try:
+            validate_background(bad)
+        except ValueError:
+            continue
+        raise ValueError('Accepted altered background trace')
+    print('PASS background SDK requests, isolation, fallback and', len(mutations), 'mutations')
+
+
 def runtime(file):
     trust = json.loads((KIT/'bootstrap/trust.json').read_bytes())
     key = load_pem_public_key(trust['publicKey'].encode())
@@ -115,7 +232,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--receipt', type=Path, default=AUTO/'evidence/sdk.json')
     parser.add_argument('--signed', type=Path)
+    parser.add_argument('--clock', type=Path, default=AUTO/'evidence/clock.json')
+    parser.add_argument('--background', type=Path, default=AUTO/'evidence/sdk-clock.json')
     args = parser.parse_args()
     trace(args.receipt)
+    clock_trace(args.clock)
+    background_trace(args.background)
     if args.signed:
         runtime(args.signed)

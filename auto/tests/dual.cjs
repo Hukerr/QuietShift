@@ -26,7 +26,7 @@ async function until(fn,ms=20000) {
 }
 
 async function run() {
-  let app,sdk,f;
+  let app,sdk,f,unavailable=false;
   const server=https.createServer({key:bytes(path.join(tmp,'tls-key.pem')),cert:bytes(path.join(tmp,'loopback.pem'))},
     (req,res)=>{
       const lib=req.url==='/sdk';
@@ -34,7 +34,7 @@ async function run() {
         ?bytes(path.join(f.out,req.url.slice(5))):null;
       if(!data) return res.writeHead(404).end();
       const etag='"'+DIGEST(data)+'"';
-      const status=req.headers['if-none-match']===etag?304:200;
+      const status=lib && unavailable?503:req.headers['if-none-match']===etag?304:200;
       const part=lib?'sdk':req.url.endsWith('.qsu')?'app':'block';
       const check={at:at(),part,status};
       if(part==='app') check.sha=etag.slice(1,-1);
@@ -59,7 +59,7 @@ async function run() {
     a.equal(first.sha256,hash);
     const source=url+'/app/latest.qsu';
     const start=()=>f.start().openAuto(f.app,{source,home:f.home,checkInterval:235,
-      sdkInterval:325,quietMs:200,observeMs:1300,prompt:false,
+      quietMs:200,observeMs:1300,prompt:false,
       onHost:r=>events.push({at:at(),host:r.pid,tag:qs.releaseTag(r.version)}),
       onSDK:r=>{if(!['unchanged','quarantined'].includes(r.type))events.push({at:at(),sdk:r.type,version:r.version});},
       onRelease:r=>events.push({at:at(),app:r.type}),onError:e=>events.push({at:at(),error:e.name}),
@@ -69,6 +69,24 @@ async function run() {
     sdk[51]^=1;
     const capture=async()=>(await app.job({})).result;
     const seen=v=>fs.existsSync(marker)&&bytes(marker).toString().includes(v);
+    const sdkCalls=()=>calls.filter(c=>c.part==='sdk');
+    // Keep the real default, with no override and no SDK "check" call. Drive
+    // trusted OS signals separately from the application timer.
+    a(!Object.hasOwn(read(f.config),'sdkInterval'));
+    const recoveries=[];
+    const reconnect=async(status,hold=0)=>{
+      await until(()=>!app.sdk.status().checking);
+      const n=sdkCalls().length,offline=at();
+      app.sdk.setOnline(false);
+      await delay(hold);
+      a.equal(sdkCalls().length,n);
+      const online=at();
+      for(let i=0;i<4;i++) app.sdk.setOnline(true);
+      await until(()=>sdkCalls().length>n && !app.sdk.status().checking);
+      a.equal(sdkCalls().length,n+1);
+      a.equal(sdkCalls()[n].status,status);
+      recoveries.push({offline,online,finished:at(),signals:4});
+    };
     app=await start();
     const before=app.status();
     const v=before.version;
@@ -77,8 +95,11 @@ async function run() {
     const typed=await capture();
     a(typed.state.text.endsWith('今晚去看星星。'));
     a.equal(app.sdk.status().active,BUNDLED);a(!fs.existsSync(marker));
+    a.equal(sdkCalls().length,1);
     sdk=valid;
+    await reconnect(200);
     await until(()=>seen('1.0.1'));
+    await reconnect(304);
     await until(()=>calls.some(c=>c.part==='sdk' && c.status===304));
     const handover=inspect(app.status().pid);
     a.equal(handover.hwnd,window.hwnd);
@@ -87,7 +108,17 @@ async function run() {
     a.equal(app.sdk.status().active,'1.0.1');
     a.deepEqual((await capture()).state,typed.state);
     a(handover.active&&handover.visible&&window.active);
+    await until(()=>!app.checks.status().checking);
+    await app.checks.set('off');
+    const quiet=calls.filter(c=>c.part==='app').length;
+    const stoppedPolling={at:at(),...app.checks.status()};
+    unavailable=true;
+    await reconnect(503);
+    unavailable=false;
+    a.equal(app.sdk.status().active,'1.0.1');
+    a.equal(app.status().pid,before.pid);
     sdk=f.make('1.0.2','module.exports.health=()=>false');
+    await reconnect(200,1100);
     await until(()=>app.sdk.status().blocked==='1.0.2');
     a.equal(app.sdk.status().active,'1.0.1');
     a.equal(app.status().pid,before.pid);
@@ -98,6 +129,14 @@ async function run() {
     const badCount=events.filter(e=>e.sdk==='rollback').length;
     a.equal(badCount,1);
     sdk=f.make('1.0.3',instrument('1.0.3'));
+    await reconnect(200);
+    await until(()=>app.sdk.status().active==='1.0.3');
+    await delay(550);
+    a.equal(app.checks.status().choice,'off');
+    a.equal(app.checks.status().nextCheckAt,null);
+    a.equal(calls.filter(c=>c.part==='app').length,quiet);
+    a(!seen('1.0.3'));
+    const resumedPolling={at:at(),...await app.checks.reset()};
     await until(()=>seen('1.0.3'));
     a.equal(app.status().pid,before.pid);
     a.equal(app.sdk.status().active,'1.0.3');
@@ -111,6 +150,7 @@ async function run() {
     await until(()=>app.status().phase==='observing');
     // This generation must wait for the simultaneous application trial.
     sdk=f.make('1.0.4',instrument('1.0.4'));
+    await reconnect(200);
     await until(()=>app.sdk.status().pending==='1.0.4');
     a.equal(app.status().phase,'observing');
     a.equal(app.sdk.status().active,'1.0.3');
@@ -129,29 +169,41 @@ async function run() {
     // Fail *after* opening the desktop to exercise its lock and process cleanup.
     sdk=f.make('1.0.5',instrument('1.0.5')+
       ";module.exports.openAuto=async(...args)=>{await openAuto(...args);throw Error('cold failure')}");
+    await reconnect(200);
     await until(()=>seen('1.0.5'));
     a.equal(app.sdk.status().active,'1.0.5');
     a.equal(app.sdk.status().host,BUNDLED);
+    await app.checks.set('5m');
     a.equal(app.status().pid,newHost.pid);
     await app.close();
     await new Promise(resolve=>server.close(resolve));
     const offlineAt=at();
     app=await start();
     a.equal(app.sdk.status().host,'1.0.4');
+    a.equal(app.checks.status().choice,'5m');
+    a.equal(app.checks.status().intervalMs,300000);
     a.equal(app.sdk.status().active,'1.0.4');
     a.equal(app.sdk.status().blocked,'1.0.5');
     a.equal(events.filter(e=>e.sdk==='rollback'&&e.version==='1.0.5').length,1);
+    // With a 5 minute user preference, allow the startup jitter to elapse.
+    await until(()=>app.checks.status().failures===1 && bytes(marker).toString().trim().endsWith('1.0.4'));
     const coldSDK=app.sdk.status();
+    const timing={stoppedPolling,resumedPolling,cold:app.checks.status()};
     a.equal((await capture()).version,'2.0');
     a.equal(app.status().version,qs.serial('2.0.0'));
     const last=inspect(app.status().pid);
     a(last.active && last.visible);
     await app.close();
     a.equal(read(f.config).sdk,'compatible');
-    const proof={base:hash,bundled:BUNDLED,typed:typed.state,held:held.state,upgraded:upgraded.state,
+    a.equal(sdkCalls().length,1+recoveries.length);
+    a(faults.filter(e=>e.where==='sdk').every(e=>e.prompted===false));
+    const background={recoveries,prompts:faults.filter(e=>e.where==='sdk' && e.prompted).length};
+    const proof={base:hash,bundled:BUNDLED,timing,background,typed:typed.state,held:held.state,upgraded:upgraded.state,
       fixedAt,newAppAt,offlineAt,window,handover,restored,newHost,last,events,calls,coldSDK,
       witness:bytes(marker).toString().trim().split('\n'),faults:faults.map(e=>[e.where,e.reason])};
     fs.writeFileSync(out,JSON.stringify(proof,null,2)+'\n');
+    console.log('PASS startup and coalesced background SDK reconnects:',sdkCalls().map(r=>r.status));
+    console.log('PASS paused application clock through SDK rollback, SDK upgrade and offline restart');
     console.log('PASS SDK only',ids[0].host,window.hwnd,'->',handover.hwnd,'->',restored.hwnd,
       'then application upgrade',ids[1].host,'and cold restore. SDK witnesses:',proof.witness);
   } finally {

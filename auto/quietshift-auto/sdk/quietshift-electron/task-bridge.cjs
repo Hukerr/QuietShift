@@ -3,6 +3,7 @@
 // Only the supervisor sees the task client. onEvent is already gated on the
 // active desktop slot. Reply to that exact child, never the next foreground job.
 function taskBridge(options) {
+  if (options?.checks) return options.checks(taskBridge(options.tasks));
   if (options === undefined) return null;
   const { service, types, allowSubmit = false, allowCancel = false } = options;
   if (!service || !['submit', 'list', 'read', 'get', 'cancel'].every(k => typeof service[k] === 'function') ||

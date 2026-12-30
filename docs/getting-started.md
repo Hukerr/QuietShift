@@ -2,6 +2,8 @@
 
 下面用一款 Python/Tk 便笺走完 GitHub 发版。**把示例中的 `my-notes` 换成你的项目目录。** 如果你已经有 Electron 或 Tauri 2 应用，先看[框架接入](frameworks.md)，然后跳到第二步。
 
+如果项目已有 `quietshift.auto.json`，先读 [AI 维护手册](../auto/quietshift-auto/AGENTS.md) 并运行只读 `doctor`。保留现有配置和密钥，跳过初始化。
+
 准备 Git、Node.js 24.5+ 和一个你有管理权限的公开 GitHub 仓库。初次建议只接一个应用、一个目标平台，先用测试仓库验证。没有公开仓库可以用[自己的 HTTPS 服务器](releasing.md#使用自己的-https-服务器)。
 
 ## 1. 准备一个能交接的应用
@@ -48,7 +50,7 @@ cp -R ../QuietShift/auto/quietshift-auto ./quietshift-auto
 
 ```sh
 # 示例便笺，--file 可重复指定
-node quietshift-auto init --kind python --entry main.py --file edition.py
+node quietshift-auto init --kind python --entry main.py --file edition.py --interval 15m --checks-ui
 
 # 已按约定配置 package.json 的 Electron 单窗口项目
 node quietshift-auto init
@@ -57,7 +59,9 @@ node quietshift-auto init
 node quietshift-auto init --kind tauri --entry app.exe
 ```
 
-想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。默认关闭。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
+便笺的 `--checks-ui` 启用窗口中的间隔下拉框和「立即检查」。`--interval 15m` 是默认值，可设为 `1m` 等时长。其他应用可以按需接入[自选间隔](checks.md)。
+
+想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。SDK 自更新默认关闭。启用后，RC6 在启动时检查 SDK，随后默认每小时查一次。仅开发者可用 `--sdk-interval 30m` 等参数调整，不需要接入界面。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
 
 检查终端返回的 `id`、`target` 和 `url` 是否正确。Python 和 Tauri 按初始化机器的平台和架构确定目标。工具会创建以下内容。
 
@@ -123,7 +127,7 @@ git push origin main
 
 1. 在应用仓库的 **Releases → Draft a new release**，从包含这次提交的分支创建标签 `v1.0.0`，发布正式 Release。看 **Actions → QuietShift** 是否成功。首次安装包由你原有的渠道交付，工作流只负责后续更新源。
 2. 通过 `start.cjs` 打开首版。在便笺写几句话，保持它运行。把 `edition.py` 换成[第二版](../examples/quickstart/v2/edition.py)，提交并推送，照常发布 **`v1.0.1`**。
-3. 核对 `quietshift-updates` 分支已有 `latest.qsu` 和 `blocks/`。客户端启动即查，之后默认每 15 分钟查一次。等便笺处于前台且暂停输入，核对标题、草稿和光标。
+3. 核对 `quietshift-updates` 分支已有 `latest.qsu` 和 `blocks/`。客户端启动后检查，运行中默认间隔 15 分钟，另有少量随机延迟。也可点「立即检查」。等便笺处于前台且暂停输入，核对标题、草稿和光标。
 
 从这里开始，每次只需要按原有流程发布更高的正式版本。第一次接入前已经安装的老版本，需要通过原渠道升级一次。只推送标签、改 Release 附件或发预发布版都不会触发默认工作流。
 

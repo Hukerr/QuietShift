@@ -32,7 +32,7 @@ async function main(test) {
     copy('main.py');
     copy('edition.py');
     qs.setup(project, 'https://example.invalid/latest.qsu', {
-      kind: 'python', entry: 'main.py', files: ['edition.py'], key,
+      kind: 'python', entry: 'main.py', files: ['edition.py'], key, checksUI: true, interval: '1s',
     });
     qs.bundle(project, 'v1.0.0', client, key);
     await qs.release(project, 'v1.0.0', feed, key);
@@ -45,7 +45,7 @@ async function main(test) {
     const errors = [];
     app = await openAuto(client, {
       runtime, home: path.join(folder, 'user'), source: path.join(feed, 'latest.qsu'),
-      checkInterval: 300, observeMs: 1200,
+      observeMs: 1200,
       initial: test ? {state: note, bounds: null} : null,
       onRelease(e) {
         events.push(e.type);
@@ -55,7 +55,22 @@ async function main(test) {
       onPhase(s) { if (s.phase === 'closed') closed.resolve(); },
     });
     const before = app.status();
-    if (test) assert.deepEqual((await app.job('inspect')).result, {note, title: '便笺 1.0.0'});
+    async function selection(value) {
+      const end = Date.now() + 5000;
+      for (;;) {
+        const {result} = await app.job('checks');
+        if (!result.pending && result.choice === value) return;
+        assert(Date.now() < end, '检查选项没有生效 '+JSON.stringify(result));
+        await sleep(40);
+      }
+    }
+    if (test) {
+      assert.deepEqual((await app.job('inspect')).result, {note, title: '便笺 1.0.0'});
+      await selection('跟随应用 · 1 秒（演示）');
+      await app.job({select:'off'});
+      await selection('关闭');
+      assert.equal(app.checks.status().enabled,false);
+    }
     console.log('v1.0.0 已启动。写几个字，保持窗口在前台。');
     const delay = new Promise(resolve => { timer = setTimeout(resolve, test ? 250 : 7000); });
     await Promise.race([closed.promise, delay]);
@@ -67,18 +82,34 @@ async function main(test) {
     await qs.release(project, 'v1.0.1', feed, key);
     console.log('v1.0.1 已在本机发布。暂停输入，等待字数统计出现。');
     if (!test) return await closed.promise;
+    await sleep(1500);
+    assert.deepEqual(events,[]);
+    assert.equal(app.status().pid,before.pid);
+    await app.job({select:'1m'});
+    await selection('1 分钟');
+    assert.equal(app.checks.status().intervalMs,60000);
     const deadline = Date.now() + 20000;
     while (!events.includes('activated')) {
       if (errors.length) throw errors[0];
       assert(!app.status().closed && Date.now() < deadline, '未在限时内切换，请保持窗口在前台');
       await sleep(100);
     }
+    await selection('1 分钟');
+    await app.job({select:'off'});
+    await selection('关闭');
+    const last = app.checks.status().lastCheckedAt;
+    await app.job('manual');
+    for(let i=0;i<50 && app.checks.status().lastCheckedAt===last;i++) await sleep(50);
+    assert(app.checks.status().lastCheckedAt>last);
+    assert.equal(app.checks.status().nextCheckAt,null);
+    await app.checks.reset();
+    assert.equal(app.checks.status().intervalMs,1000);
     const after = await app.job('inspect');
     assert.notEqual(after.pid, before.pid);
     assert.equal(after.version, qs.serial('v1.0.1'));
     assert.deepEqual(after.result, {note, title: '便笺 1.0.1   ·   6 字'});
     assert.deepEqual(errors, []);
-    console.log('PASS', before.pid, '->', after.pid, 'draft, cursor and new character count');
+    console.log('PASS', before.pid, '->', after.pid, 'saved interval across windows, manual check, draft, cursor and new character count');
   } finally {
     clearTimeout(timer);
     await app?.close();

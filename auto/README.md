@@ -1,6 +1,8 @@
 # QuietShift Auto
 
-**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.4 的默认用法。
+**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.6 的默认用法。
+
+已有项目请从 [AI 维护手册](quietshift-auto/AGENTS.md) 开始。它包括只读检查、SDK 自更新、应用更新和原生宿主的分步验收。工具包内附同一份文件。
 
 ## 想看看效果
 
@@ -22,13 +24,15 @@ node quietshift-auto init
 
 它会识别 GitHub 的 `origin`，生成文件清单、更新地址、签名密钥和 Actions 工作流。首次接入仍需适配窗口、保存签名密钥并把带更新能力的首版交给用户。详见[开发者指南](quietshift-auto/README.md)。
 
-之后，开发者在 GitHub 点 **Publish release** 发布 `v1.0.1` 等正式版。工作流把签好的更新写到独立分支。客户端启动时自动检查，运行中默认每 15 分钟再查一次。检查时间和网络缓存都会影响实际到达时间。
+之后，开发者在 GitHub 点 **Publish release** 发布 `v1.0.1` 等正式版。工作流把签好的更新写到独立分支。客户端启动后自动检查，运行中默认间隔 15 分钟。开发者可改默认值，用户也可选 1 分钟、5 分钟、小时级或关闭。详见[检查间隔与设置页](../docs/checks.md)。
 
 无需注册 QuietShift 服务，无需上传到 Studio。需要分组灰度、健康投票等能力时仍可单独使用已有的 Studio 方案。
 
 ## 让 QuietShift 自己更新
 
-现有标准 Auto 项目更新工具目录后，执行 `node quietshift-auto sdk compatible`，用原密钥重新打包并交付一次。以后应用与 SDK 各自验签、各自更新。默认关闭。[版本策略与迁移](../docs/sdk-updates.md) · [已有原生更新器](native/README.md)
+现有标准 Auto 项目更新工具目录后，执行 `node quietshift-auto sdk compatible`，用原密钥重新打包并交付一次。SDK 自更新默认关闭。开启后启动即查，随后默认每小时检查，恢复联网补查。只有开发者配置 `sdkInterval`，无需在设置页增加控件。应用与 SDK 各自验签、各自更新。
+
+[版本策略与迁移](../docs/sdk-updates.md) · [已有原生更新器](native/README.md)
 
 ## 遇到报错
 
