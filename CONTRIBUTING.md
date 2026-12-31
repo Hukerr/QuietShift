@@ -26,6 +26,18 @@ Windows 的 `python -B -X utf8 auto/tests/prompt.py` 在独立桌面测试真实
 
 原生组件测试使用本地测试密钥。`python -B -X utf8 auto/tests/components_audit.py` 离线核对签名、下载量与窗口回退。编译 Rust、Go 并验证实际旧版清单的可选步骤见[验证记录](auto/VALIDATION.md)。请在隔离系统验证真实安装授权，回归脚本不请求 UAC。
 
+## 便携版原生验证
+
+使用 Go 1.22+、Python 3.11+ 和 Node.js 24.5+。测试在临时目录构建和运行程序，使用独立测试密钥和本机 HTTPS。完整一致性检查还需准备 [Rust 依赖](auto/tests/conformance.py) 的离线缓存。
+
+```sh
+python -B -X utf8 auto/tests/conformance.py --go-only
+python -B -X utf8 auto/tests/conformance.py
+python -B -X utf8 auto/tests/portable-native.py
+```
+
+Windows 可选设置 `QS_TEST_ACL=1` 追加只读系统检查，需要 Go 1.24+ 和本地已有的 `golang.org/x/sys@v0.36.0`。测试不会安装服务或请求 UAC。CI 运行第一和第三条基础检查，不使用生产签名密钥。
+
 ## 找到对应代码
 
 | 路径 | 作用 |

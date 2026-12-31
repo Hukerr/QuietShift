@@ -1,0 +1,13 @@
+{
+  "format": "quietshift/components/1",
+  "launch": "app",
+  "portable": { "legacy": true, "sameImage": ["worker", "service"] },
+  "components": [
+    { "id": "main", "role": "app", "version": "release", "files": ["Note.exe"],
+      "requires": { "worker": "v1.0.0", "service": "v1.0.0" } },
+    { "id": "worker", "role": "admin", "version": "release", "scope": "machine",
+      "files": ["protected/Worker.exe"] },
+    { "id": "service", "role": "service", "version": "release", "scope": "machine",
+      "files": ["protected/Service.exe"], "requires": { "worker": "v1.0.0" } }
+  ]
+}

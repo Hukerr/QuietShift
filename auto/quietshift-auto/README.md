@@ -33,6 +33,14 @@
 
 机器文件只由安装器预置的授权程序或受信服务写入，普通 GUI 保持标准用户权限。旧客户端需要先确认能否委派启动，必要时通过一次签名迁移安装引入新入口。不要把下载缓存里的程序直接交给 UAC。请先读[设计与权限要求](components/DESIGN.md)和[完整接入示例](https://github.com/Hukerr/QuietShift/blob/v1.0.0/auto/native/components.md)。
 
+**一个 EXE 同时服务两代更新器。** 当前源码支持在组件配置增加 `"portable":{"legacy":true,"sameImage":["worker","service"]}`。只列实际同映像的 ID，逻辑安装路径仍分别声明。签发时只需一个主程序输入，即可同时生成 `latest.qsu` 和 `components.qsu`，不再准备独立迁移程序。Git 分支通过一次提交交付。使用安装器的 `legacyBridge` 继续独立维护，两种模式互斥。正式 v1.0.0 需要更新开发工具才有此选项。
+
+```sh
+node quietshift-auto doctor --manifest ../feed/components.qsu --latest ../feed/latest.qsu
+```
+
+只在同映像的双清单模式传 `--latest`。已有服务时可指定 `--adapter` 和 `--probe`，实际系统授权、ACL 和回退仍需实测。[Go 与便携版迁移](https://github.com/Hukerr/QuietShift/blob/main/auto/native/portable.md) · [Doctor 排错](https://github.com/Hukerr/QuietShift/blob/main/docs/doctor.md)
+
 ## 可选　设置应用检查间隔
 
 RC5 起，新项目给 `init` 加 `--interval 15m --checks-ui`。前者设置默认间隔，后者允许活动窗口读写用户偏好。设置页面由应用自己提供。老项目替换工具目录，保留原密钥与配置，用 `node quietshift-auto checks 5m` 指定应用默认值。需要窗口接口时在 `quietshift.auto.json` 中加 `"checksUI": true`。随可信安装包分发一次新启动器。
@@ -103,6 +111,6 @@ Windows 需要系统 PowerShell 和 WPF，Linux 图形环境需要 zenity，macO
 node quietshift-auto release v1.0.1 ../feed
 ```
 
-沿用受控、持久的 `feed` 目录，串行部署。先同步 `blocks/`，最后原子替换 `latest.qsu`，只分发这两项。保留仍在使用的历史块。服务器需提供直接 HTTPS 下载，不使用重定向，支持原样响应。客户端不携带 GitHub 或 Studio 密钥。
+便携双清单使用持久的私有准备目录，验证通过后原子切换完整版本目录。故障时保留 `.quietshift-pair` 以便同输入重试，不对外提供恢复日志。普通单宿主沿用受控、持久的 `feed` 目录，串行部署。先同步 `blocks/`，最后原子替换 `latest.qsu`，只分发这两项。保留仍在使用的历史块。服务器需提供直接 HTTPS 下载，不使用重定向，支持原样响应。客户端不携带 GitHub 或 Studio 密钥。
 
 本工具采用 [MIT](LICENSE)。首包必须通过可信渠道安装，更新签名保护后续版本。

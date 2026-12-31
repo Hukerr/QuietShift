@@ -39,6 +39,10 @@ jobs:
           cp auto/quietshift-auto/components/gate/*.go auto/tests/gate_test.go "$folder"
           cd "$folder"
           go test -run 'TestInstallAndDamage|TestFixedPath' .
+      - name: Compare native decoders and run a disposable portable update
+        run: |
+          python -B -X utf8 auto/tests/conformance.py --go-only
+          python -B -X utf8 auto/tests/portable-native.py
       - name: Test the component SDK
         run: node --test tests/node.test.cjs
       - name: Exercise a streaming handover

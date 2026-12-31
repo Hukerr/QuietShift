@@ -1,6 +1,8 @@
 # 已接入 QuietShift Auto 的项目维护手册
 
-适用 **1.0.0**。给在应用仓库内工作的 AI 编程助手。Node.js 24.5+，无需 npm 安装。先读第 1 节，再按任务走第 2、3 节，最后做第 4 节验收。
+适用 **1.0.0 与当前原生开发增量**。给在应用仓库内工作的 AI 编程助手。Node.js 24.5+，无需 npm 安装。先读第 1 节，再按任务走第 2、3 节，最后做第 4 节验收。
+
+**先确定工具来源。** 旧版和原生开发增量的签名运行时同为 1.0.0。按审核过的 Git 提交或文件清单确认工具批次。原正式版没有 `portable`、`components verify --stdin` 及新版 Doctor 参数。可先检查工具是否含 `host-check.cjs` 和 `adapter-check.cjs`，再核对可信摘要。不要仅凭名称或版本号认定安装完整。
 
 ## 1　先确认谁负责检查
 
@@ -19,6 +21,7 @@ rg -n -g '!**/quietshift-auto/**' -g '!**/node_modules/**' -g '!**/target/**' 'o
 
 | 找到的实际行为 | 接下来做什么 |
 | --- | --- |
+| 同一 EXE 嵌入 Go / WebView2、服务或 SDK，原更新器只读 `latest.qsu` | 先读 3D。核实新程序是否还能在旧端独立运行，保留原程序内部的附加校验 |
 | 已有 `quietshift.components.json`、`component-base.qsu`，或需处理固定入口、管理员程序和服务 | 先读 3C，确认旧客户端能接收的清单和一次性安装需求 |
 | 安装目录含 `base.qsu`，应用经 `start.cjs` 或 `openAuto` 启动 | 标准 Auto，按 3A 更新引导器 |
 | 宿主自行下载清单，调用 `native`、`sdk check` 或构建 `bridge` | 自管 Rust / Go 等原生更新器，按 3B 更新宿主和桥接包 |
@@ -67,9 +70,20 @@ rg -n -g '!**/quietshift-auto/**' -g '!**/node_modules/**' -g '!**/target/**' 'o
 ## 3C　多组件与旧用户迁移
 
 1. 先读[信任边界](components/DESIGN.md)与[原生手册](https://github.com/Hukerr/QuietShift/blob/v1.0.0/auto/native/components.md)。定位快捷方式、实际父进程、提权调用、旧签名清单解析、运行时、管理指令和服务。区分可替换的工作进程与固定的信任根。仅修改检查周期时不要引入组件迁移。
-2. 先在隔离环境验证旧通道的单文件桥接宿主，再验证 `components.qsu`。保留原项目签名、平台验签、防降级、业务授权、应用与 SDK 两个时钟、快照与数据库恢复。不得将缓存程序或渲染器传入的路径交给提权 API。
+2. 旧端需要另一个桥接程序和安装包时，用 `legacyBridge` 与 `migration`。旧端能直接运行同一 EXE 时先看 3D。在隔离环境验证旧通道，再验证 `components.qsu`。保留项目签名、平台验签、防降级、业务授权、应用与 SDK 两个时钟、快照与数据库恢复。不得将缓存程序或渲染器传入的路径交给提权 API。
 3. 使用 `node quietshift-auto doctor --installed ../new-install --expect components`。检查 `COMPONENT_CONFIG`、`COMPONENTS`、`COMPONENT_BASE`、`GATE` 和 `requiresMachineAdapter`。涉及机器权限时另查安装 ACL、授权入口固定路径、证书和服务恢复。新用户无需下载旧桥接包。
 4. 验证主程序缺少必要助手时拒绝更新、忙碌时推迟、拒绝授权后重启不重弹、允许后可升级、试用崩溃恢复同一旧集合、离线重开和升级后的业务指令。区分模拟授权和真正的系统授权。缺少安装器时明确向项目方列出交付项。
+
+## 3D　AirPane 类便携应用
+
+先确认主程序、启动参数、旧清单读取代码、发布站和实际授权端。普通 Electron 和 Tk 项目不引入这一步。下述步骤需要[当前原生源码、Go 接口与迁移示例](https://github.com/Hukerr/QuietShift/blob/main/auto/native/portable.md)，复制的工具文件夹中不含 Go 源码。
+
+1. 旧版支持的入口必须就是新版可独立运行的 EXE。保留 `quietshift.project.json` 里唯一的文件和旧地址。只在 `quietshift.components.json` 顶层增加 `"portable":{"legacy":true,"sameImage":["host","standby"]}`，使用实际同映像 ID，保留既有角色、顺序、路径、版本依赖和受保护范围。不要再加安装器，不要把远端清单中的相对路径当作提权入口。
+2. 在临时工作区验原项目的构建、平台签名、扫描、私有 Node 和内嵌 ZIP，再使用官方 `release` 或 Git 签发函数。从一份已验收的 EXE 生成两份签名清单，共用分块。核对旧协议只有一条入口记录，重新验签并按原版本重建。已有的手工投影、重复分块或推送步骤只在新路径经过同等验证后移除。
+3. Go 先复用 `NewTrust`、`VerifyPair`、`CompareComponents`、`Require`、`VerifyFile`。保留自有原生安全检查和平台证书锁。需要交叉复核时用 `set.CrossCheck` 向已重新构建的可信组件桥送原始字节。它没有后台检查副作用，不能把 `components.qsu` 送给旧的 `native vX.Y.Z --stdin`。
+4. 已有稳定监督器优先保留。接入 `Portable` 时先固定安装基线、私有事务目录、必需角色和权限，再实现 `CanSwitch`、业务备份、启动、探测、停机、还原。同步保留远控、文件传输、输入、单实例、托盘和配对数据。不要创建第二个管理同一入口的监督器。多文件安装继续采用 3C。
+5. 如有管理员助手或服务，复用 `MachineSlots` 或实现 `MachineAdapter`。授权只走固定入口。检查受保护目录和所有祖先的 ACL、平台签名、独立授权签名和角色。读取实际服务、进程和业务版本，更新前后及回退时分别验收。用户拒绝时保留旧版，等待用户明确重试。不得根据目标清单伪造健康回执。
+6. 在同一 Git 提交上核对 `latest.qsu` 与 `components.qsu`。验证高低两个旧版本、重试、被拒推送、断线续传、故障隔离、重启恢复和新版本收到旧服务回执时拒绝提交。优先使用临时分支或本地裸仓库、测试密钥、独立用户数据。开发任务不触碰生产通道。
 
 ## 4　检查结果与交付
 
@@ -82,7 +96,9 @@ node quietshift-auto doctor --host internal/updater/quietshift.go --host interna
 
 - `project.sdk.enabled` 是按当前工具解释的项目许可。`intervalMs` 是配置周期，即使关闭也会显示。`project.application` 是应用默认值。`installed` 仅在指定目录时出现。对照 `sdk.policy`、`sdk.intervalMs`、`application` 以及 `layout`，确认是本次打包结果。
 - 退出码 1 时查 `errors`。`PROJECT_CONFIG` / `INSTALL_CONFIG` 先查工作目录、架构及 JSON。`IDENTITY` / `SDK_TRUST` 先查身份或信任差异。`SDK_POLICY` / `SDK_INTERVAL` / `APP_CHECKS` 检查打包覆盖。`TOOL_VERSION` / `BOOTSTRAP` 检查旧版本或自定义补丁。`LAYOUT` / `APP_BASE` 检查目录类型、首包签名和资源。`ARGUMENTS` / `HOST_INPUT` 检查参数与文件。勿自动换钥或跳过校验。
-- `host[].argument` 是第几个 `--host`，从 1 开始。每类 `signals` 返回首个匹配行。关注 `SIX_HOUR_LITERAL`、`INTERVAL_TEXT`、`BUNDLED_PIN`、`INTERVAL_OVERRIDE`。代码或注释里可能出现无关匹配。`NATIVE_PLAN`、`CACHE_ONLY`、`SDK_REFRESH` 是查调用链的起点。最多 32 个项目内未链接源文件，每个最多 2 MiB。
+- `host[].argument` 是第几个 `--host`，行号从 1 开始。仅传项目内的普通文件，每个最多 2 MiB，最多 32 个。`SIX_HOUR_LITERAL` 根据上下文关联 SDK 调度，保留用户应用检查的 `6h` 和「6 小时」选项。另查 `SDK_GATED_BY_APP`、`DUPLICATE_SDK_TIMER`、`SDK_PER_APP_CHECK`、`SDK_UI_STATE`。`NATIVE_PLAN` 只能说明找到了计划相关代码。
+- 对同映像便携版运行 `node quietshift-auto doctor --manifest ../feed/components.qsu --latest ../feed/latest.qsu`。可加 `--adapter ./adapter.json --probe ../lab/probe.json` 检查声明和观测。不同映像的独立迁移宿主只传 `--manifest`。区分 `static`、`source`、`declaration`、`runtime-probe` 和 `system`。`native.osVerified` 保持 false。`OBSERVATIONS_MATCH` 仅表明输入匹配。另验真实授权、ACL、服务和恢复。参见[分级与排错表](https://github.com/Hukerr/QuietShift/blob/main/docs/doctor.md)。
+- 从 `findings` 与 `summary` 读取 Error、Warning、Info、Passed。Error 时退出码为 1。Warning 要人工跟踪，仓库里有声明或只有 Passed 仍不能推断系统已经通过。
 - **退出码 0 只说明本次静态核对通过**。工具比较关键引导文件和信任配置，不替代安装器的完整哈希锁。即使 `errors` 为空，也要复核源码命中与实测。标准安装器的启动参数、自定义定时器和设置页无法仅从 JSON 推断。
 - 在隔离配置下验证启动一次、断开再恢复只补一次、关闭应用检查后 SDK 仍独立运行、SDK 失败无弹窗且应用可用、普通用户看不到 SDK 周期。恢复真实配置后重新构建，核对最终安装包。预发布不会推送到兼容正式版通道，当前版本没有变化可以是正常结果。
 - 项目原有的 `docs/quietshift.md` 或根 `AGENTS.md` 里留下一条定位说明，包含实际工具目录、配置文件、打包命令、宿主入口和测试方法。向开发者报告 **原值与目标值、变更文件、实测命令与结果、未验证项、交付方式**。

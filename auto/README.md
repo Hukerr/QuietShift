@@ -32,6 +32,8 @@ node quietshift-auto init
 
 在已有原生应用中增加 `quietshift.components.json`，声明程序、启动器、管理员助手、服务及依赖的最低版本。安装器先交付可信入口，后续正式版按同一份清单验签、增量下载、试用和回退。涉及机器目录时需要正常授权。旧单文件入口可先收一次迁移宿主。[WinDeck 示例与接入手册](native/components.md)
 
+**同一份 EXE 兼任多个角色**时，当前源码可以一次生成新旧两份签名清单。Go / WebView2 应用可先引入离线验证，再按需接入临时监督器的更新事务和机器组件回执。请从 [便携版步骤](native/portable.md) 和 [Doctor](../docs/doctor.md) 开始。正式版 1.0.0 的发布工具尚未包含这些增量。
+
 ## 让 QuietShift 自己更新
 
 现有标准 Auto 项目更新工具目录后，执行 `node quietshift-auto sdk compatible`，用原密钥重新打包并交付一次。SDK 自更新默认关闭。开启后启动即查，随后默认每小时检查，恢复联网补查。只有开发者配置 `sdkInterval`，无需在设置页增加控件。应用与 SDK 各自验签、各自更新。

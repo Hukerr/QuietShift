@@ -14,11 +14,17 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 上图来自 Windows 上的 [Tauri 晴笺演示](auto/demo)。下面的简版便笺使用 Python/Tk，克隆后即可运行。
 
+## Windows 便携版与 Go 原生接入
+
+**当前源码新增，尚未发布。** 上面的 1.0.0 下载链接仍指向原正式版。一个 EXE 兼任主程序、管理员助手和服务时，可用 [便携版迁移指南](auto/native/portable.md) 和 [可运行的验签示例](auto/native/examples/verify.go)。构建一次，按原应用密钥同时签发 `latest.qsu` 和 `components.qsu`，在更新分支用一次快进提交发布，共用分块。旧用户沿原地址升级，无需额外制作迁移程序。
+
+已有 Go / WebView2 监督器可以单独引入离线验签，也可复用下载、备份、试用、回退和进程中断恢复。系统服务仍需项目的受信管理端配合。用 [Doctor](docs/doctor.md) 分开检查项目配置、宿主调度、签名清单和运行回执，保留用户选择的应用周期。
+
 ## 让 AI 维护已接入的项目
 
 把下面这段话交给应用项目里的编程助手。它会先定位现有配置和真正负责定时检查的代码，再核对安装包。
 
-> 阅读 https://github.com/Hukerr/QuietShift/blob/main/auto/quietshift-auto/AGENTS.md ，先核对本项目现有 QuietShift 接入、可信版本和安装方式。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
+> 阅读 https://github.com/Hukerr/QuietShift/blob/main/auto/quietshift-auto/AGENTS.md ，先核对本项目现有 QuietShift 接入、可信版本和安装方式。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。若一个 EXE 承担多个角色，先检查现有双清单签发和可信授权路径，比较官方 portable 方案与现有实现，勿重复造轮子或降低校验。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
 
 [AI 维护手册](auto/quietshift-auto/AGENTS.md) 随工具包分发。以后在应用根运行 `node quietshift-auto doctor` 可只读查看项目配置。已有 Rust 或 Go 更新器还需同步修改并重新编译宿主。[原生迁移步骤](auto/native/README.md)
 

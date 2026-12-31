@@ -1,4 +1,14 @@
-# 给已有原生更新器接入 QuietShift SDK 更新
+# 已有原生更新器的接入路径
+
+| 本次工作 | 入口 |
+| --- | --- |
+| 便携 EXE、Go + WebView2、多进程或内嵌 Node，旧端必须能直接升级 | [双清单、Go 离线验签与更新事务](portable.md) · [预检代码](examples/verify.go) |
+| 安装型应用，旧入口需单独迁移，或标准 Tauri 多目录更新 | [组件清单、WinDeck 与独立安装器](components.md) |
+| 只核对软件和 SDK 两个检查周期，或者查运行中的管理员组件 | [Doctor 分级结果](../../docs/doctor.md) · 下文的计划与宿主调用 |
+
+新增 Go 事务是普通权限的可选库。已有稳定监督器可以保留原交接、队列及业务回调，按需引入验证层。已有 Rust 进程可以直接使用 [verification.rs](verification.rs) 核验组件，或由 [components.rs](components.rs) 接入现有 Node 事务。不要同时运行两套替换流程。
+
+## 给已有原生更新器接入 QuietShift SDK 更新
 
 适用于已有 Rust 或 Go 更新器、使用 QuietShift 单文件原生清单的 Windows 应用。仅在构建机复制 SDK 时，用户电脑上没有可更新的 QuietShift 运行时。下面的改动需要随原安装包交付一次。
 
@@ -82,6 +92,8 @@ if checked["tag"].as_str() != Some(verified_tag) {
 
 ### AirPane · Go
 
+下方是旧协议下的 SDK 调度和独立缓存检查。v1.5.2 增加了多组件核验，升级该布局请先看 [AirPane 的迁移步骤](portable.md#从-airpane-现有接入升级)。保留既有调用链，避免再次添加 `WatchSDK`。复查 `internal/qsbridge/sdk.go` 和设置页 HTML，应用检查列表中的 6 小时可以保留。
+
 [参考提交的更新入口](https://github.com/Hukerr/airpane/blob/b54bf7ab0139413b30df52517f687b0ee6e024d3/internal/updater/quietshift.go) 在 `stage` 内读取 `latest.qsu`。保留 `c.decode(raw)`、资源校验和原有的程序交接。如果尚无此包，把 [quietshift.go](quietshift.go) 和 [quietshift_windows.go](quietshift_windows.go) 放进独立的 `internal/qsbridge` 目录。按模块路径导入并取别名 `qsbridge`，使用 Go 1.22 或更高。该项目用 `tauri` 表达单文件原生包，接入桥接程序不必改写界面。
 
 ```go
@@ -154,4 +166,4 @@ RC5 的桥接程序像计算器一样返回下一次要等多少毫秒。原生�
 3. 在 QuietShift 源码根运行 `python -B -X utf8 auto/tests/native.py` 可编译两种示例并执行上述核心调用。需要 Go、Rust 及离线可用的 serde_json 和 sha2。也可传入 `--config 路径 --manifest 路径 --current v0.2.10 --tag v0.2.11`，使用同一应用的公开配置和已签清单。测试只在临时目录替换测试 SDK 公钥。
 4. 单独发布正式应用更新，确认原流程能安装、保留草稿并回退。检查安装器在升级及卸载时会正确携带或清理桥接目录。
 
-**覆盖范围**为 QuietShift 运行时、应用清单核对逻辑和之后兼容的桥接改进。已编译进 Rust/Go 的代码、应用业务逻辑、Node 本体、项目签发工具与引导器需要通过各自的安装或构建渠道更新。示例通过了临时客户端测试，两个上游项目的发布包仍需分别集成验收。
+**在线覆盖范围**以 [签名运行时列表](../maintainer/runtime-files.json) 为准。新的 `components verify --stdin` 在固定组件桥内，需随应用重新交付。已编译进 Rust/Go 的代码、应用业务逻辑、Node 本体、项目签发工具与引导器需要通过各自的安装或构建渠道更新。示例通过了临时客户端测试，两个上游项目的发布包仍需分别集成验收。

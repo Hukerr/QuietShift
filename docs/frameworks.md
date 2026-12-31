@@ -73,6 +73,10 @@ fn main() {
 4. 页面就绪后调用一次 `window.quietshift.registerState({ capture, restore, isBusy, onActive, healthCheck })`。每次用户编辑后调用 `window.quietshift.changed()`。接口见[类型声明](../studio/tauri/adapter.d.ts)。晴笺里的 `healthCheck` 对特定演示版本做了断言，移植时请换成业务可用性检查。
 5. 先构建前端和正式应用本体，在项目根目录准备 `app.exe`。执行 `node quietshift-auto init --kind tauri --entry app.exe`。若二进制不在 Git 中，在生成的工作流 **Sign and deliver 之前**补上相同构建步骤，把产物放到指定路径。更新对象是已适配的程序本体。单宿主方案的安装器和运行时由原安装渠道维护。应用私有运行时也可纳入[原生组件集合](../auto/native/components.md)。
 
+## Go / WebView2 与便携 EXE
+
+自行管理窗口和进程的原生应用可复用 [Go 组件校验与更新事务](../auto/native/portable.md)，无需再启动一套 Tauri 窗口。先检查旧版是否能直接运行这份 EXE，区分用户入口、管理员进程与服务的权限。若已存在业务监督器，保留现有停机条件、远控和传输状态、托盘与单实例交接。受保护的安装和激活仍由本机可信入口负责。
+
 ## 复杂应用与 WinDeck
 
 若实际启动的管理员助手仍停留在首装版本，先看[旧入口与串流指令不兼容的原因及迁移步骤](../auto/native/components.md#windeck-迁移步骤)。

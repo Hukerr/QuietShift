@@ -4,6 +4,8 @@ QuietShift Auto 从 RC3 开始在本机记录失败。RC4 新增的 SDK 后台�
 
 ![试运行失败，原版本已经恢复。确认弹窗列出将公开的版本、阶段、错误和结果](../auto/evidence/diagnostics.png)
 
+开发者核对配置、实际安装文件、应用和 SDK 两个定时器，或者排查旧管理员组件时，请先用[只读 Doctor](doctor.md)。它不需要故障日志，也不会代用户提交反馈。
+
 ## 先试一次，不用真的弄坏软件
 
 在 QuietShift 仓库里双击 [报错弹窗演示.cmd](../auto/quietshift-auto/报错弹窗演示.cmd)，也可以在仓库根目录执行以下命令。需要 Node.js 24.5+。

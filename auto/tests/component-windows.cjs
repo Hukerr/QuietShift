@@ -98,7 +98,9 @@ async function run() {
     for(const crash of [true,false]) {
       const home=path.join(tmp,crash?'rollback':'success');
       let events=[],errors=[],diagnostics=[],transactions=[];
-      const start=()=>kit.openAuto(installed,{home,idleTime:300,observeMs:1100,prompt:false,
+      // Keep the fault injection inside probation even when starting two
+      // Python window probes on a busy Windows runner.
+      const start=()=>kit.openAuto(installed,{home,idleTime:300,observeMs:crash?5000:1100,prompt:false,
         onDiagnostic:({record})=>diagnostics.push(record),
         backup:()=>!!transactions.push('backup'),
         restore:()=>!!transactions.push('restore:'+app.status().phase),
@@ -152,6 +154,8 @@ async function run() {
       if(crash) {
         inspect(candidate.pid,'type','继续。');
         await until(async()=>(await capture()).state.text.endsWith('继续。'));
+        a.equal(app.status().phase,'observing','fault injection missed the trial');
+        a.equal(app.status().components.trial.tag,'v2.0.0');
         process.kill(candidate.pid,'SIGKILL');
       }
       const result=await work;

@@ -1,5 +1,7 @@
 'use strict';
 const path=require('node:path');
+const fs=require('node:fs');
+const same=require('node:util').isDeepStrictEqual;
 const crypto=require('node:crypto');
 const {wire,serial,releaseTag,sha,must,json,settings}=require('../common.cjs');
 const native=require('../sdk/quietshift-native/image.cjs');
@@ -106,7 +108,7 @@ function decode(raw,config) {
 
 function layoutFor(root,config,version) {
   const spec=json(path.join(root,SPEC));
-  must(config.kind==='tauri' && keys(spec,['format','components','launch','legacyBridge']) && spec.format===FORMAT &&
+  must(config.kind==='tauri' && keys(spec,['format','components','launch','legacyBridge','portable']) && spec.format===FORMAT &&
     Array.isArray(spec.components),'原生应用需要 quietshift/components/1 配置。');
   const components=spec.components.map(c=>({scope:'user',requires:{},...c,
     version:c?.version==='release'?releaseTag(version):c?.version}));
@@ -115,7 +117,25 @@ function layoutFor(root,config,version) {
   const previous=json(path.join(root,'quietshift.project.json'));
   must(previous.id===config.id && previous.kind===config.kind && previous.mode===config.mode && previous.entry===layout.entry,
     '多组件发布必须沿用原项目身份和平台。');
-  const legacy=spec.legacyBridge;
+  const legacy=spec.legacyBridge,portable=spec.portable;
+  // These are build instructions only. Both signed formats and every logical
+  // path stay unchanged, including the protected catalog read by old hosts.
+  const mirrors=new Set();
+  if(portable!==undefined) {
+    must(keys(portable,['legacy','sameImage']) && portable.legacy===true && !legacy &&
+      launch==='app' && previous.files?.length===1 && previous.files[0]===layout.entry &&
+      components.every(c=>c.role!=='migration' && (c.role!=='app'||c.files.length===1)),
+      '便携版要求单程序入口、legacy: true，不能同时使用安装器或独立桥接宿主。');
+    const ids=portable.sameImage===undefined?[]:portable.sameImage;
+    must(Array.isArray(ids) && ids.length<=63,'sameImage 需要组件 ID 列表。');
+    for(const id of ids) {
+      const c=components.find(row=>row.id===id);
+      must(c && ['admin','service','launcher','bootstrap','supervisor'].includes(c.role) &&
+        c.files.length===1 && c.version===releaseTag(version) && !mirrors.has(c.files[0]),
+        '复用主程序的角色必须唯一、仅含一个映像并与主程序同版。');
+      mirrors.add(c.files[0]);
+    }
+  }
   if(legacy!==undefined) {
     must(keys(legacy,['tag','file']) && number(legacy.tag)>0 && typeof legacy.file==='string' &&
       previous.files?.length===1 && previous.files[0]===layout.entry &&
@@ -124,16 +144,51 @@ function layoutFor(root,config,version) {
     must(!layout.files.some(f=>f.toUpperCase()===legacy.file.toUpperCase()),
       '旧版迁移宿主需要单独构建，不能指向新版组件或安装包。');
   }
-  return {components,layout,launch,legacy};
+  return {components,layout,launch,legacy,portable,mirrors};
 }
 
 function inspect(root,config) {
   // A dry inspection cannot predict the tag the maintainer will release.
   const app=json(path.join(root,SPEC)).components.find(c=>c.role==='app');
   const v=app.version==='release'?Number.MAX_SAFE_INTEGER:number(app.version);
-  const {components,launch,legacy}=layoutFor(root,config,v);
+  const {components,launch,legacy,portable}=layoutFor(root,config,v);
   return {count:components.length,launch,legacyBridge:legacy?.tag,machine:components.some(c=>c.scope==='machine'),
-    migration:components.some(c=>c.role==='migration')};
+    migration:components.some(c=>c.role==='migration'),services:components.some(c=>c.role==='service'),...(portable?{portable:true,sameImage:portable.sameImage??[]}:{})};
+}
+
+// Verify the independently signed native/1 projection. A stale CDN response
+// or a valid signature over a different build is never a fallback.
+function verifyPair(groupRaw,singleRaw,config) {
+  const record=decode(groupRaw,config);
+  const single=require('../common.cjs').verified(singleRaw,config);
+  const image=JSON.parse(single.body);
+  const {entry,entries}=record.image;
+  must(record.launch==='app' && single.version===record.version && image.origin===record.version &&
+    entry===image.entry && same(image.entries,[entries.find(([name])=>name===entry)]),
+    '两份签名清单不属于同一版程序。','PAIR');
+  return record;
+}
+
+function pack(root,version,blockDir,layout,mirrors) {
+  const files=layout.files.filter(n=>!mirrors.has(n));
+  const image=JSON.parse(native.packApp({root,framework:'tauri',version,blockDir,entry:layout.entry,files}));
+  if(mirrors.size) {
+    const specs=new Map(image.entries),app=specs.get(layout.entry);
+    for(const name of mirrors) {
+      // Support existing staging pipelines that already make physical copies.
+      // Never silently replace an independently supplied, different binary.
+      const filename=path.join(root,name);
+      if(fs.lstatSync(filename,{throwIfNoEntry:false})) {
+        const stat=require('../common.cjs').plain(filename,blocks.BUDGET);
+        must(stat.size===app.size && blocks.describe(filename,stat.size).sha256===app.sha256,
+          '复用角色的已有文件与主程序不同。');
+      }
+      specs.set(name,app);
+    }
+    image.entries=layout.files.map(n=>[n,specs.get(n)]);
+    native.parseImage(Buffer.from(JSON.stringify(image)),version);
+  }
+  return image;
 }
 
 function prepare(root,tag,folder,keyFile,seed=false) {
@@ -144,7 +199,7 @@ function prepare(root,tag,folder,keyFile,seed=false) {
   const components=seed?spec.components.filter(c=>c.role!=='migration'):spec.components;
   const layout=seed?validate(components,version):spec.layout;
   const blockDir=path.join(folder,'blocks');
-  const image=JSON.parse(native.packApp({root,framework:'tauri',version,blockDir,...layout}));
+  const image=pack(root,version,blockDir,layout,spec.mirrors);
   const key=require('../publish.cjs').loadKey(root,config,keyFile);
   const system=protectedSet(config,version,components,image);
   const authorization=system ? crypto.sign(null,system.message,key).toString('base64') : null;
@@ -152,7 +207,13 @@ function prepare(root,tag,folder,keyFile,seed=false) {
   const record=decode(raw,config);
   blocks.copy(image,[blockDir]);
   const build={config,raw,record,folder,name:FILE};
-  if(!seed && spec.legacy?.tag===record.tag) {
+  if(!seed && spec.portable) {
+    const one={...image,entries:image.entries.filter(([name])=>name===layout.entry)};
+    const bytes=wire.encode(config.id,version,Buffer.from(JSON.stringify(one)),key);
+    verifyPair(raw,bytes,config);
+    build.portable=true;
+    build.legacy={config,raw:bytes,record:require('../common.cjs').verified(bytes,config),image:one};
+  } else if(!seed && spec.legacy?.tag===record.tag) {
     // Address the *standalone* migration host under the original file name.
     // Only this tag may advance the old pointer. No installer in native/1.
     const file=spec.legacy.file;
@@ -170,6 +231,8 @@ function compare(old,next) {
     const entries=new Map(record.image.entries);
     return new Map(record.components.map(c=>[c.id,{...c,digests:c.files.map(n=>entries.get(n).sha256)}]));
   };
+  must(next.version>=old.version && (next.version!==old.version || next.hash===old.hash),
+    '拒绝清单倒退或同版本改写。');
   const a=components(old),b=components(next),changed=[];
   for(const [id,c] of b) {
     const prev=a.get(id);
@@ -177,7 +240,7 @@ function compare(old,next) {
       must(prev.scope===c.scope && prev.role===c.role,'组件身份的角色或权限范围发生变化。');
       must(number(c.version)>=number(prev.version),'拒绝组件降级 '+id+'。');
       if(c.version===prev.version) {
-        must(require('node:util').isDeepStrictEqual(c,prev),'同一组件版本的内容已改变 '+id+'。');
+        must(same(c,prev),'同一组件版本的内容已改变 '+id+'。');
         continue;
       }
     }
@@ -199,4 +262,4 @@ function next(old,build) {
   return 'published';
 }
 
-module.exports={FILE,SPEC,FORMAT,executable,prepare,decode,compare,next,inspect};
+module.exports={FILE,SPEC,FORMAT,executable,prepare,decode,compare,next,inspect,verifyPair};

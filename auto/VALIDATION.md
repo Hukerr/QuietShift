@@ -1,5 +1,42 @@
 # QuietShift Auto 验证记录
 
+## 原生增量 1.0.0+native.1 · 便携版和受保护组件
+
+[便携迁移与接口](native/portable.md) · [可编译的预检例子](native/examples/verify.go) · [Doctor](../docs/doctor.md) · [验证脚本](tests/portable-native.py)
+
+本次仅在本地构建。`+native.1` 用于区分开发包，签名运行时仍为 1.0.0。没有新签发官方运行时，没有更改生产更新源。下面逐项记录验收范围。测试密钥、应用目录、Git 远端和 HTTPS 服务均用于隔离验证。
+
+| 编号 | 验收项 | 实测与边界 |
+| --- | --- | --- |
+| 1 | 旧清单迁移 | 取 AirPane 两份旧 EXE 作块源，分别编译 v1.5.0、v1.5.1 的原更新代码并用新工具签发的 `latest.qsu` 还原 v1.5.2。v1.5.2 原校验器与 Go 新接口均接受同批文件。未运行生产客户端覆盖安装 |
+| 2–3 | 同一 EXE、两份签名、共用块 | 临时构建的 AirPane v1.5.2 为 59,334,656 字节，SHA-256 为 `ef4d2d6b28596bf65fc0881e6da5530dcc7d63d2cbbf07070a7b68eef87da7d3`。两个旧版本各复用 34,782,971 字节，约 58.62%，从本地测试源补齐 71 块共 24,551,685 字节。仅统计 EXE 重建。另测主程序、管理员和服务三个逻辑路径的内容在 Git 树内各块只有一份 |
+| 4–6 | 同步提交、重复发布和中断 | 用实际 Git 的临时裸仓库执行发布逻辑。拒绝推送时分支不动，成功时只增加一份提交，重签相同输入不推进。倒退、同版本改写、错误签名或镜像不一致无法覆盖原更新。模拟本地目录写失败恢复双指针，真实进程退出 76 后重试可修复。没有向 GitHub 生产仓库推送测试更新 |
+| 7 | 签名与内容 | 分别验证应用、旧投影、受保护目录授权、文件及每块。错身份、错误平台、损坏的授权与块、附加数据和非预期路径被拒 |
+| 8 | 主程序和底层组件 | Go 测试编译五个普通用户程序。Windows Tauri 在隔离桌面用实际启动器、应用和资源切换，PID 65660 → 19996，离线重启为 46304。另一组自动检测从 53304 切到 61804。测试启动器与主程序使用相同便笺程序，未注册系统服务 |
+| 9–10 | 最低依赖、权限和回执 | 低于依赖、角色或范围变化、缺少回执、旧服务、错误文件摘要、额外 DLL 均被拒。受保护状态在新窗口启动前、确认前和冷启动重新核对。Windows 只读核验系统目录 ACL、活动进程、共享宿主服务拒绝和实际占用锁。授权、角色选择和服务切换使用模拟控制端 |
+| 11–12 | 失败回退与恢复 | 新 Go 程序返回 19，恢复旧入口并隔离失败版。试用中的监督进程直接退出 71，新的进程离线恢复，两次恢复无重复副作用。连续三次成功升级后保留两份恢复备份，可回退到上一版再回到基线。Tauri 故障试验 31512 → 39428 → 31512，保留试用期间编辑，离线重开 45960。另验服务还原失败后可重试及拒绝授权后不反复请求 |
+| 13 | 同一语料 | [生成器](tests/vectors.cjs) 输出平台对应的 25 组公开测试向量。JavaScript、Go、Rust 各自验签、比对版本和文件，全部与预期相符。包含外层签名有效而内层授权错误。其他语言可用该生成器输出的 JSON 对照 |
+| 14 | 两个时钟 | 重跑真实隔离桌面双通道、Electron、Tk 和原生 Go / Rust 计划。关闭应用检查时仍可更新已授权的测试 SDK。未向普通应用设置添加 SDK 入口 |
+| 15–16 | Doctor | 只读复查 AirPane 七份宿主文件，`app.js` 的 `checkChoices` 和 `index.html` 的六小时选项不再报错，保留未提供适配器证据的提醒。合成错误用例仍报告 SDK 硬编码、重复定时器、应用开关联动、每次应用检查都刷新 SDK 和前端日志暴露 |
+| 17 | 既有接入 | 原版 RC6 和 v1.0.0 的单清单读者均能核验新投影，v1.0.0 组件读者能核验完整集合。保留原版桥接文件组合检测，混装验证器拒绝。对照正式工具包逐字节确认 49 个运行时文件、启动脚本和信任配置不变。原 WinDeck v0.2.10、v0.2.14 解析器继续通过独立迁移宿主回归 |
+
+Windows x64 Node 24.22.3 通过 81 项 Auto 测试，WSL2 Ubuntu 24.04 Node 24.5.0 通过 80 项，跳过 Windows Authenticode。Go 1.26.1 便携事务 Windows 11 项、Linux 10 项，Windows 另有 2 项只读系统测试。Rust 1.93.1，Python 3.14.2。原有 108 项组件和跨版本回归通过。独立窗口复验按 [components_audit.py](tests/components_audit.py) 校验，历史 `evidence/components.json` 保持原样。
+
+### 本地复现
+
+先按[贡献指南](../CONTRIBUTING.md)执行基础和原生测试。下面第三条需要两份核过对应 SHA256SUMS 的原始 kit，第四条可选，要求 Windows x64、指定提交、已核验的旧版 AirPane EXE、PowerShell 7 和本地构建依赖。AirPane 脚本从仓库归档指定提交，在临时目录执行其构建，务必先审阅代码。所有测试只使用临时签名身份。
+
+```sh
+python -B -X utf8 auto/tests/conformance.py
+python -B -X utf8 auto/tests/portable-native.py
+node auto/tests/compatibility.cjs ../rc6/quietshift-auto ../stable/quietshift-auto
+python -B -X utf8 auto/tests/airpane.py ../airpane
+```
+
+Go 的本机 TLS 用例截断第一个块，确认下一次从第 97 字节续传。Windows Tauri 测试在第 32,769 字节中断，补齐 7,293,441 字节。两组独立，不把本机数据当作公网测量。
+
+**尚未验证**真实 UAC、跨账户、安装器、系统服务注册与切换、真实断电、线上 GitHub 运行器与 CDN，以及 AirPane 的用户配置、配对、身份密钥、远控和传输会话。对原版 AirPane 的测试只读旧包及已固定的提交，校验原始文件重建与新旧解析，不访问用户数据。系统权限及业务状态仍需接入项目在专用环境验收。
+
 ## 1.0.0 · 首个正式版
 
 运行时沿用 RC7 的 API 1、文件清单和信任公钥。正式签发前对照标签逐字节核对清单内 49 个文件，并用 [独立验证脚本](tests/sdk_audit.py) 检查签名、版本序号和文件范围。应用更新、SDK 更新分别使用自己的签名。
@@ -152,7 +189,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-使用 1.0.0 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 1.0.0 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
+当前开发包的 `archive` 输出使用 `1.0.0+native.1` 文件名。用同批次 Windows 解压目录验证或重建。原始 1.0.0 ZIP 使用固定摘要独立验证。解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建当前开发包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

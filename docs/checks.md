@@ -4,6 +4,12 @@ QuietShift Auto 从 **1.0.0-rc.5** 起支持运行中更改应用检查间隔。
 
 [在电脑上试一下](../examples/quickstart/README.md) · [设置页代码](#接入应用的设置页) · [WinDeck 和 AirPane](../auto/native/README.md#让用户自选应用检查间隔)
 
+## 软件周期选项可以保留 6 小时
+
+应用设置页可提供 `1m`、`5m`、`15m`、`30m`、`1h`、`6h`、`24h` 和 `off`。这组选择只决定应用清单何时检查。便携版取两份清单仍是一次应用检查，不要为每份指针各设一个计时器。SDK 计划由开发者配置，默认 1 小时，用户关闭应用检查后仍独立运行。
+
+用新版 [Doctor](doctor.md) 一起检查后端和设置页。只含 `<option value="6h">6 小时</option>` 的选项无需删除。若 `SIX_HOUR_LITERAL` 指向 SDK 任务或 `SDK_PER_APP_CHECK` 指向检查回调，复核是否应改用 `native --sdk-plan` 和缓存检查。用户界面不接收 SDK 周期、运行状态或日志。
+
 ## 只改这台电脑
 
 适用于通过新版 `start.cjs` 启动的应用。在**该应用安装目录**使用随附的 Node 或本机 Node.js 24.5+。下列命令按需选一条。

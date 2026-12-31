@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {parseArgs}=require('node:util');
-const {data,json,must,settings}=require('./common.cjs');
+const {data,json,must,settings,sha}=require('./common.cjs');
 const {BUNDLED,policy,trust}=require('./bootstrap/format.cjs');
 const {DEFAULT,sdkInterval}=require('./bootstrap/sdk-clock.cjs');
 const app=require('./bootstrap/policy.cjs');
@@ -21,38 +21,28 @@ function describe(c) {
   };
 }
 
-// Explicitly supplied text only. Signals are review hints, never a runtime assertion.
-const hints={
-  SIX_HOUR_LITERAL:/\b(?:6\s*\*\s*(?:time\.Hour|3600|60\s*\*\s*60)|21_?600(?:_?000)?|6h)\b/,
-  INTERVAL_TEXT:/SDK.{0,60}(?:小时|分钟|每隔|每\s*\d+|every\s+\d+)|(?:每|间隔|every\s+\d+).{0,40}SDK/i,
-  INTERVAL_OVERRIDE:/\bsdkInterval\b|--sdk-interval/,
-  NATIVE_PLAN:/--sdk-plan|\b(?:watch_sdk|WatchSDK)\s*\(/,
-  CACHE_ONLY:/--cached-sdk|\b(?:inspect_cached|InspectCached)\s*\(/,
-  SDK_REFRESH:/\b(?:RefreshSDK|refresh_sdk|refreshSDK)\s*\(/,
-  BUNDLED_PIN:/\bbundled\b[^=\n]{0,40}=\s*["']\d+\.\d+\.\d+/i,
-};
-function inspectSource(root,name,index) {
-  const file=path.resolve(root,name);
-  const local=path.relative(root,file);
-  must(local && !local.startsWith('..'+path.sep) && !path.isAbsolute(local) &&
-    /\.(?:go|rs|[cm]?[jt]sx?|svelte|vue|py|html|ps1)$/i.test(local),'host');
-  const lines=new TextDecoder('utf-8',{fatal:true}).decode(data(file,2*1024*1024)).split('\n');
-  const signals=[];
-  for(const [code,pattern] of Object.entries(hints)) {
-    const line=lines.findIndex(s=>pattern.test(s));
-    if(line>=0) signals.push({code,line:line+1});
-  }
-  return {argument:index+1,signals};
-}
+const {inspectSource}=require('./host-check.cjs');
 
 function checkInstall(dir,c,project,errors) {
   const dest=settings(dir);
   const info=describe(dest);
   const pkg=json(path.join(dir,'package.json'));
   const at=name=>path.join(dir,name);
+  // A released bridge remains usable for native/1. Only recognize this exact
+  // pair from the original 1.0.0 kit, never arbitrary files with that version.
+  const previous={
+    'components/bridge.cjs':'8c6b2742508997c440545cf57c9c8fed790cae14f3dbf16b71fa46eabb153928',
+    'components/manifest.cjs':'d1f8bd75c368e3738bc0d5ada27bbafa29b5956d21a073d5513f5635486423d1'
+  };
   const same=name=>{
-    try {return data(at(name)).equals(data(path.join(__dirname,name)));}
-    catch {return false;}
+    try {
+      const bytes=data(at(name));
+      if(Object.hasOwn(previous,name) && pkg.version==='1.0.0' && sha(bytes)===previous[name]){
+        info.legacyVerifier=true;
+        return true;
+      }
+      return bytes.equals(data(path.join(__dirname,name)));
+    }catch{return false;}
   };
   if(pkg.name!=='quietshift-auto' || pkg.version!==BUNDLED) errors.push('TOOL_VERSION');
   if(['id','kind','target','mode','publicKey','url','repository'].some(k=>dest[k]!==c[k])) errors.push('IDENTITY');
@@ -68,7 +58,9 @@ function checkInstall(dir,c,project,errors) {
   const grouped=fs.existsSync(at('component-base.qsu'));
   if(grouped || project.components) {
     const files=['manifest.cjs','slots.cjs','machine.cjs','index.cjs','desktop.cjs','windows.cjs','installer.ps1','bridge.cjs','https.cjs'];
-    if(!files.every(f=>same('components/'+f))) errors.push('COMPONENTS');
+    const all=files.every(f=>same('components/'+f));
+    if(!all || info.legacyVerifier && !Object.entries(previous).every(([name,hash])=>sha(data(at(name)))===hash))
+      errors.push('COMPONENTS');
     const machine=require('./components/machine.cjs');
     try {
       const pin=machine.policy(dir);
@@ -97,10 +89,15 @@ function checkInstall(dir,c,project,errors) {
 }
 
 function doctor(root,args) {
-  const report={format:'quietshift/doctor/1',toolVersion:BUNDLED,scope:'static',errors:[]};
+  const report={format:'quietshift/doctor/1',toolVersion:BUNDLED,scope:'static',errors:[],findings:[]};
+  function add(code,level,source,pos={}){
+    report.findings.push({level,code,source,...pos});
+    if(level==='Error'&&!report.errors.includes(code))report.errors.push(code);
+  }
   let step='ARGUMENTS';
   try {
-    const {values}=parseArgs({args,options:{installed:{type:'string'},expect:{type:'string'},host:{type:'string',multiple:true}}});
+    const {values}=parseArgs({args,options:{installed:{type:'string'},expect:{type:'string'},host:{type:'string',multiple:true},
+      manifest:{type:'string'},latest:{type:'string'},adapter:{type:'string'},probe:{type:'string'}}});
     const sources=values.host??[];
     must(sources.length<=32 && values.installed!=='','arguments');
     if(values.expect!==undefined) must(values.installed && ['bundle','bridge','components'].includes(values.expect),'expect');
@@ -115,14 +112,32 @@ function doctor(root,args) {
     if(values.installed!==undefined) {
       step='INSTALL_CONFIG';
       report.installed=checkInstall(path.resolve(root,values.installed),config,report.project,report.errors);
+      if(report.installed.legacyVerifier)add('LEGACY_VERIFIER','Info','static');
       if(values.expect && report.installed.layout!==values.expect) report.errors.push('LAYOUT');
     }
     step='HOST_INPUT';
-    report.host=sources.map((name,i)=>inspectSource(root,name,i));
+    report.host=sources.map((name,i)=>inspectSource(root,name,i,add));
+    // Multiple host languages often share a project (e.g. Tauri + WebView).
+    // Treat timers in different files of one runtime as a hint, not proof.
+    const byLanguage=new Map();
+    for(const h of report.host)if(h.timers){
+      const name=path.resolve(root,sources[h.argument-1]);
+      const language=path.extname(name).toLowerCase().replace(/^\.(?:[cm]?[jt]sx?|vue|svelte)$/,'.js');
+      const first=byLanguage.get(language);
+      if(!first)byLanguage.set(language,name);
+      else if(first!==name && !report.findings.some(f=>f.code==='DUPLICATE_SDK_TIMER'))
+        add('DUPLICATE_SDK_TIMER','Warning','source',{argument:h.argument,line:h.timers[0]});
+    }
+    step='ADAPTER_INPUT';
+    require('./adapter-check.cjs').adapter(root,config,values,report,add);
   } catch {
     // No paths, application source, secrets, URLs or raw errors in this report.
     report.errors.push(step);
   }
+  for(const code of report.errors)if(!report.findings.some(f=>f.code===code))add(code,'Error','static');
+  if(report.project&&!report.errors.length)add('CONFIG_VALID','Passed','static');
+  report.summary=Object.fromEntries(['Error','Warning','Info','Passed'].map(level=>
+    [level,report.findings.filter(f=>f.level===level).length]));
   if(report.errors.length) process.exitCode=1;
   return report;
 }

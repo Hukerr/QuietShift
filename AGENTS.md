@@ -9,12 +9,16 @@
 | 应用已有 `quietshift.auto.json`，需要检查或修改 | [只读核对与命令表](auto/quietshift-auto/AGENTS.md) |
 | 希望 QuietShift 自己更新，普通用户看不到 SDK 间隔 | [SDK 策略与后台检查](docs/sdk-updates.md) |
 | 启动器、管理员助手、服务或 DLL 落后，正在迁移单文件用户 | [原生多组件、权限与 WinDeck 迁移](auto/native/components.md) |
+| 一个 EXE 同时供旧客户端、管理员助手或服务使用 | [Go 离线核验、双清单和便携事务](auto/native/portable.md) |
+| 排查 Doctor 警告、版本回执和权限差异 | [证据分级与排查命令](docs/doctor.md) |
 | 正在改 WinDeck、AirPane 或自管更新器 | [原生迁移、网络恢复与验收](auto/native/README.md) |
 | 应用想让用户选择软件版本检查频率 | [应用检查设置](docs/checks.md) |
 | 第一次接入，尚无受信入口 | [首次接入](docs/getting-started.md) · [框架适配](docs/frameworks.md) |
 | 软件已经发布，客户端没收到 | [发布与排查](docs/releasing.md) · [本机诊断](docs/diagnostics.md) |
 
 **开发者要求“改 QuietShift 自己的检查周期”时，只改 SDK 通道。** 保留软件自身的检查周期、用户选择和授权。不要把 SDK 策略、周期和运行记录放进用户设置或前端消息。更新已接入项目时保留应用身份、信任、签名、业务补丁和交接逻辑，跳过 `init`。
+
+应用已接入时，先辨认究竟是哪一份程序被用户双击、谁持有单实例和授权入口。旧端可以直接运行新 EXE 时选 `portable`。旧宿主与新安装器必须分开时保留 `legacyBridge`。普通 Electron、Tk 或没有迁移需求的项目不加双清单。当前源码的扩展能力不能根据 `package.json` 的 1.0.0 字样推断，先确认源码提交、命令和最终安装字节。不得把适配器声明或匹配回执当成操作系统已通过验收。
 
 ## 在 QuietShift 仓库里开发
 

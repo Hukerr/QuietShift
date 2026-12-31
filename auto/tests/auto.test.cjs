@@ -309,3 +309,91 @@ test('one verified release gives the old client one standalone host, then only a
   a.throws(()=>run('v0.2.17'),/quietshift.components/);
   a.equal(head(),kept);
 });
+
+const portableSpec=()=>({
+  format:'quietshift/components/1',portable:{legacy:true,sameImage:['worker','standby']},components:[
+    {id:'main',role:'app',files:['main.exe'],version:'release',requires:{worker:'v1.5.2'}},
+    {id:'worker',role:'admin',scope:'machine',version:'release',files:['protected/worker.exe']},
+    {id:'standby',role:'service',scope:'machine',version:'release',files:['protected/standby.exe']}
+  ]
+});
+test('portable Release publishes the same image for both generations in one atomic Git update',async t=>{
+  const f=fixture(t,'tauri');f.repo();
+  await f.publish('v1.5.1');
+  const write=v=>fs.writeFileSync(path.join(f.root,'quietshift.components.json'),JSON.stringify(v));
+  write(portableSpec());
+  fs.writeFileSync(f.p,require('node:crypto').randomBytes(1234567));
+  f.git('add','.');f.git('commit','-m','portable');
+  const head=()=>f.git('--git-dir='+f.origin,'rev-parse',f.head);
+  const first=head();
+  const hook=path.join(f.origin,'hooks','pre-receive');
+  fs.writeFileSync(hook,'#!/bin/sh\nexit 1\n',{mode:0o755});
+  await a.rejects(f.publish('v1.5.2'),/Git push/);
+  a.equal(head(),first);
+  f.verifyRemote('v1.5.1');
+  fs.unlinkSync(hook);
+  const r=await f.publish('v1.5.2');
+  a.equal(r.status,'published');
+  const current=head();
+  a.equal(f.git('--git-dir='+f.origin,'rev-parse',f.head+'^'),first);
+  const blob=name=>execFileSync('git',['--git-dir='+f.origin,'show',f.head+':'+name]);
+  const record=require(lib+'/components/manifest.cjs').decode(blob('components.qsu'),f.config());
+  const single=f.verifyRemote('v1.5.2');
+  const image=JSON.parse(single.body);
+  a.equal(r.legacySha256,single.hash);
+  a.equal(image.entries.length,1);
+  a.equal(record.hash,r.sha256);
+  a.equal(record.version,single.version);
+  a.equal(record.system.files.length,2);
+  for(const [,spec] of record.image.entries) a.deepEqual(spec,image.entries[0][1]);
+  a.equal(record.image.entries[0][1].sha256,sha(fs.readFileSync(f.p)));
+  const names=f.git('--git-dir='+f.origin,'ls-tree','-r','--name-only',f.head).split('\n');
+  a.equal(names.length,new Set(image.entries[0][1].blocks.map(b=>b[1])).size+3);
+  a.equal((await f.publish('v1.5.2')).status,'unchanged');
+  await a.rejects(f.publish('v1.5.1'),/worker/);
+  fs.appendFileSync(f.p,'changed');
+  await a.rejects(f.publish('v1.5.2'));
+  fs.mkdirSync(path.join(f.root,'protected'));fs.writeFileSync(path.join(f.root,'protected/worker.exe'),'wrong');
+  await a.rejects(f.publish('v1.5.3'));
+  a.equal(head(),current);
+  fs.unlinkSync(path.join(f.root,'protected/worker.exe'));
+  a.equal((await f.publish('v1.5.3')).status,'published');
+  f.verifyRemote('v1.5.3');
+  a.equal((await f.publish('v1.5.2')).status,'older');
+  const now=head();
+  for(const patch of [{legacy:false},{sameImage:['worker','worker']},{sameImage:['main']},{sameImage:['unknown']}]) {
+    const spec=portableSpec();Object.assign(spec.portable,patch);write(spec);
+    await a.rejects(f.publish('v1.5.4'));
+  }
+  a.equal(head(),now);
+});
+
+test('local portable failure restores both pointers and a killed publisher can finish safely',async t=>{
+  const f=fixture(t,'tauri');f.setup();
+  fs.writeFileSync(path.join(f.root,'quietshift.components.json'),JSON.stringify(portableSpec()));
+  const api=require(lib+'/publish.cjs');
+  const run=()=>api.release(f.root,'v1.5.3',f.feed,f.key);
+  f.release('v1.5.2');
+  const pair=()=>['components.qsu','latest.qsu'].map(n=>fs.readFileSync(path.join(f.feed,n)));
+  const before=pair();
+  const wire=require(lib+'/common.cjs').wire,commit=wire.commit;
+  let failed=false;
+  wire.commit=async(file,bytes)=>{
+    if(path.basename(file)==='latest.qsu' && !failed) {failed=true; throw Error('disk full');}
+    return commit(file,bytes);
+  };
+  try {await a.rejects(run(),/disk full/);} finally {wire.commit=commit;}
+  a(failed);a.deepEqual(pair(),before);
+  const js="const api=require('./quietshift-auto/publish.cjs'),w=require('./quietshift-auto/common.cjs').wire,c=w.commit;"+
+    "w.commit=async(f,b)=>{await c(f,b);if(f.endsWith('components.qsu'))process.exit(76)};"+
+    "api.release(process.cwd(),'v1.5.3',process.argv[1],process.argv[2])";
+  const child=require('node:child_process').spawnSync(process.execPath,['-e',js,f.feed,f.key],{cwd:f.root,windowsHide:true});
+  a.equal(child.status,76,String(child.stderr));
+  a(!fs.existsSync(path.join(f.feed,'latest.qsu')));
+  await run();
+  a.equal((await run()).status,'unchanged');
+  const [groups,old]=pair(),apiGroup=require(lib+'/components/manifest.cjs');
+  a.equal(apiGroup.verifyPair(groups,old,f.config()).tag,'v1.5.3');
+  a.throws(()=>apiGroup.verifyPair(groups,before[1],f.config()));
+  old[0]^=1;a.throws(()=>apiGroup.verifyPair(groups,old,f.config()));
+});

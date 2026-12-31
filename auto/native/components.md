@@ -4,6 +4,16 @@
 
 [WinDeck 迁移步骤](#windeck-迁移步骤) · [签发和首次安装](#签发和首次安装) · [运行与恢复](#运行与恢复) · [验收清单](#验收清单) · [测试依据](../VALIDATION.md)
 
+## 先判断旧端能运行什么
+
+| 旧客户端能启动的程序 | 新版交付方式 |
+| --- | --- |
+| 同一 EXE 同时是新主程序、旧协议升级目标，可选兼任管理组件 | 选择 [便携版双清单](portable.md)。`portable.legacy: true` 将单入口投影到旧清单，`sameImage` 引用同版角色。不需要独立安装包 |
+| 旧入口只能运行迁移宿主，完整程序需单独安装 | 保留下文的 `legacyBridge` 和 `migration`。只有桥接标签推进两份指针，之后只推进组件通道 |
+| 没有旧端或已经由固定入口读取完整集合 | 只签发 `components.qsu`，保留原有老用户仍需要的资源 |
+
+两种迁移策略互斥。便携签发不赋予管理员权限。首次需要受保护路径或服务的程序仍需具备合规的本机授权入口。签名、角色和权限不随 EXE 合并而省略。
+
 ## 先判断谁能更新
 
 | 变更 | 用户会遇到什么 | 接入方要做什么 |
@@ -43,7 +53,7 @@ WinDeck 使用项目内固定的证书，Windows 可能不把它视作系统可�
 
 在应用项目根目录运行。已有项目跳过 `init`，保留 `quietshift.project.json`、`quietshift.auto.json`、应用身份、源、签名方式和本地补丁。Windows、Linux 需要分别在相应架构上构建，使用独立发布源。旧项目若用 `vendor/quietshift-auto`，按实际路径替换命令。
 
-### 一份完整的清单
+### 一份使用独立迁移宿主的清单
 
 在两份现有配置旁新建 `quietshift.components.json`。下例假定原入口是 `windeck.exe`，原 `files` 只有这一项。文件名只用于演示拆分后的布局，当前 WinDeck 尚未交付这些文件。
 
@@ -104,6 +114,8 @@ node quietshift-auto release v0.2.15 ../test-feed
 
 `components.qsu` 与原 `latest.qsu` 同目录，地址由已安装配置派生。资源继续放在 `blocks/<sha256>.qsb`。发布到 Git 使用同一笔快进提交。静态服务器先上传块和完整组件清单，再切换旧清单。两个文件无法靠一次普通重命名同时更新，允许原样重试。首包和线上清单只有迁移文件可以不同。同标签、同组件版本的其他内容必须一致。已启用组件的分支若丢失组件配置，发布会停止。
 
+便携版同映像更新则**每个**发布标签同时推进两个指针。Git 的单次快进提交提供原子性。静态目录必须先离线构建并按整棵目录切换，不能将两次覆盖当作一个原子操作。检查 `doctor --manifest ../feed/components.qsu --latest ../feed/latest.qsu`，再从制品重算文件和块。详见[发布指南](../../docs/releasing.md)。
+
 ### 使用 WinDeck 的独立签名工作站
 
 让 `scripts/project-release.cjs` 在确认 Release、提交、扫描与签名结果后调用以下接口。三个目录分别是仅用于 Git 传输的临时目录、验收完成的发布产物、可信源码根目录。调用者仍需核对 `origin` 的推送地址、Release 类型与最新状态。不得由不受信的 PR 选择这三个目录。
@@ -120,6 +132,8 @@ const result = deliverVerified(git, tag, payload, root);
 ## 运行与恢复
 
 ### 选一套监督器
+
+**自管 Go 入口**可单独用 `Trust.VerifyComponents`、`Trust.VerifyPair` 和 `CompareComponents`。一个普通权限主文件配合机器槽位时可用 `Portable.Update`。受信管理端可提供 `MachineAdapter` 或由 `MachineSlots` 调用已安装的固定入口。运行数据另用 `ProbeJSON` 交给 [Doctor](../../docs/doctor.md) 比对，仍要保留权限系统验收。完整约束见[便携事务](portable.md)。
 
 **标准 Tauri 宿主**在安装根目录由可信 Node 启动 `start.cjs`。它识别 `component-base.qsu`，沿用单实例锁、活动窗口、状态快照、健康观察、诊断与应用检查计划。默认子进程以临时会话目录为工作目录，依赖应按自身程序目录或 `QS_COMPONENT_ROOT` 加载，数据放到项目私有目录。`QS_COMPONENT_RECEIPT` 和环境变量仅供普通进程定位，不是授权凭据。应用可在受信入口调用 `require('./start.cjs').openAuto(__dirname, options)`。支持 `canSwitch`、`backup`、`restore`、`verifySet`、`health`、`coldHealth` 等回调。若角色是独立监督器，由它实现桌面协议或提供 `launch({entry,set,folder,env})`，返回带管道的子进程。
 

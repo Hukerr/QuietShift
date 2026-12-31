@@ -96,15 +96,19 @@ function deliverVerified(transport,tag,payload,project=transport) {
       }
       const {status,list}=decisions(mode,build,name=>tree.has(name)?
         git(['cat-file','blob',tree.get(name)],undefined,true):null);
-      if (status!=='published') return {status,tag};
+      const result={status,tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash};
+      if(status==='older') return {status,tag};
+      if(status==='unchanged' && !build.portable) return {status,tag};
       for (const name of fs.readdirSync(path.join(tmp,'blocks'))) {
         const key = 'blocks/'+name;
         const raw = fs.readFileSync(path.join(tmp,key));
         must(sha(raw)+'.qsb'===name, '资源已改变。');
         const id = blob(raw);
         must(!tree.has(key) || tree.get(key)===id, '已发布资源与内容摘要不符。');
+        if(status==='unchanged') must(tree.has(key),'已发布的便携版本缺少资源。');
         tree.set(key,id);
       }
+      if(status==='unchanged') return {...result,commit:prior};
       for(const item of list) tree.set(item.name,blob(item.raw));
       git(['read-tree','--empty']);
       git(['update-index','--index-info'],[...tree].map(([name,hash])=>'100644 '+hash+'\t'+name+'\n').join(''));
@@ -113,7 +117,7 @@ function deliverVerified(transport,tag,payload,project=transport) {
       must(oid.test(commit),'更新提交异常。');
       try {
         git(['push','--quiet','origin',commit+':'+ref]);
-        return {status:'published',tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash};
+        return {...result,commit};
       } catch (e) {
         // A normal non-fast-forward push can only lose to a competing release.
         if (remote()===prior) throw e;

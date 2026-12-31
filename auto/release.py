@@ -17,8 +17,10 @@ from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
 VERSION = '1.0.0'
-STEM = 'quietshift-auto-'+VERSION
-SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
+# Native tools and installed adapters only. The signed 1.0.0 runtime is unchanged.
+BUILD = VERSION+'+native.1'
+STEM = 'quietshift-auto-'+BUILD
+SUMS = 'SHA256SUMS-auto-'+BUILD+'.txt'
 PROGRAM = '自动更新演示.exe'
 HOSTS = ('a6dd6793774a0c9699d10ddf7919e9cf0c4fb71fa19de061cedbf108794a1501',
          '83babfff5a3a824ec20a2b00561fc9bf40ad1707018bd3a56f83cfebb762e758')
@@ -28,16 +30,19 @@ PIN = {
 }
 DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'.split()
 KIT_FILES = ('.gitattributes AGENTS.md README.md LICENSE package.json doctor.cjs index.cjs common.cjs publish.cjs github.cjs '
-             'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs')
+             'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs host-check.cjs adapter-check.cjs')
 BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs clock.cjs sdk-clock.cjs controls.cjs policy.cjs trust.json'.split()
 COMPONENTS = ('DESIGN.md bridge.cjs build.cjs desktop.cjs https.cjs index.cjs installer.ps1 machine.cjs manifest.cjs '
               'slots.cjs windows.cjs gate/main.go gate/elevate_linux.go gate/elevate_windows.go').split()
 SOURCES = {
     '': 'AGENTS.md LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
     '.github/workflows/': 'checks.yml sdk-channel.yml',
-    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md',
+    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md doctor.md',
     'auto/maintainer/': 'README.md key.cjs runtime-files.json pack.cjs deliver.cjs',
-    'auto/native/': 'README.md components.md components.rs admin.rs migration.rs quietshift.go quietshift_windows.go quietshift.rs',
+    'auto/native/': ('README.md components.md portable.md components.rs admin.rs migration.rs quietshift.rs verification.rs '
+                     'quietshift.go quietshift_windows.go components.go crosscheck.go transfer.go transaction.go '
+                     'files_unix.go files_windows.go machine.go slots.go acl/acl_windows.go acl/process_windows.go '
+                     'examples/portable.json examples/adapter.json examples/verify.go'),
     'node/': 'README.md bin.cjs index.cjs index.d.ts owner.cjs package.json wire.cjs',
     'tests/': 'node.test.cjs',
     'examples/': 'stream.mjs stream-host.mjs stream-scenario.mjs',
@@ -49,7 +54,8 @@ SOURCES = {
     'auto/tests/': ('auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
                     'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py clock.test.cjs '
                     'sdk-clock.test.cjs doctor.test.cjs components.test.cjs component-windows.cjs components-native.py '
-                    'components_audit.py gate_test.go windeck.py'),
+                    'components_audit.py gate_test.go windeck.py airpane.py vectors.cjs conformance.py compatibility.cjs '
+                    'portable.cjs portable-native.py portable_test.go acl_windows_test.go lock_windows_test.go'),
     'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
     'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
     'platforms/': 'example/paper.py tests/probe.py',
@@ -236,6 +242,9 @@ def prior(app):
     if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
         return 5
     version = json.loads(read(app/'editor/package.json')).get('version')
+    if version == '1.0.0' and sha(read(app/'editor/quietshift.auto.json')) == (
+            'ccc1f7fbc04447d617c73aacaecabbfa879d788799ab1c51f48035d6b01e53d9'):
+        return 'stable'
     for n in (6, 7):
         if version == f'1.0.0-rc.{n}':
             return n
@@ -244,9 +253,14 @@ def prior(app):
 
 def verify_prior(out, app, number):
     # Identify installers only by exact archived bytes, never just a version flag.
-    stem = f'quietshift-auto-1.0.0-rc.{number}'
+    label = '1.0.0' if number == 'stable' else f'1.0.0-rc.{number}'
+    stem = 'quietshift-auto-'+label
     # Pin prior kits independently of the current installation code.
     hashes = {
+        'kit': '0ab380951f3696455b65e89821299a6757906adbcd6d96a030eb21a43db7beb2',
+        'source': '3c7f46ebef721352eefa5918084c4d26f59b37eea811d3614bd26f95117ef02e',
+        'win-x64': '82545bb84a771ab98f6e41c90e26250ba0ef859aa20f5d4c643219cf37c6b601',
+    } if number == 'stable' else {
         'kit': '0e00bb5ab4640cd905180ec07ea966bdd0aff78b957f1043fb0eaa8af9bb1e2d',
         'source': 'fe0629e9d58f3efbfb4647393f0ce0742a8279937a5be34f35e21c162b9a896c',
         'win-x64': 'fed26b63012accd99a5796b8429cd843543f46a476f032f6adb5f0e88f77bac0',
@@ -284,7 +298,7 @@ def verify_prior(out, app, number):
         need(set(z.namelist()) == {APP+'/'+k for k in items}, 'Old installed file list')
         for k, value in items.items():
             need(z.read(APP+'/'+k) == value, 'Old installed file '+k)
-    print(f'PASS original RC{number} kit, source, Windows ZIP and installation')
+    print(f'PASS original {stem} kit, source, Windows ZIP and installation')
 
 
 def release(out, app, create):
