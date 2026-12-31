@@ -15,6 +15,17 @@ import (
 	"testing"
 )
 
+// Windows runners may supply an 8.3 alias for TEMP. Pin the real installation
+// path just as an installer would, without resolving the candidate under test.
+func installFixtureDir(t *testing.T) string {
+	t.Helper()
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
+
 func TestInstallAndDamage(t *testing.T) {
 	pub, secret, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
@@ -36,7 +47,7 @@ func TestInstallAndDamage(t *testing.T) {
 		buf.WriteString(data)
 		return bytes.NewReader(buf.Bytes())
 	}
-	root := filepath.Join(t.TempDir(), "managed")
+	root := filepath.Join(installFixtureDir(t), "managed")
 	deny := func(c trust, signed []byte, data string) {
 		t.Helper()
 		if install(c, root, packet(signed, data)) == nil {
@@ -80,7 +91,7 @@ func TestInstallAndDamage(t *testing.T) {
 		t.Fatal("worker must be executable")
 	}
 	if runtime.GOOS == "linux" {
-		otherRoot := filepath.Join(t.TempDir(), "alias")
+		otherRoot := filepath.Join(installFixtureDir(t), "alias")
 		if os.Symlink(root, otherRoot) != nil || install(cfg, otherRoot, packet(payload("15", b), "api")) == nil {
 			t.Fatal("linked destination")
 		}
@@ -88,13 +99,13 @@ func TestInstallAndDamage(t *testing.T) {
 }
 
 func TestFixedPath(t *testing.T) {
-	dir := t.TempDir()
+	dir := installFixtureDir(t)
 	cfg := trust{Dir: dir}
 	name := "qs-gate"
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
-	for _, d := range []string{dir, t.TempDir()} {
+	for _, d := range []string{dir, installFixtureDir(t)} {
 		path := filepath.Join(d, name)
 		if err := os.WriteFile(path, []byte("fixture"), 0600); err != nil {
 			t.Fatal(err)
