@@ -67,7 +67,7 @@ def audit(proof):
     check(timed['state'] == timed['restored'] and timed['state']['text'].endswith('定时检查。')
           and timed['state']['end'] == timed['state']['start'] == len(timed['state']['text']), 'automatic draft')
     # The original RC7 receipt predates the explicit bundled version.
-    expected_sdk = {'1.0.0-rc.7': '1.0.1', '1.0.0': '1.0.1', '1.1.0': '1.1.1'}[proof.get('bundled', '1.0.0-rc.7')]
+    expected_sdk = {'1.0.0-rc.7': '1.0.1', '1.0.0': '1.0.1', '1.1.0': '1.1.1', '1.2.0': '1.2.1'}[proof.get('bundled', '1.0.0-rc.7')]
     check([r['crash'] for r in proof['runs']] == [True, False], 'both outcomes')
     for r in proof['runs']:
         a, b, after, cold = [r[k] for k in ('before', 'trial', 'after', 'cold')]
@@ -87,10 +87,14 @@ def audit(proof):
               state['text'].endswith('版本一起切换。') and
               r['finalText'] == state['text']+('继续。' if failed else ''), 'draft')
         resume = 0 if failed else 32769
+        extra = {}
+        if proof.get('bundled') == '1.2.0':
+            extra = dict(sdk=expected_sdk, resources=dict(bytes=total, distinctBytes=sum(new.values()),
+                                                        distinctBlocks=len(new), missingBytes=sum(missing)))
         check(sum(missing) == r['networkBytes'] == 7326210 and r['bytes'] == dict(
             phase='verified', version=2000000000001, offline=False, manifestBytes=manifest, totalBytes=total,
             verifiedBytes=total, reusedBytes=total-sum(missing), resumedBytes=resume, requests=len(missing),
-            downloadedBytes=sum(missing)-resume, localBytes=0), 'HTTPS traffic')
+            downloadedBytes=sum(missing)-resume, localBytes=0, **extra), 'HTTPS traffic')
         phases = [(e['phase'], e['pid']) for e in r['events'] if e['phase'] != 'waiting']
         steps = [('idle', a['pid']), ('preparing', a['pid'])] * (1 if failed else 5)
         steps += [('switching', a['pid']), ('observing', b['pid'])]

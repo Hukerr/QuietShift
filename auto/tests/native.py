@@ -12,11 +12,23 @@ AUTO = Path(__file__).resolve().parents[1]
 SUFFIX = '.exe' if os.name == 'nt' else ''
 BUNDLED = json.loads((AUTO/'quietshift-auto/package.json').read_bytes())['version']
 prefix, patch = BUNDLED.split('-')[0].rsplit('.', 1)
-NEXT = f'{prefix}.{int(patch)+1}'
+TOOLS = f'{prefix}.{int(patch)+1}'
+NEXT = f'{prefix}.{int(patch)+2}'
 JS = """
 const fs=require('node:fs'), path=require('node:path');
 const f=require(process.argv[1]).fixture(process.argv[2]);
+const pack=require(path.join(path.dirname(process.argv[1]),'../maintainer/pack.cjs'));
+const kit=path.join(f.src,'quietshift-auto'),adapters=path.join(f.tmp,'upstream-native');
+fs.cpSync(pack.root,kit,{recursive:true});
+fs.writeFileSync(path.join(kit,'bootstrap/trust.json'),JSON.stringify(f.trusted));
+fs.cpSync(path.join(pack.root,'../native'),adapters,{recursive:true});
+fs.appendFileSync(path.join(adapters,'quietshift.go'),'\\nconst SelectedBuild = 17\\n');
+fs.appendFileSync(path.join(adapters,'quietshift.rs'),'\\npub const SELECTED_BUILD: usize = 17;\\n');
 f.publish(process.argv[3]);
+const tools=pack.sign(f.build,f.keys.privateKey,pack.tools,adapters);
+pack.verifyPair(fs.readFileSync(f.trusted.source),tools,f.keys.publicKey,f.build,adapters);
+fs.writeFileSync(path.join(f.tmp,'tools-v1.qsu'),tools);
+f.publish(process.argv[4]);
 fs.copyFileSync(path.join(f.app,'base.qsu'),path.join(f.tmp,'manifest.qsu'));
 """
 GO = """
@@ -29,6 +41,7 @@ import (
     "local.test/bridge/quietshift"
 )
 func main() {
+    if quietshift.SelectedBuild!=17 {panic("wrong Go adapter")}
     if len(os.Args)==3 && os.Args[2]=="watch" {
         dir,ctx:=os.Args[1],context.Background()
         network:=make(chan bool,10)
@@ -94,6 +107,7 @@ func main() {
 RUST = """
 mod quietshift;
 fn main() {
+    assert_eq!(quietshift::SELECTED_BUILD,17);
     let a:Vec<_>=std::env::args().collect();
     if a.len()==3 && a[2]=="watch" {
         let dir=a[1].as_ref();
@@ -159,18 +173,15 @@ fn main() {
 
 
 def compile_clients(tmp):
-    src = AUTO/'native'
     (tmp/'go.mod').write_text('module local.test/bridge\n\ngo 1.22\n', encoding='utf-8')
     (tmp/'main.go').write_text(GO.replace('@NEXT@', NEXT), encoding='utf-8')
-    (tmp/'quietshift').mkdir()
-    for p in src.glob('*.go'):
-        shutil.copyfile(p, tmp/'quietshift'/p.name)
+    shutil.copytree(tmp/'go-build/native', tmp/'quietshift')
     go = tmp/('client'+SUFFIX)
     subprocess.run(['go', 'build', '-trimpath', '-o', go, '.'], cwd=tmp, check=True,
                    env={**os.environ, 'GOWORK': 'off', 'GOPROXY': 'off'})
     (tmp/'src').mkdir()
     (tmp/'src/main.rs').write_text(RUST.replace('@NEXT@', NEXT), encoding='utf-8')
-    shutil.copyfile(src/'quietshift.rs', tmp/'src/quietshift.rs')
+    shutil.copyfile(tmp/'rust-build/native/quietshift.rs', tmp/'src/quietshift.rs')
     (tmp/'Cargo.toml').write_text(
         '[package]\nname="client"\nversion="0.1.0"\nedition="2021"\n'
         '[dependencies]\nserde_json="1"\nsha2="0.10"\n', encoding='utf-8')
@@ -179,25 +190,39 @@ def compile_clients(tmp):
 
 
 def test(tmp, cfg=None, qsu=None, current='v1.2.2', tag='v1.2.3'):
-    clients = compile_clients(tmp)
     env = dict(os.environ, HOME=str(tmp), USERPROFILE=str(tmp), LOCALAPPDATA=str(tmp), QUIETSHIFT_NO_PROMPT='1')
     env.pop('QUIETSHIFT_SIGNING_KEY', None)
-    subprocess.run(['node', '-e', JS, AUTO/'tests/sdk-fixture.cjs', tmp, NEXT], env=env, cwd=tmp, check=True)
+    subprocess.run(['node', '-e', JS, AUTO/'tests/sdk-fixture.cjs', tmp, TOOLS, NEXT], env=env, cwd=tmp, check=True)
     src, out = tmp/'project', tmp/'调用 目录'
     node = Path(shutil.which('node')).resolve()
     if cfg is not None:
         shutil.copyfile(cfg, src/'quietshift.auto.json')
     else:
         qsu = tmp/'manifest.qsu'
-    result = subprocess.run([node, AUTO/'quietshift-auto', 'bridge', out, '--sdk', 'compatible',
-                             '--sdk-interval', '1s'],
-                            cwd=src, env=env, check=True, capture_output=True)
-    project = json.loads(result.stdout)['id']
+    def cli(*args):
+        return json.loads(subprocess.check_output([node, src/'quietshift-auto', *args],
+                                                  cwd=src, env=env, timeout=90))
+
+    cli('tools', 'compatible')
+    cli('sdk', 'compatible')
+    cli('sdk', 'interval', '1s')
+    for language in ('go', 'rust'):
+        target = tmp/(language+'-build')
+        result = cli('tools', 'prepare', language, target)
+        assert result['version'] == result['bridgeVersion'] == TOOLS
+        if language == 'go':
+            (tmp/'tools-v1.qsu').unlink()
+        else:
+            assert result['tools']['state'] == 'offline'
+    clients = compile_clients(tmp)
+    print('PASS compiled signed Go and Rust source and bridge', TOOLS, 'including offline reuse')
+    shutil.copytree(tmp/'go-build/bridge', out)
+    project = json.loads((out/'quietshift.auto.json').read_bytes())['id']
     (out/'runtime').mkdir()
     shutil.copyfile(node, out/'runtime'/node.name)
     shutil.copymode(node, out/'runtime'/node.name)
-    # Test only. No production trust root or application signing material is changed.
-    shutil.copyfile(tmp/'installed/bootstrap/trust.json', out/'bootstrap/trust.json')
+    assert json.loads((tmp/'installed/bootstrap/trust.json').read_bytes()) == json.loads(
+        (out/'bootstrap/trust.json').read_bytes())
     raw = qsu.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     bad = tmp/'invalid.qsu'

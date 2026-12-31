@@ -34,6 +34,10 @@ node tools/quietshift-auto doctor --host internal/updater/quietshift.go --host i
 - 旧宿主已经用单一线程串行处理应用与 SDK 时，可以复用该线程。把固定的 `PERIOD` 或 `6 * time.Hour` 换成 `native --sdk-plan` 返回的 `intervalMs`，检查 `format`、`enabled` 和数值范围。毫秒转换成宿主时长时注意单位。退出或禁用时取消等待，恢复联网时只唤醒一次。使用这种方式时跳过下文新增后台线程的示例。
 - 重新构建、解开实际随包交付的桥接文件。用 `node quietshift-auto doctor --installed ../qs-bridge --expect bridge` 核对。启动后验证一次真实的离线恢复。`doctor` 不会运行目标代码，不能证明宿主实际按计划调度。
 
+## 构建时自动更新适配代码
+
+Auto 1.2.0 支持在应用根执行一次 `node quietshift-auto tools compatible`，将 `quietshift.tools.json` 纳入构建。编译前运行 `node quietshift-auto tools prepare go ../qs-build` 或 `node quietshift-auto tools prepare rust ../qs-build`，输出必须是新目录。将 `native/` 接入原编译规则，`bridge/` 替代下文单独的 `bridge` 输出。保留应用侧策略和实际调度。只更新开发工具不会改变已编译的宿主。详见[离线构建、版本控制与两类迁移](../../docs/build-updates.md)。
+
 ## 一次性打包
 
 1. 在应用构建时取得当前版 [quietshift-auto](../quietshift-auto)，保留项目原来的 `quietshift.auto.json`、应用 ID、平台和验签公钥。不需要 `init`，也不需要把签名私钥交给客户端。
@@ -166,4 +170,4 @@ RC5 的桥接程序像计算器一样返回下一次要等多少毫秒。原生�
 3. 在 QuietShift 源码根运行 `python -B -X utf8 auto/tests/native.py` 可编译两种示例并执行上述核心调用。需要 Go、Rust 及离线可用的 serde_json 和 sha2。也可传入 `--config 路径 --manifest 路径 --current v0.2.10 --tag v0.2.11`，使用同一应用的公开配置和已签清单。测试只在临时目录替换测试 SDK 公钥。
 4. 单独发布正式应用更新，确认原流程能安装、保留草稿并回退。检查安装器在升级及卸载时会正确携带或清理桥接目录。
 
-**在线覆盖范围**以 [签名运行时列表](../maintainer/runtime-files.json) 为准。新的 `components verify --stdin` 在固定组件桥内，需随应用重新交付。已编译进 Rust/Go 的代码、应用业务逻辑、Node 本体、项目签发工具与引导器需要通过各自的安装或构建渠道更新。示例通过了临时客户端测试，两个上游项目的发布包仍需分别集成验收。
+**在线覆盖范围**以 [签名运行时列表](../maintainer/runtime-files.json) 为准。1.1.0 的 `components verify --stdin` 仅用当时固定的解码器。1.2.0 入口先在安装侧验签，再用已确认的本地 SDK 复核，回复增加 `sdk` 和 `resources`。该命令不主动访问更新源。旧入口需通过应用交付一次才能调用新逻辑。原生二进制、业务代码、Node 和安装入口依旧走原构建与安装渠道。示例通过了临时客户端测试，两个上游项目的发布包仍需分别集成验收。

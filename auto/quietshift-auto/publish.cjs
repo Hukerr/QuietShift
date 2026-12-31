@@ -7,6 +7,7 @@ const {claim} = require('./sdk/quietshift/engine/owner.cjs');
 const {init, project} = require('./sdk/project.cjs');
 const {save,fresh,exists} = require('./sdk/support.cjs');
 const install=require('./bootstrap/install.cjs');
+const tools=require('./tools/index.cjs');
 const {duration}=require('./bootstrap/policy.cjs');
 const {CONFIG,RELEASE,wire,data,sha,must,sdk,serial,repoName,address,target,settings,verified,directory} = require('./common.cjs');
 
@@ -35,7 +36,7 @@ function loadKey(root, config, file) {
     '签名密钥与安装包公钥不匹配。');
   return key;
 }
-function setup(root, source, {kind,entry,files,id,key,sdk:setting,sdkInterval,interval,checksUI}={}) {
+function setup(root, source, {kind,entry,files,id,key,sdk:setting,sdkInterval,interval,checksUI,tools:range}={}) {
   root = fs.realpathSync.native(root);
   const repo = source?.startsWith('https://') ? null : repoName(source);
   const url = repo ? address(repo) : source;
@@ -45,6 +46,8 @@ function setup(root, source, {kind,entry,files,id,key,sdk:setting,sdkInterval,in
   if (interval!==undefined) duration(interval);
   must(checksUI===undefined || typeof checksUI==='boolean','checksUI 需要布尔值。');
   const configFile = fresh(path.join(root,CONFIG));
+  const toolPolicy=range!==undefined?tools.configuration(range):null;
+  const toolsFile=toolPolicy && fresh(path.join(root,require('./tools/format.cjs').CONFIG));
   let workflow;
   if (repo) {
     must(!path.relative(path.join(root,'quietshift-auto'),__dirname),
@@ -76,26 +79,29 @@ function setup(root, source, {kind,entry,files,id,key,sdk:setting,sdkInterval,in
   if(sdkInterval!==undefined) config.sdkInterval=sdkInterval;
   if(interval!==undefined) config.checkInterval=interval;
   if(checksUI) config.checksUI=true;
+  if(toolPolicy) require('./tools/format.cjs').options(range,config.publicKey);
   save(configFile,config);
+  if(toolPolicy) save(toolsFile,toolPolicy);
   if (repo) save(workflow,data(path.join(__dirname,'workflow.yml')).toString().replace('__RUNNER__',runner));
   return {id:doc.id,target:platform,url,keyFile:file,workflow:repo ? '.github/workflows/quietshift.yml' : null};
 }
 
 // Sign the exact image that the established QuietShift desktop SDK verifies.
 // Build in isolation first. No application module runs inside the signing process.
-function prepare(root,tag,folder,keyFile) {
+function prepare(root,tag,folder,keyFile,seed=false,selected) {
   root = fs.realpathSync.native(root);
   const version = serial(tag);
   const config = settings(root);
-  const key = loadKey(root,config,keyFile);
   const {doc} = project(root);
   must(['id','mode','kind'].every(k=>doc[k] === config[k]),'应用身份已变化，请不要混用通道。');
   const engine = require(sdk(doc.kind)+'/image.cjs');
   const blockDir = path.join(folder,'blocks');
   const {kind,entry,page,hooks,files} = doc;
+  const describe=selected?.describe(root,kind==='electron'?files.filter(name=>name!==page):files);
   const payload = engine.packApp(kind === 'electron'
-    ? {root,main:entry,page,hooks,files:files.filter(s=>s!==hooks),version,transfer:'blocks',blockDir}
-    : {root,framework:kind,entry,files,version,blockDir});
+    ? {root,main:entry,page,hooks,files:files.filter(s=>s!==hooks),version,transfer:'blocks',blockDir,describe}
+    : {root,framework:kind,entry,files,version,blockDir,describe});
+  const key = loadKey(root,config,keyFile);
   const raw = wire.encode(doc.id,version,payload,key);
   const record = verified(raw,config,blockDir);
   fs.writeFileSync(path.join(folder,RELEASE),raw,{flag:'wx'});
@@ -209,13 +215,14 @@ async function pair(feed,build) {
 }
 
 async function release(root,tag,output,key) {
+  const selected=tools.select(root);
   const feed = directory(path.resolve(output));
   const unlock = await claim(feed);
   let tmp;
   try {
     tmp = fs.mkdtempSync(path.join(feed,'.build-'));
     const mode=plan(root);
-    const build = mode.prepare(root,tag,tmp,key);
+    const build = mode.prepare(root,tag,tmp,key,false,selected);
     await recoverPair(feed,build.config);
     const {status,list}=decisions(mode,build,name=>{
       const file=path.join(feed,name);
@@ -236,7 +243,7 @@ async function release(root,tag,output,key) {
         await replacePointer(path.join(feed,item.name),item.raw);
       }
     }
-    return {status,tag:build.record.tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash};
+    return tools.result(selected,{status,tag:build.record.tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash});
   } finally {
     try { if (tmp) fs.rmSync(tmp,{recursive:true,force:true,maxRetries:4}); }
     finally { await unlock(); }
@@ -245,9 +252,10 @@ async function release(root,tag,output,key) {
 
 function bundle(root,tag,output,key) {
   const dest = fresh(output);
+  const selected=tools.select(root);
   const tmp = fs.mkdtempSync(path.join(path.dirname(dest),'.auto-'));
   try {
-    const build = plan(root).prepare(root,tag,tmp,key,true);
+    const build = plan(root).prepare(root,tag,tmp,key,true,selected);
     const grouped=Boolean(build.record.image);
     if(grouped) fs.writeFileSync(path.join(tmp,'component-base.qsu'),build.raw,{flag:'wx',flush:true});
     else {
@@ -259,13 +267,13 @@ function bundle(root,tag,output,key) {
     install.checked(build.config,build.config.sdk);
     if(build.config.checkInterval!==undefined) duration(build.config.checkInterval);
     must(build.config.checksUI===undefined || typeof build.config.checksUI==='boolean','checksUI 需要布尔值。');
-    install.copy(tmp);
-    if(grouped) {
-      install.copyComponents(tmp);
-      require('./components/slots.cjs').seedMachine(tmp,build.record);
+    if(!tools.install(selected,tmp,build.config,grouped)) {
+      install.copy(tmp);
+      if(grouped) install.copyComponents(tmp);
     }
+    if(grouped) require('./components/slots.cjs').seedMachine(tmp,build.record);
     fs.renameSync(tmp,dest);
-    return {tag:build.record.tag,output:dest,entry:'start.cjs',sha256:build.record.hash};
+    return tools.result(selected,{tag:build.record.tag,output:dest,entry:'start.cjs',sha256:build.record.hash});
   } finally {fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5});}
 }
 module.exports = {setup,prepare,next,plan,decisions,bundle,release,loadKey,defaultKey};

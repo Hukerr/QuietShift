@@ -25,11 +25,11 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Check signed update mechanisms
-        run: node --test auto/tests/auto.test.cjs auto/tests/sdk.test.cjs auto/tests/diagnostics.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
-      - name: Verify release attachment against the tagged sources and promote it
+        run: node --test auto/tests/auto.test.cjs auto/tests/sdk.test.cjs auto/tests/diagnostics.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs auto/tests/tools.test.cjs
+      - name: Verify both signed attachments against the tag and promote together
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          gh release download "$TAG" --pattern auto-v1.qsu --dir "$RUNNER_TEMP"
-          node auto/maintainer/deliver.cjs github "$RUNNER_TEMP/auto-v1.qsu"
+          gh release download "$TAG" --pattern auto-v1.qsu --pattern tools-v1.qsu --dir "$RUNNER_TEMP"
+          node auto/maintainer/deliver.cjs github "$RUNNER_TEMP/auto-v1.qsu" "$RUNNER_TEMP/tools-v1.qsu"

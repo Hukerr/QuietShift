@@ -63,12 +63,15 @@ node quietshift-auto init --kind tauri --entry app.exe
 
 想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。SDK 自更新默认关闭。启用后，标准启动器在启动时检查 SDK，随后默认每小时查一次。仅开发者可用 `--sdk-interval 30m` 等参数调整，不需要接入界面。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
 
+使用 1.2.0 开发工具时，还可以单独加 `--tools compatible`。之后使用原构建命令即可自动取用签名工具。原生项目请接入[编译前步骤](build-updates.md)。1.1.0 正式版没有此参数。
+
 检查终端返回的 `id`、`target` 和 `url` 是否正确。Python 和 Tauri 按初始化机器的平台和架构确定目标。工具会创建以下内容。
 
 | 位置 | 你要做什么 |
 | --- | --- |
 | `quietshift.project.json` | 核对入口和 `files`。明确列出要公开分发的业务资源，新增文件时同步改清单 |
 | `quietshift.auto.json` | 核对应用 ID、仓库、更新地址和公钥。安装后的客户端会信任这套配置 |
+| `quietshift.tools.json` | 指定 `--tools` 时生成。随项目提交，只供构建机使用 |
 | `.github/workflows/quietshift.yml` | 查看构建机和签发步骤。编译项目必须在签发前生成清单里的文件 |
 | `quietshift-hooks.source.js` | Electron 生成此文件。按业务定制草稿、忙碌状态和健康检查 |
 | 输出中的 `keyFile` | **私钥在仓库外，勿提交、勿打进安装包。** 加密备份并限制读取权限 |

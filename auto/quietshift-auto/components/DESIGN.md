@@ -2,7 +2,9 @@
 
 固定入口只负责验签、恢复和选择版本。应用日常使用的 launcher、supervisor、bootstrap、应用、SDK 适配层与运行时可以一起换代。真正决定初始信任的最小入口、机器安装授权程序和系统注册仍由安装器交付。不要尝试从下载缓存覆盖运行中的入口。
 
-[完整原生接入与 WinDeck 迁移](https://github.com/Hukerr/QuietShift/blob/main/auto/native/components.md) · [本机验证](https://github.com/Hukerr/QuietShift/blob/main/auto/VALIDATION.md)
+[完整原生接入与 WinDeck 迁移](https://github.com/Hukerr/QuietShift/blob/v1.2.0/auto/native/components.md) · [本机验证](https://github.com/Hukerr/QuietShift/blob/v1.2.0/auto/VALIDATION.md)
+
+1.2.0 起，原生组件可以使用已确认的签名 SDK 复核清单、计算去重块和执行下载。每次事务锁定所选引擎。安装端独立验签并比较身份、摘要、目标和变更内容。两端冲突时停止，SDK 无法授予系统权限。新入口需要随应用先交付一次。
 
 ## 最小示例
 
@@ -37,6 +39,6 @@ node quietshift-auto release v1.0.0 ../feed
 4. 旧版本和机器目录保留。任何外部切换前持久记录试用状态。使用真实的宿主交接、健康检查和项目的独占资源协调接口。确认成功后一次替换活动记录。失败恢复同一套旧组件。未完成试用在下次启动先撤销，已拒绝的授权只能由显式操作重试。
 5. 所有打开文件、启动助手和调用服务的请求都绑定到一个已核验的版本。正在执行的工作沿用原版本。服务的系统注册、跨用户停机和数据迁移需要安装方提供可恢复操作。不能满足条件时停止切换。
 
-便携项目可在配置顶层指定 `"portable":{"legacy":true,"sameImage":["worker"]}`。同映像角色仍有独立的路径、权限和依赖，不能从用户缓存直接提权。发布端用一次 Git 快进提交写入两份指针。客户端同时验两份签名，缓存错版时推迟。Go 监督器可以使用 `Portable` 将普通 EXE 和受保护目录纳入同一试用记录，在启动前与提交前核对实测回执。见 [Go 与便携迁移](https://github.com/Hukerr/QuietShift/blob/main/auto/native/portable.md)。
+便携项目可在配置顶层指定 `"portable":{"legacy":true,"sameImage":["worker"]}`。同映像角色仍有独立的路径、权限和依赖，不能从用户缓存直接提权。发布端用一次 Git 快进提交写入两份指针。客户端同时验两份签名，缓存错版时推迟。Go 监督器可以使用 `Portable` 将普通 EXE 和受保护目录纳入同一试用记录，在启动前与提交前核对实测回执。见 [Go 与便携迁移](https://github.com/Hukerr/QuietShift/blob/v1.2.0/auto/native/portable.md)。
 
 旧启动器只能识别单宿主时，先走一次旧通道交付迁移版本。是否还需要一次可信安装取决于旧入口能否委派新入口、启动时的校验规则和安装权限。WinDeck v0.2.10 的旧父进程不支持此委派。仅更新子进程无法改变原快捷方式和提权路径。

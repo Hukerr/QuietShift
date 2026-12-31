@@ -1,29 +1,32 @@
 'use strict';
-// Pass the two *verified* released tool directories. Use disposable, isolated application state.
+// Pass verified RC6 and 1.0.0 kits, optionally more historical kits. Use disposable, isolated state.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {spawnSync}=require('node:child_process');
 const a=require('node:assert/strict');
 const root=path.resolve(__dirname,'../quietshift-auto');
-const [rc6,v1]=process.argv.slice(2).map(x=>fs.realpathSync.native(x));
+const [rc6,v1,...other]=process.argv.slice(2).map(x=>fs.realpathSync.native(x));
 const {sha}=require(root+'/common.cjs');
 const dir=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'qs-compat-'));
 async function run(){
   a.equal(require(rc6+'/package.json').version,'1.0.0-rc.6');
   a.equal(require(v1+'/package.json').version,'1.0.0');
   const stable=require('../maintainer/runtime-files.json');
-  a.equal(stable.length,49);
   const {BUNDLED}=require(root+'/bootstrap/format.cjs');
-  a.equal(BUNDLED,'1.1.0');
-  const legacy=require(v1+'/bootstrap/format.cjs');
-  for(const setting of ['off','patch','compatible','1.0.0','1.1.0'])
-    a.equal(legacy.policy(setting).accepts(BUNDLED),['compatible',BUNDLED].includes(setting),setting);
-  for(const name of [...stable,'start.cjs','bootstrap/trust.json']){
-    const current=fs.readFileSync(path.join(root,name));
-    const previous=fs.readFileSync(path.join(v1,name));
-    if(name==='package.json'){
-      a.deepEqual(JSON.parse(current),{...JSON.parse(previous),version:BUNDLED});
-    }else a.deepEqual(current,previous,name);
+  const {publicKey,privateKey}=require('node:crypto').generateKeyPairSync('ed25519');
+  const {sign}=require('../maintainer/pack.cjs');
+  const candidate=sign(root,privateKey);
+  const kits=[rc6,v1,...other];
+  for(const kit of kits) {
+    const old=require(kit+'/bootstrap/format.cjs');
+    const archive=old.unpack(candidate,{key:publicKey});
+    a.equal(archive.version,BUNDLED);
+    a.equal(archive.files.size,stable.length);
+    for(const name of stable) a(archive.files.get(name).equals(fs.readFileSync(path.join(root,name))),name);
+    for(const setting of ['off','patch','compatible',old.BUNDLED,BUNDLED])
+      a.equal(old.policy(setting).accepts(BUNDLED),['compatible',BUNDLED].includes(setting),setting);
+    a.deepEqual(fs.readFileSync(path.join(kit,'bootstrap/trust.json')),fs.readFileSync(path.join(root,'bootstrap/trust.json')));
   }
+  a.deepEqual(fs.readFileSync(path.join(v1,'start.cjs')),fs.readFileSync(path.join(root,'start.cjs')));
   const src=path.join(dir,'src'),feed=path.join(dir,'feed'),key=path.join(dir,'local.pem');
   const old=path.join(dir,'old');
   fs.mkdirSync(src);
@@ -43,10 +46,28 @@ async function run(){
   fs.writeFileSync(path.join(src,entry),contents);
   await require(root).release(src,'v1.5.2',feed,key);
   const single=read('latest.qsu'),group=read('components.qsu');
-  for(const kit of [rc6,v1]){
+  for(const kit of kits){
     const offer=await require(kit+'/native.cjs').inspect(src,'v1.5.1',single);
     a.equal(offer.status,'available');a.equal(offer.sha256,sha(contents));a.equal(offer.resources,1);
     require(kit+'/common.cjs').verified(single,config,path.join(feed,'blocks'));
+    const prior=require(kit+'/package.json').version;
+    const install=path.join(dir,'bridge-'+prior),home=path.join(dir,'home-'+prior);
+    const source=path.join(dir,'test.qsu');
+    fs.writeFileSync(source,candidate);
+    require(kit+'/bootstrap/install.cjs').bridge(src,install,'compatible');
+    fs.writeFileSync(path.join(install,'bootstrap/trust.json'),JSON.stringify({format:'quietshift/sdk-trust/1',
+      source,publicKey:publicKey.export({type:'spki',format:'pem'})}));
+    const loader=require(install+'/bootstrap/loader.cjs');
+    const run=()=>loader.inspect(install,'v1.5.1',{home,manifest:single});
+    a.equal(offer.distinctBytes,undefined);
+    const upgraded=await run();
+    a.equal(upgraded.sdk,BUNDLED);
+    a.equal(upgraded.distinctBytes,contents.length);
+    a.equal(upgraded.sha256,offer.sha256);
+    fs.unlinkSync(source);
+    a.deepEqual(await run(),upgraded);
+    a.equal(require(install+'/package.json').version,prior);
+    console.log('PASS installed',prior,'->',upgraded.sdk,'offline, same app, distinctBytes',upgraded.distinctBytes);
   }
   const manifest=require(v1+'/components/manifest.cjs').decode(group,config);
   a.equal(manifest.tag,'v1.5.2');
@@ -62,6 +83,6 @@ async function run(){
   fs.appendFileSync(path.join(old,'components/manifest.cjs'),'/* changed */');
   const corrupt=inspect();
   a.equal(corrupt.status,1);a(JSON.parse(corrupt.stdout).errors.includes('COMPONENTS'));
-  console.log('PASS RC6 + stable old readers, v1.0.0 bridge, patch isolation, unchanged runtime except version',stable.length);
+  console.log('PASS old readers, v1.0.0 bridge, patch isolation, signed runtime files',stable.length);
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>fs.rmSync(dir,{recursive:true,force:true,maxRetries:3}));

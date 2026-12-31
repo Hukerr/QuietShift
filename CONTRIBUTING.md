@@ -7,7 +7,7 @@
 在仓库根目录使用 Git 和 Node.js 24.5+ 执行。以下命令使用源码和临时目录，不依赖已有的 `dist/` 或 npm 安装。
 
 ```sh
-node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs auto/tests/tools.test.cjs
 node --test tests/node.test.cjs
 node examples/stream.mjs
 ```
@@ -34,9 +34,10 @@ Windows 的 `python -B -X utf8 auto/tests/prompt.py` 在独立桌面测试真实
 python -B -X utf8 auto/tests/conformance.py --go-only
 python -B -X utf8 auto/tests/conformance.py
 python -B -X utf8 auto/tests/portable-native.py
+python -B -X utf8 auto/tests/native.py
 ```
 
-Windows 可选设置 `QS_TEST_ACL=1` 追加只读系统检查，需要 Go 1.24+ 和本地已有的 `golang.org/x/sys@v0.36.0`。测试不会安装服务或请求 UAC。CI 运行第一和第三条基础检查，不使用生产签名密钥。
+Windows 可选设置 `QS_TEST_ACL=1` 追加只读系统检查，需要 Go 1.24+ 和本地已有的 `golang.org/x/sys@v0.36.0`。测试不会安装服务或请求 UAC。CI 运行第一和第三条基础检查，不使用生产签名密钥。第四条验证两种语言使用自动取得的签名适配代码编译并运行，需要本机 Go 和 Cargo 离线缓存。修改原生源码时同步更新 `auto/quietshift-auto/tools/files.json` 的文件名与 SHA-256。`python -B -X utf8 auto/tests/sdk_audit.py` 会独立核对运行时、工具和离线基线。
 
 ## 找到对应代码
 

@@ -16,7 +16,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -30,13 +30,15 @@ DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'
 KIT_FILES = ('.gitattributes AGENTS.md README.md LICENSE package.json doctor.cjs index.cjs common.cjs publish.cjs github.cjs '
              'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs host-check.cjs adapter-check.cjs')
 BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs clock.cjs sdk-clock.cjs controls.cjs policy.cjs trust.json'.split()
-COMPONENTS = ('DESIGN.md bridge.cjs build.cjs desktop.cjs https.cjs index.cjs installer.ps1 machine.cjs manifest.cjs '
+TOOLS = 'execute.cjs files.json format.cjs index.cjs probe.cjs resolve.cjs worker.cjs'.split()
+RUNTIME_AUTO = 'catalog.cjs components.cjs transport.cjs'.split()
+COMPONENTS = ('DESIGN.md review.cjs bridge.cjs build.cjs desktop.cjs https.cjs index.cjs installer.ps1 machine.cjs manifest.cjs '
               'slots.cjs windows.cjs gate/main.go gate/elevate_linux.go gate/elevate_windows.go').split()
 SOURCES = {
     '': 'AGENTS.md LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
     '.github/workflows/': 'checks.yml sdk-channel.yml',
-    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md doctor.md',
-    'auto/maintainer/': 'README.md key.cjs runtime-files.json pack.cjs deliver.cjs',
+    'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md doctor.md build-updates.md',
+    'auto/maintainer/': 'README.md CHANNELS.md key.cjs runtime-files.json pack.cjs deliver.cjs',
     'auto/native/': ('README.md components.md portable.md components.rs admin.rs migration.rs quietshift.rs verification.rs '
                      'quietshift.go quietshift_windows.go components.go crosscheck.go transfer.go transaction.go '
                      'files_unix.go files_windows.go machine.go slots.go acl/acl_windows.go acl/process_windows.go '
@@ -49,7 +51,7 @@ SOURCES = {
     'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
     'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
     'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json clock.json sdk-clock.json components.json',
-    'auto/tests/': ('auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
+    'auto/tests/': ('auto.test.cjs tools.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
                     'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py clock.test.cjs '
                     'sdk-clock.test.cjs doctor.test.cjs components.test.cjs component-windows.cjs components-native.py '
                     'components_audit.py gate_test.go windeck.py airpane.py vectors.cjs conformance.py compatibility.cjs '
@@ -74,6 +76,10 @@ def toolkit():
     result = {name: read(KIT/name) for name in KIT_FILES.split()}
     need(json.loads(result['package.json'])['version'] == VERSION, 'SDK version')
     need(read(ROOT/'LICENSE') == result['LICENSE'], 'License')
+    for name in TOOLS:
+        result['tools/'+name] = read(KIT/'tools'/name)
+    for name in RUNTIME_AUTO:
+        result['sdk/auto/'+name] = read(KIT/'sdk/auto'/name)
     for name in BOOTSTRAP:
         result['bootstrap/'+name] = read(KIT/'bootstrap'/name)
     for name in COMPONENTS:
@@ -85,6 +91,18 @@ def toolkit():
         need(value == result['sdk/'+name], name)
     exact(KIT, result)
     return result
+
+
+def standalone(kit):
+    # Only the standalone ZIP needs its own offline copies. The source tree
+    # already has auto/native and must keep a single source of truth.
+    rules = json.loads(kit['tools/files.json'])
+    files = {name for name in SOURCES['auto/native/'].split()
+             if name.endswith(('.go', '.rs')) and not name.startswith('examples/')}
+    need(sorted(files) == rules['native'], 'Adapter inventory')
+    adapters = {name: read(HERE/'native'/name) for name in files}
+    need({n: sha(raw) for n, raw in adapters.items()} == rules['nativeSha256'], 'Adapter hashes')
+    return {**kit, **{'native/'+n: raw for n, raw in adapters.items()}}
 
 
 def sources(kit):
@@ -240,6 +258,8 @@ def prior(app):
     if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
         return 5
     version = json.loads(read(app/'editor/package.json')).get('version')
+    if version == '1.1.0':
+        return 'portable'
     if version == '1.0.0':
         return {
             'ccc1f7fbc04447d617c73aacaecabbfa879d788799ab1c51f48035d6b01e53d9': 'stable',
@@ -253,10 +273,14 @@ def prior(app):
 
 def verify_prior(out, app, number):
     # Identify installers only by exact archived bytes, never just a version flag.
-    label = {'stable': '1.0.0', 'native': '1.0.0+native.1'}.get(number, f'1.0.0-rc.{number}')
+    label = {'portable': '1.1.0', 'stable': '1.0.0', 'native': '1.0.0+native.1'}.get(number, f'1.0.0-rc.{number}')
     stem = 'quietshift-auto-'+label
     # Pin prior kits independently of the current installation code.
     hashes = {
+        'kit': '2a8bb5012bf3281a57a90e180b4206ddc3d63db428bf302346eeb7a5f3bf4fa2',
+        'source': '2e62802e0faf60dae9e9cd6012d55cc5b8fadd2cd2796ce9113003b33437c650',
+        'win-x64': '2231bc8df830b00b1f217453748a90b8dc6fc4308ea15b671ea8a0fa6896a1e4',
+    } if number == 'portable' else {
         'kit': '87b4b1ba2f63aebbadee38207c95a17e6a1d4e5186c2570e541f467f2cf24ee4',
         'source': 'f83cb738c6ce69b92349d7b6029c825ee0bb5a4dff306e60a3c1a40e85172ee4',
         'win-x64': '3eea687a6a017f0bffac43c2a213cf45b7eb87c3d92d617f1981646cc6194835',
@@ -316,7 +340,7 @@ def release(out, app, create):
     kit = toolkit()
     source = sources(kit)
     demo = portable(app, kit)
-    release_files = [('kit', KIT.name, kit), ('source', 'QuietShift', source),
+    release_files = [('kit', KIT.name, standalone(kit)), ('source', 'QuietShift', source),
                      ('win-x64', APP, demo)]
     with TemporaryDirectory(prefix='qs-release-', dir=out) as tmp:
         check = Path(tmp) if create else out

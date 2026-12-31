@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 AUTO = Path(__file__).resolve().parents[1]
 KIT = AUTO / 'quietshift-auto'
-BACKGROUND_BASELINES = ('1.0.0-rc.6', '1.0.0-rc.7', '1.0.0', '1.1.0')
+BACKGROUND_BASELINES = ('1.0.0-rc.6', '1.0.0-rc.7', '1.0.0', '1.1.0', '1.2.0')
 
 
 def trial_sdks(baseline):
@@ -214,7 +214,35 @@ def background_trace(file):
     print('PASS background SDK requests, isolation, fallback and', len(mutations), 'mutations')
 
 
-def runtime(file):
+def inventory(builder):
+    allowed = {'package.json', 'LICENSE', 'common.cjs', 'native.cjs', 'runtime.cjs'}
+    for sub in ['sdk', 'diagnostics']:
+        allowed.update(p.relative_to(KIT).as_posix() for p in (KIT/sub).rglob('*') if p.is_file())
+    need(sorted(allowed) == json.loads((AUTO/'maintainer/runtime-files.json').read_bytes()), 'runtime list')
+    result = {name: KIT/name for name in allowed}
+    if builder:
+        result.update({'start.cjs': KIT/'start.cjs', 'tools/worker.cjs': KIT/'tools/worker.cjs',
+                       'components/installer.ps1': KIT/'components/installer.ps1'})
+        for sub in ['components', 'bootstrap']:
+            for path in (KIT/sub).glob('*.cjs'):
+                if path.name != 'build.cjs':
+                    result[path.relative_to(KIT).as_posix()] = path
+        adapters = {p.relative_to(AUTO/'native').as_posix(): p
+                    for folder in [AUTO/'native', AUTO/'native/acl'] for p in folder.iterdir()
+                    if p.suffix in ('.go', '.rs')}
+        policy = json.loads((KIT/'tools/files.json').read_bytes())
+        need(sorted(adapters) == policy['native'] and
+             {name: hashlib.sha256(p.read_bytes()).hexdigest() for name, p in adapters.items()}
+             == policy['nativeSha256'], 'native baseline')
+        result.update({'native/'+name: p for name, p in adapters.items()})
+        expected = allowed | set(policy['bridge']+policy['components']) | {
+            'tools/worker.cjs', *('native/'+n for n in policy['native'])}
+        need(set(result) == expected, 'tools list')
+    need(len(result) <= 160, 'file count')
+    return result
+
+
+def runtime(file, builder=False):
     trust = json.loads((KIT/'bootstrap/trust.json').read_bytes())
     key = load_pem_public_key(trust['publicKey'].encode())
     need(isinstance(key, Ed25519PublicKey), 'signing algorithm')
@@ -227,28 +255,32 @@ def runtime(file):
     numbers = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?', meta['version'])
     major, minor, patch, rc = map(int, numbers.groups('1000'))
     number = major*10**11 + minor*10**7 + patch*1000 + rc
-    need((magic, component, serial) == (b'quietshift/1', b'org.quietshift.auto.v1', str(number).encode()), 'header')
+    identity = b'org.quietshift.tools.v1' if builder else b'org.quietshift.auto.v1'
+    need((magic, component, serial) == (b'quietshift/1', identity, str(number).encode()), 'header')
     entries = doc.pop('files')
-    need(doc == dict(format='quietshift/auto-runtime/1', api=1, version=meta['version'], node='24.5.0'), 'metadata')
-    allowed = {'package.json', 'LICENSE', 'common.cjs', 'native.cjs', 'runtime.cjs'}
-    for sub in ['sdk', 'diagnostics']:
-        allowed.update(p.relative_to(KIT).as_posix() for p in (KIT/sub).rglob('*') if p.is_file())
-    need([name for name, _ in entries] == sorted(allowed), 'exact runtime files')
+    fmt = 'quietshift/auto-tools/1' if builder else 'quietshift/auto-runtime/1'
+    need(doc == dict(format=fmt, api=1, version=meta['version'], node='24.5.0'), 'metadata')
+    allowed = inventory(builder)
+    need([name for name, _ in entries] == sorted(allowed), 'exact signed files')
     for name, text in entries:
         data = base64.b64decode(text, validate=True)
-        need(data == (KIT/name).read_bytes() and not re.search(rb'-----BEGIN (?:[A-Za-z0-9_-]+ )*PRIVATE KEY-----', data), name)
-    print('PASS official SDK', meta['version'], len(entries), 'runtime files', hashlib.sha256(raw).hexdigest())
+        need(data == allowed[name].read_bytes() and not re.search(rb'-----BEGIN (?:[A-Za-z0-9_-]+ )*PRIVATE KEY-----', data), name)
+    print('PASS', fmt, meta['version'], len(entries), 'signed files', hashlib.sha256(raw).hexdigest())
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--receipt', type=Path, default=AUTO/'evidence/sdk.json')
     parser.add_argument('--signed', type=Path)
+    parser.add_argument('--tools', type=Path)
     parser.add_argument('--clock', type=Path, default=AUTO/'evidence/clock.json')
     parser.add_argument('--background', type=Path, default=AUTO/'evidence/sdk-clock.json')
     args = parser.parse_args()
     trace(args.receipt)
     clock_trace(args.clock)
     background_trace(args.background)
+    print('PASS source lists', len(inventory(False)), 'runtime,', len(inventory(True)), 'tools')
     if args.signed:
         runtime(args.signed)
+    if args.tools:
+        runtime(args.tools, builder=True)

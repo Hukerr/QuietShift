@@ -6,6 +6,7 @@
 
 | 任务 | 入口 |
 | --- | --- |
+| 希望 CI、打包和原生编译自动使用兼容的 QuietShift 改进 | [构建策略和编译前步骤](docs/build-updates.md) |
 | 应用已有 `quietshift.auto.json`，需要检查或修改 | [只读核对与命令表](auto/quietshift-auto/AGENTS.md) |
 | 希望 QuietShift 自己更新，普通用户看不到 SDK 间隔 | [SDK 策略与后台检查](docs/sdk-updates.md) |
 | 启动器、管理员助手、服务或 DLL 落后，正在迁移单文件用户 | [原生多组件、权限与 WinDeck 迁移](auto/native/components.md) |

@@ -114,7 +114,9 @@ async function run() {
       const capture=async()=>(await app.job({})).result;
       await until(async()=>(await capture()).state.text.endsWith('版本一起切换。'));
       const saved=(await capture()).state;
-      await until(()=>app.sdk.status().pending===next);
+      await until(()=>app.sdk.status().active===next);
+      a.equal(app.sdk.status().host,BUNDLED);
+      a.equal(app.status().pid,before.pid);
       const transferred=blocks;
       resumed=0;
       if(!crash) {
@@ -150,6 +152,8 @@ async function run() {
       a.equal(candidate.components.trial.launch,'launcher');
       a.equal(trial.image,'launcher.exe');
       a.equal(resumed,crash?0:split);
+      a.equal(candidate.components.last.sdk,next);
+      a.equal(candidate.components.last.resources.missingBytes,7326210);
       a.equal(candidate.components.last.resumedBytes,resumed);
       a.equal(candidate.components.last.downloadedBytes+resumed,blocks-transferred);
       a.equal(blocks-transferred,7326210);

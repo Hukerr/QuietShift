@@ -4,7 +4,7 @@
 
 QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Electron、Tauri 2 和 Python/Tk**。默认走 GitHub Releases，也能连接你自己的 HTTPS 更新源。无需注册服务或部署管理后台。
 
-[**1.1.0 正式版**](https://github.com/Hukerr/QuietShift/releases/tag/v1.1.0) · [开发者工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-kit.zip) · [Windows x64 演示](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-win-x64.zip) · [源码及原生示例](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-source.zip)
+[**1.2.0 正式版**](https://github.com/Hukerr/QuietShift/releases/tag/v1.2.0) · [开发者工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.2.0/quietshift-auto-1.2.0-kit.zip) · [Windows x64 演示](https://github.com/Hukerr/QuietShift/releases/download/v1.2.0/quietshift-auto-1.2.0-win-x64.zip) · [源码及原生示例](https://github.com/Hukerr/QuietShift/releases/download/v1.2.0/quietshift-auto-1.2.0-source.zip)
 
 [本机试跑](#本机试跑) · [接入自己的软件](docs/getting-started.md) · [按框架看示例](docs/frameworks.md) · [发版和排错](docs/releasing.md) · [WinDeck 实例](https://github.com/Hukerr/windeck/blob/85e56cedf000815f29e476ee55e64a627bbe183a/docs/quietshift.md)
 
@@ -20,13 +20,20 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 已有 Go / WebView2 监督器可以单独引入离线验签，也可复用下载、备份、试用、回退和进程中断恢复。系统服务仍需项目的受信管理端配合。用 [Doctor](docs/doctor.md) 分开检查项目配置、宿主调度、签名清单和运行回执，保留用户选择的应用周期。
 
-## 让 AI 维护已接入的项目
+## 一次接入，后续自动获取兼容更新
 
-把下面这段话交给应用项目里的编程助手。它会先定位现有配置和真正负责定时检查的代码，再核对安装包。
+**1.2.0 增加了独立的构建工具更新通道。** 已有项目先合并新版开发者工具包，跳过 `init`。在应用根目录分别授权需要的功能，已启用的策略可以保留。
 
-> 阅读 https://github.com/Hukerr/QuietShift/blob/main/auto/quietshift-auto/AGENTS.md ，先核对本项目现有 QuietShift 接入、可信版本和安装方式。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。若一个 EXE 承担多个角色，先检查现有双清单签发和可信授权路径，比较官方 portable 方案与现有实现，勿重复造轮子或降低校验。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
+```sh
+node quietshift-auto sdk compatible
+node quietshift-auto tools compatible
+```
 
-[AI 维护手册](auto/quietshift-auto/AGENTS.md) 随工具包分发。以后在应用根运行 `node quietshift-auto doctor` 可只读查看项目配置。已有 Rust 或 Go 更新器还需同步修改并重新编译宿主。[原生迁移步骤](auto/native/README.md)
+- 客户端按独立计划检查 SDK。应用长期不发版也能得到兼容运行时。
+- 构建机在下次正常打包或发布时使用签名的分块程序。原生项目把 `tools prepare` 接入编译步骤后，Go 或 Rust 适配代码会随日常构建更新。
+- 固定入口首次交付、应用自己的代码和操作系统授权仍由应用方负责。旧项目保留原密钥与配置，跳过 `init`。
+
+[一次配置与离线使用](docs/build-updates.md) · [接入助手手册](auto/quietshift-auto/AGENTS.md) · [原生迁移步骤](auto/native/README.md)
 
 ## 本机试跑
 
@@ -35,7 +42,7 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 **从源码试跑**。准备 Git、Node.js 24.5+、带 Tk 的 Python 3.11+ 和可用的图形桌面。
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/Hukerr/QuietShift.git
+git clone --branch v1.2.0 --depth 1 https://github.com/Hukerr/QuietShift.git
 cd QuietShift
 node examples/quickstart/run.cjs
 ```
@@ -76,11 +83,7 @@ node examples/quickstart/run.cjs
 
 ## 应用不发版时，QuietShift 也能更新吗
 
-**可以，默认关闭，由开发者开启。** 从 RC4 到 1.0.0 的标准引导器启用 `compatible` 后，可以独立接收签名的 1.1.0 运行时。内置 1.0.x 且选择 `patch` 的应用会留在 1.0 系列。应用版本保持不变。
-
-**要使用这次新增的双清单和 Doctor**，请更新开发机与 CI 的[工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-kit.zip)。Go 和 Rust 接口在[源码包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-source.zip)的 `auto/native/`，需要编译进应用。
-
-尚未开启的项目可在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。固定启动器、开发工具和需要系统授权的组件仍由应用方交付。
+**可以。** RC4 起已启用 `compatible` 的标准引导器会独立接收签名的兼容运行时。应用版本保持不变。旧入口可以继续使用已经接入的功能，新增的组件复核与传输接口需要先交付能调用它们的入口。尚未开启的项目可用原密钥重打并分发一次安装包。
 
 从 RC6 起，标准启动器启用该功能后，QuietShift 在应用启动时检查一次自己的 SDK，之后默认每小时检查，检测到恢复联网时补查。只有开发者通过 `sdkInterval` 配置频率。应用设置页不展示这个选项，用户关闭应用更新检查也不影响它。
 
@@ -102,7 +105,7 @@ node examples/quickstart/run.cjs
 
 ## 项目状态与入口
 
-当前正式版为 **QuietShift Auto 1.1.0**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前正式版为 **QuietShift Auto 1.2.0**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

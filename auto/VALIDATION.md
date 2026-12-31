@@ -1,5 +1,22 @@
 # QuietShift Auto 验证记录
 
+## 1.2.0 · 应用保持不变与构建自动更新
+
+发布前测试使用临时 Ed25519 密钥、本地 Git 仓库、回环 HTTPS 源和 Windows 私有桌面。1.2.1 至 1.2.5 均为模拟后续版本。测试未修改应用项目、向真实用户安装程序或请求 UAC。
+
+| 核验对象 | 观察到的结果 |
+| --- | --- |
+| [历史入口](tests/compatibility.cjs) | 用 RC4、RC6、1.0.0、1.1.0 原工具生成桥，在测试信任下实际调用旧 loader 接入 1.2.0。应用版本和内置版本不变。新检查返回 `distinctBytes=21`。停源后得到相同结果 |
+| [冻结项目](tests/tools.test.cjs) | 固定应用源码和 CLI，发布前后逐文件比对。测试工具将同一份 512 KiB 输入的单块改为四个 128 KiB 块，双清单均验签，整文件摘要不变。用真实临时 Git 远端从单包升级至双包 |
+| 构建与安全 | Windows Node 24.22.3 通过 90 项，Ubuntu 24.04 Node 24.5.0 通过 89 项，跳过仅 Windows 的 Authenticode 检查。覆盖签名串用、精确锁定、并发、离线、同版冲突、探测失败、源文件摘要复核、Git 交付及 Electron 与 Python 初始化 |
+| 模板和运行时试用 | 签名正常但入口函数缺失、运行时缺组件引擎、缺桌面函数、自检不回报、客户端依赖构建专用模块时拒绝候选。确认继续使用上版并可恢复到下一份健康版本 |
+| 构建下载 | 另用回环 HTTPS 和临时证书直连构建解析器。依次验证 200、带 ETag 的 304、503、损坏内容和新签名版本，关闭本地服务器后 CLI 构建仍采用已确认的 1.2.2 |
+| [原生构建](tests/native.py) | 通过 `tools prepare` 导出带编译标记的测试版 1.2.1 源码和桥，移除更新源后继续构建 Rust。实际编译并运行 Go、Rust，客户端独立升级到 1.2.2。另通过 25 项跨语言向量和 11 项便携测试 |
+| [双时钟](tests/pipeline.py) | 私有桌面中应用检查关闭时，SDK 继续更新。验证同一个窗口和草稿、断线恢复、条件请求、错误签名和试运行。测试版 1.2.5 冷启动失败后离线恢复到 1.2.4 |
+| [组件桌面](tests/component-windows.cjs) | 正在运行的组件桌面使用新版 SDK，验证健康回退与成功接管。下载新增的 7,326,210 字节，覆盖断点恢复。用独立脚本复核实测记录和 44 种篡改 |
+
+按[贡献指南](../CONTRIBUTING.md)执行全套 Node 与原生测试。准备好四份经过校验的旧工具包后，依次将解压的工具目录作为参数传给 `node auto/tests/compatibility.cjs`，顺序是 RC6、1.0.0、RC4、1.1.0。`python -B -X utf8 auto/tests/sdk_audit.py` 独立核对 52 份运行时和 91 份构建文件。正式签发时再添加 [`--signed` 和 `--tools`](maintainer/README.md)。生产 GitHub 触发、各应用的业务交接与安装授权需另行验收。
+
 ## 1.1.0 · 便携版和受保护组件
 
 正式 SDK 保留 API 1。使用已校验的 1.0.0 工具包比对 49 个运行时文件，除 `package.json` 中的版本号外，其余字节一致。固定启动脚本和 SDK 信任配置保持原样。旧版引导器的 `compatible` 和精确指定 1.1.0 都接受本版，`off`、`patch` 和精确锁定 1.0.0 均不接收。用 1.1.0 的 Doctor 核对旧桥时，保留 `LEGACY_VERIFIER` 提示，并报告 `TOOL_VERSION`，避免将旧桥当成同版产物。
@@ -195,7 +212,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-`archive` 输出使用 `1.1.0` 文件名。用同批次 Windows 解压目录验证或重建。原始 1.0.0 和本地 1.0.0+native.1 ZIP 使用固定摘要独立验证。解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建本版交付物。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
+`archive` 输出使用 `1.2.0` 文件名。用同批次 Windows 解压目录验证或重建。原始 1.1.0、1.0.0 和本地 1.0.0+native.1 ZIP 使用固定摘要独立验证。解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建本版交付物。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

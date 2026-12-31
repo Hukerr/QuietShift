@@ -17,8 +17,8 @@ async function bridge(root,argv) {
       parts.push(chunk);
     }
     const record=require('./manifest.cjs').decode(Buffer.concat(parts,n),config);
-    return reply({format:'quietshift/component-check/1',id:config.id,version:record.version,
-      digest:record.hash,entry:record.image.entry,catalog:record.system?.digest??''});
+    return require('../bootstrap/loader.cjs').withComponents(root,{},async api=>
+      reply(await require('./review.cjs').review(api,config,record)));
   }
   must(argv.length<=1,'用法 start.cjs components [旧版标签]');
   const manager=await openComponents(root,{legacyTag:argv[0]});

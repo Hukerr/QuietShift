@@ -18,6 +18,8 @@
 
 **已经用 CI 创建 Release？** GitHub 默认 `GITHUB_TOKEN` 创建的事件通常不会触发另一个工作流。可在现有发布任务中直接执行下文的 `release` 签发命令并部署到 HTTPS，或按 [GitHub 事件规则](https://docs.github.com/actions/using-workflows/triggering-a-workflow)使用有适当权限的 GitHub App。`node quietshift-auto github` 只处理真实的正式 Release 事件，会核对仓库、标签和检出的提交。
 
+从 Auto 1.2.0 起，可以在项目根运行一次 `node quietshift-auto tools compatible`，提交生成的策略。原命令在构建时自行选择签名工具。先编译原生程序的工作流还需一次性接入 [`tools prepare`](build-updates.md)。签发任务继续使用项目原密钥，按原标签与分支发布。重跑同一标签时固定输入和构建工具版本，避免同一标签对应不同内容。
+
 ## 原生多组件发布
 
 在应用根准备 `quietshift.components.json`，保留旧配置、身份和签名密钥。选择一种交付方式。

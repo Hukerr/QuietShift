@@ -2,7 +2,7 @@
 
 从**应用仓库根目录**执行。先读 [接入助手手册](../auto/quietshift-auto/AGENTS.md)。这里用 `quietshift-auto` 表示当前开发工具目录，已有项目可换成它所在的绝对路径。请在与目标平台、架构一致的环境核验。
 
-使用 v1.1.0 开发工具可获得 `--manifest`、`--latest`、`--adapter`、`--probe` 和分级结果。v1.0.0 工具包只有早期检查项。客户端 `start.cjs` 不提供 Doctor。开发工具读取指定文件，不联网、不执行目标代码，不登记服务，不尝试提权。
+使用 v1.1.0 及以上开发工具可获得 `--manifest`、`--latest`、`--adapter`、`--probe` 和分级结果。v1.0.0 工具包只有早期检查项。客户端 `start.cjs` 不提供 Doctor。开发工具读取指定文件，不联网、不执行目标代码，不登记服务，不尝试提权。
 
 ## 1　先看项目与实际产物
 
@@ -15,7 +15,8 @@ node quietshift-auto doctor --installed ../installed-app --expect components
 后两条按产物选一条。只有内嵌桥接程序的便携应用先**从已验签 EXE 提取桥**，再查 `bridge`。含 `component-base.qsu` 的目录查 `components`，单宿主目录查 `bundle`。源代码目录和解压后的安装目录不可互换。
 
 - 比较 `project` 和 `installed` 下的 `sdk.policy`、`sdk.intervalMs`、`application.intervalMs`、`layout` 等字段。关闭 SDK 时配置中仍有默认间隔。实际执行 `native --sdk-plan` 时的禁用计划是 `enabled:false`、`intervalMs:0`。
-- `LEGACY_VERIFIER` 表示识别到正式版 1.0.0 原有组件桥与验证器的精确字节组合。用 1.1.0 工具检查 1.0.0 安装时，版本差异仍会产生 `TOOL_VERSION` 错误。旧桥可继续按原协议校验，尚不支持 `components verify --stdin`。混装或修改过的文件须排查 `COMPONENTS`。Doctor 只比对必要文件，完整构建锁仍由项目维护。
+- 1.2.0 工具的 `project.tools` 展示[构建策略](build-updates.md)。配置有误时检查 `TOOLS_POLICY`。由新版签名模板构建时，Doctor 用本机已确认的当前或上一份归档复核，输出 `installed.signedTools`。缺少验签证据或版本不符会报告 `TOOL_VERSION`，运行时字节不匹配会报告 `SDK_FILES`。用构建时相同用户与项目核对。
+- 1.2.0 工具的 `LEGACY_VERIFIER` 表示识别到 1.0.0 或 1.1.0 原有组件文件组合，版本差异仍会产生 `TOOL_VERSION` 错误。1.0.0 尚不支持 `components verify --stdin`，1.1.0 支持本地验证。混装或修改过的文件须排查 `COMPONENTS`。Doctor 只比对必要文件，完整构建锁仍由项目维护。
 - `gatePinned:true` 表示已按安装策略核对门程序固定路径与摘要。`requiresMachineAdapter:true` 表示需要受信实现。使用已有的合规管理端时可以没有内置门程序。前两项都无法直接证明机器上的服务、ACL 和故障恢复正常。
 
 ## 2　检查宿主代码里的时钟和界面

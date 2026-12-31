@@ -45,6 +45,8 @@ function deliverVerified(transport,tag,payload,project=transport) {
     ['quietshift.project.json',...(mode.name===FILE?['quietshift.components.json']:[])].every(
       file=>same(json(path.join(project,file)),json(path.join(payload,file)))),
     '已验收产物与发布仓库的应用身份或清单不一致。');
+  const tools=require('./tools/index.cjs');
+  const selected=tools.select(project);
   // TEMP can contain a Windows 8.3 alias. Use the physical parent for our
   // own staging area. All application and resource path checks still apply.
   const tmp = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'qs-publish-'));
@@ -58,7 +60,7 @@ function deliverVerified(transport,tag,payload,project=transport) {
       must(r.status===0,'Git '+args[0]+' 未完成，请检查权限、分支保护或网络。');
       return bytes ? r.stdout : r.stdout.toString('utf8').trim();
     }
-    const build = mode.prepare(payload,tag,tmp);
+    const build = mode.prepare(payload,tag,tmp,undefined,false,selected);
     function remote() {
       const line = git(['ls-remote','--heads','origin',ref]);
       if (!line) return null;
@@ -96,9 +98,8 @@ function deliverVerified(transport,tag,payload,project=transport) {
       }
       const {status,list}=decisions(mode,build,name=>tree.has(name)?
         git(['cat-file','blob',tree.get(name)],undefined,true):null);
-      const result={status,tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash};
-      if(status==='older') return {status,tag};
-      if(status==='unchanged' && !build.portable) return {status,tag};
+      const result=tools.result(selected,{status,tag,sha256:build.record.hash,legacySha256:build.legacy?.record.hash});
+      if(status==='older' || status==='unchanged' && !build.portable) return tools.result(selected,{status,tag});
       for (const name of fs.readdirSync(path.join(tmp,'blocks'))) {
         const key = 'blocks/'+name;
         const raw = fs.readFileSync(path.join(tmp,key));

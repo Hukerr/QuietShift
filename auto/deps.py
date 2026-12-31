@@ -92,6 +92,14 @@ def files():
                 ]:
                     need(raw.count(old) == 1, name)
                     raw = raw.replace(old, new)
+            # An optional trusted verifier can consume independently proposed
+            # block boundaries. The installed encoder still owns the envelope.
+            if name in ('quietshift-native/image.cjs', 'quietshift-electron/image.cjs'):
+                tail = b'blockDir, seedDir' + (b', version' if '-native/' in name else b'') + b' }'
+                call = b'blocks.describe(file, size, save)'
+                need(raw.count(tail) == raw.count(call) == 1, name)
+                raw = raw.replace(tail, tail[:-2] + b', describe = blocks.describe }')
+                raw = raw.replace(call, b'describe(file, size, save)')
             result[name] = raw
     return result
 
