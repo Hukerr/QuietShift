@@ -16,7 +16,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0-rc.7'
+VERSION = '1.0.0'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -235,8 +235,10 @@ def prior(app):
         return 4
     if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
         return 5
-    if json.loads(read(app/'editor/package.json')).get('version') == '1.0.0-rc.6':
-        return 6
+    version = json.loads(read(app/'editor/package.json')).get('version')
+    for n in (6, 7):
+        if version == f'1.0.0-rc.{n}':
+            return n
     return None
 
 
@@ -245,6 +247,10 @@ def verify_prior(out, app, number):
     stem = f'quietshift-auto-1.0.0-rc.{number}'
     # Pin prior kits independently of the current installation code.
     hashes = {
+        'kit': '0e00bb5ab4640cd905180ec07ea966bdd0aff78b957f1043fb0eaa8af9bb1e2d',
+        'source': 'fe0629e9d58f3efbfb4647393f0ce0742a8279937a5be34f35e21c162b9a896c',
+        'win-x64': 'fed26b63012accd99a5796b8429cd843543f46a476f032f6adb5f0e88f77bac0',
+    } if number == 7 else {
         'kit': '36bbe7bb60bb27b86e1740bdebd411c069eadec10a4a33b007e99e66fcabf1c8',
         'source': 'b6d744c326a9e0c657ac7104ec6d27401b79aa03334478cdb0d0483cb3a12be8',
         'win-x64': '9aabfd99d1e5c19480db0107eac1eb26d0fbe4911568ebc03894b20a050e04f5',

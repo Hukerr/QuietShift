@@ -1,5 +1,17 @@
 # QuietShift Auto 验证记录
 
+## 1.0.0 · 首个正式版
+
+运行时沿用 RC7 的 API 1、文件清单和信任公钥。正式签发前对照标签逐字节核对清单内 49 个文件，并用 [独立验证脚本](tests/sdk_audit.py) 检查签名、版本序号和文件范围。应用更新、SDK 更新分别使用自己的签名。
+
+在 Windows x64 隔离桌面复测双通道，应用进程 71640 在 SDK 切换时保留窗口和草稿。关闭应用定时检查后，SDK 继续处理网络恢复和候选失败。应用另行升级后，新进程 68920 接手。模拟后续 SDK 冷启动失败，回退到已确认的测试运行时。这组测试使用测试密钥与本地 HTTPS 源。
+
+### 核对正式通道
+
+1. 在同版源码目录，对从 Release 下载的 `auto-v1.qsu` 运行 `node auto/maintainer/pack.cjs check ../auto-v1.qsu v1.0.0` 和 `python -B -X utf8 auto/tests/sdk_audit.py --signed ../auto-v1.qsu`。
+2. 从[官方客户端地址](https://raw.githubusercontent.com/Hukerr/QuietShift/quietshift-sdk/auto-v1.qsu)下载通道文件。发布 1.0.0 后到下一次正式签发前，通道文件应与附件字节一致。CDN 可能短时保留先前版本。
+3. 在已启用 `compatible` 或 `patch` 的旧测试安装中，关闭应用后执行 `node start.cjs sdk check`。核对激活版本和 [本地缓存记录](../docs/sdk-updates.md)，再断网启动，检查宿主版本、应用版本及窗口状态。使用独立测试目录，保留原应用身份和官方信任公钥。
+
 ## RC7 · 原生多组件升级和旧用户迁移
 
 [开发者手册](native/components.md) · [设计边界](quietshift-auto/components/DESIGN.md) · [窗口和传输记录](evidence/components.json) · [独立校验](tests/components_audit.py)
@@ -140,7 +152,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-使用 RC7 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC7 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5 和 RC6 演示保留独立的 ZIP 摘要和安装文件核验。
+使用 1.0.0 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 1.0.0 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

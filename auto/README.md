@@ -1,6 +1,6 @@
 # QuietShift Auto
 
-**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.7 的默认用法。
+**开发者发正式版，客户端自己更新。** 这是 QuietShift Auto 1.0.0 正式版的默认用法。
 
 已有项目请从 [AI 维护手册](quietshift-auto/AGENTS.md) 开始。它包括只读检查、SDK 自更新、应用更新和原生宿主的分步验收。工具包内附同一份文件。
 

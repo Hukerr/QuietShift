@@ -61,7 +61,7 @@ node quietshift-auto init --kind tauri --entry app.exe
 
 便笺的 `--checks-ui` 启用窗口中的间隔下拉框和「立即检查」。`--interval 15m` 是默认值，可设为 `1m` 等时长。其他应用可以按需接入[自选间隔](checks.md)。
 
-想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。SDK 自更新默认关闭。启用后，RC6 在启动时检查 SDK，随后默认每小时查一次。仅开发者可用 `--sdk-interval 30m` 等参数调整，不需要接入界面。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
+想让应用不发版时也能接收 QuietShift 的兼容更新，可在初始化命令末尾加 `--sdk compatible`，或在打包前运行 `node quietshift-auto sdk compatible`。SDK 自更新默认关闭。启用后，标准启动器在启动时检查 SDK，随后默认每小时查一次。仅开发者可用 `--sdk-interval 30m` 等参数调整，不需要接入界面。请先确认[SDK 签名、更新范围和故障恢复](sdk-updates.md)。
 
 检查终端返回的 `id`、`target` 和 `url` 是否正确。Python 和 Tauri 按初始化机器的平台和架构确定目标。工具会创建以下内容。
 

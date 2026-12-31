@@ -4,7 +4,9 @@
 
 QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Electron、Tauri 2 和 Python/Tk**。默认走 GitHub Releases，也能连接你自己的 HTTPS 更新源。无需注册服务或部署管理后台。
 
-[下载源码 ZIP](https://github.com/Hukerr/QuietShift/archive/refs/heads/main.zip) · [本机试跑](#本机试跑) · [接入自己的软件](docs/getting-started.md) · [按框架看示例](docs/frameworks.md) · [发版和排错](docs/releasing.md) · [WinDeck 实例](https://github.com/Hukerr/windeck/blob/85e56cedf000815f29e476ee55e64a627bbe183a/docs/quietshift.md)
+[**1.0.0 正式版**](https://github.com/Hukerr/QuietShift/releases/tag/v1.0.0) · [开发者工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-kit.zip) · [Windows x64 演示](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-win-x64.zip) · [源码及原生示例](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-source.zip)
+
+[本机试跑](#本机试跑) · [接入自己的软件](docs/getting-started.md) · [按框架看示例](docs/frameworks.md) · [发版和排错](docs/releasing.md) · [WinDeck 实例](https://github.com/Hukerr/windeck/blob/85e56cedf000815f29e476ee55e64a627bbe183a/docs/quietshift.md)
 
 | 更新前，用户正在写便笺 | 更新后，草稿还在，新增字数统计 |
 | --- | --- |
@@ -22,10 +24,12 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 ## 本机试跑
 
-准备 Git、Node.js 24.5+、带 Tk 的 Python 3.11+ 和可用的图形桌面。建议先在 Windows x64 上体验。
+**Windows x64 快速体验**。下载上方演示 ZIP，完整解压后双击 `自动更新演示.exe`。在晴笺里输入几句话，再停几秒。字数统计出现时，草稿和光标应当还在。演示使用包内的两个版本，关闭后清空草稿。
+
+**从源码试跑**。准备 Git、Node.js 24.5+、带 Tk 的 Python 3.11+ 和可用的图形桌面。
 
 ```sh
-git clone https://github.com/Hukerr/QuietShift.git
+git clone --branch v1.0.0 --depth 1 https://github.com/Hukerr/QuietShift.git
 cd QuietShift
 node examples/quickstart/run.cjs
 ```
@@ -66,9 +70,11 @@ node examples/quickstart/run.cjs
 
 ## 应用不发版时，QuietShift 也能更新吗
 
-**可以，由开发者一次性开启。** 已有标准 Auto 项目先换成 RC6 或更新的工具目录，在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。之后用户的应用版本可以保持不变。兼容的 SDK 正式版会独立验签，更新检查逻辑运行中接手，完整宿主在下次自然启动时使用新版。默认关闭。
+**可以，默认关闭，由开发者开启。** 已安装 RC4 至 RC7 标准引导器、启用 `compatible` 或 `patch` 的应用，可以独立接收签名的 1.0.0 运行时。应用版本保持不变。更新检查逻辑可在空闲时接手，完整宿主在下次自然启动时加载。
 
-RC6 启用后，QuietShift 在应用启动时检查一次自己的 SDK，之后默认每小时检查，检测到恢复联网时补查。只有开发者通过 `sdkInterval` 配置频率。应用设置页不展示这个选项，用户关闭应用更新检查也不影响它。
+尚未开启的项目可在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。固定启动器、开发工具和需要系统授权的组件仍由应用方交付。
+
+从 RC6 起，标准启动器启用该功能后，QuietShift 在应用启动时检查一次自己的 SDK，之后默认每小时检查，检测到恢复联网时补查。只有开发者通过 `sdkInterval` 配置频率。应用设置页不展示这个选项，用户关闭应用更新检查也不影响它。
 
 [标准项目的迁移步骤与版本锁定](docs/sdk-updates.md) · [WinDeck、AirPane 等 Rust / Go 更新器](auto/native/README.md) · [维护者如何签发 SDK](auto/maintainer/README.md)
 
@@ -88,7 +94,7 @@ RC6 启用后，QuietShift 在应用启动时检查一次自己的 SDK，之后�
 
 ## 项目状态与入口
 
-当前源码候选版为 **QuietShift Auto 1.0.0-rc.7**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前正式版为 **QuietShift Auto 1.0.0**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

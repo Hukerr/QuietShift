@@ -8,6 +8,12 @@
 | 自己写的 Rust、Go 等更新器读取 `latest.qsu`，没有运行 Auto | [原生接入指南与两个项目的迁移清单](../auto/native/README.md) |
 | 只在构建机用 QuietShift 签发文件 | 先选择前面一种方式把运行时装进客户端。单改构建脚本不会更新用户电脑 |
 
+## 从候选版升级到 1.0.0
+
+已安装 RC4 至 RC7 的标准引导器，并启用 `compatible` 或 `patch` 时，保留现有应用版本即可接收官方签名的 1.0.0 运行时。检查时机由已安装的引导器控制。若配置为 `off`、锁定其他版本，或只在构建机使用 QuietShift，则不会自动切换到 1.0.0。
+
+在安装目录执行 `node start.cjs sdk`。旧安装的 `bundled` 仍显示原内置版本，`current` 为 `1.0.0` 表示外部运行时已确认。新安装如果 `bundled` 已是 `1.0.0`，`current` 为空属于正常情况。若需要更新固定入口、改变检查周期或引入多组件安装，请按下面的步骤重新交付启动器。
+
 ## 交给编程助手检查
 
 将 [AGENTS.md](../auto/quietshift-auto/AGENTS.md) 随 `quietshift-auto` 一起保留。在应用的根说明文件放一行提示，如“涉及更新、签发或检查频率，先读 `vendor/quietshift-auto/AGENTS.md`，在本目录执行 `node vendor/quietshift-auto doctor`”。路径改为实际的工具位置。这一步让下次维护项目的助手能找到配置。
@@ -35,7 +41,7 @@ node quietshift-auto bundle v1.2.3 ../my-app-install
 | 应用作者 | 你自己的 `quietshift-updates/latest.qsu` 和资源块，使用你的应用公钥 | 启动后检查，默认间隔 15 分钟加少量延迟。RC5 起可[独立调节](checks.md)。窗口空闲时按原协议交接 |
 | QuietShift 维护者 | [官方 SDK 通道](https://github.com/Hukerr/QuietShift/tree/quietshift-sdk)，独立的 `auto-v1.qsu` 和公钥 | 启动时检查，默认每小时再查，监测到恢复联网时补查。更新检查逻辑在安全空档接手，完整的宿主适配器和诊断模块在下次正常启动时加载 |
 
-两者都可能受网络和 GitHub CDN 缓存影响。普通代码推送、标签或预发布不会向已安装客户端推送 SDK。初始通道中的 RC4 用于验签基线。安装的版本更新时，较旧的包不会生效。`current` 为空通常表示客户端在使用随安装包交付的版本。
+两者都可能受网络和 GitHub CDN 缓存影响。普通代码推送、标签或预发布不会向已安装客户端推送 SDK。RC4 是通道最初的验签基线，1.0.0 是首个正式版本。安装的版本更新时，较旧的包不会生效。`current` 为空通常表示客户端在使用随安装包交付的版本。
 
 ## 开发者设置 SDK 检查频率
 
