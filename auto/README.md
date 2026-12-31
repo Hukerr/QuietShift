@@ -1,6 +1,6 @@
 # QuietShift Auto
 
-**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.6 的默认用法。
+**开发者发正式版，客户端自己更新。** 这是 QuietShift 1.0.0-rc.7 的默认用法。
 
 已有项目请从 [AI 维护手册](quietshift-auto/AGENTS.md) 开始。它包括只读检查、SDK 自更新、应用更新和原生宿主的分步验收。工具包内附同一份文件。
 
@@ -27,6 +27,10 @@ node quietshift-auto init
 之后，开发者在 GitHub 点 **Publish release** 发布 `v1.0.1` 等正式版。工作流把签好的更新写到独立分支。客户端启动后自动检查，运行中默认间隔 15 分钟。开发者可改默认值，用户也可选 1 分钟、5 分钟、小时级或关闭。详见[检查间隔与设置页](../docs/checks.md)。
 
 无需注册 QuietShift 服务，无需上传到 Studio。需要分组灰度、健康投票等能力时仍可单独使用已有的 Studio 方案。
+
+## 整套更新原生程序
+
+在已有原生应用中增加 `quietshift.components.json`，声明程序、启动器、管理员助手、服务及依赖的最低版本。安装器先交付可信入口，后续正式版按同一份清单验签、增量下载、试用和回退。涉及机器目录时需要正常授权。旧单文件入口可先收一次迁移宿主。[WinDeck 示例与接入手册](native/components.md)
 
 ## 让 QuietShift 自己更新
 

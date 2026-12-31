@@ -1,5 +1,33 @@
 # QuietShift Auto 验证记录
 
+## RC7 · 原生多组件升级和旧用户迁移
+
+[开发者手册](native/components.md) · [设计边界](quietshift-auto/components/DESIGN.md) · [窗口和传输记录](evidence/components.json) · [独立校验](tests/components_audit.py)
+
+| 验证范围 | 观察到的结果 |
+| --- | --- |
+| WinDeck 旧协议 | 在 Windows 临时 Rust 工程中，用本地测试信任编译 v0.2.10 和 v0.2.14 原始 `image.rs`。两者接受兼容的单文件 v0.2.15，拒绝篡改签名、测试封禁版本和多组件清单。仅验证解码，不运行 WinDeck 或安装器 |
+| 版本不兼容 | 实际编译两种 Rust 枚举程序。旧程序可复现 `unknown variant`，新程序能解析 `streaming`。v0.2.14 声明 worker 至少 v0.2.12 时，携带 v0.2.10 的签发被拒。另一组有效试用在健康判定失败后恢复 v0.2.10，隔离失败版本，v0.2.15 通过确认并可离线回退 |
+| 多组件发布 | 本机裸 Git 仓库、独立临时 Git 目录、可信项目和验收制品分开。旧通道只更新至桥接版，后续发布只推进组件清单。配置不符、缺文件、同版不同内容、依赖缺失均不能覆盖原发布 |
+| 运行中切换 | Windows x64 独立桌面实际运行 Tauri 晴笺。通过系统进程路径确认启动的是 `launcher.exe`。成功路径 PID 25340 → 31928，离线重启 71376，保留 v2。应用检查偏好关闭，独立测试 SDK 更新到 1.0.1 |
+| 无手动检查 | 独立运行的第三组在启动检查后才将 HTTPS 源更新到 v2。测试周期为 1 秒，第二次自动检查后 PID 32588 → 64712。原文、选区和焦点保留。没有调用手动检查接口 |
+| 失败恢复 | 在试用窗口继续输入三个字符并确认快照到达，结束 PID 65980。恢复 PID 42192 和原窗口句柄 25364742、焦点、尺寸及 23 个字符，离线重开 v1。恢复回调发生在旧窗口重新启用前 |
+| 断线和复用 | 拒绝重定向、压缩和错误的 Range。断在 32,769 字节，续传 7,293,441 字节。两次合计下载 7,326,210 字节，核验 15,200,281 字节。测试用同一 Tauri 构建分别充当主程序和启动器，复用量包含去重，不能推算普通应用的节省比例 |
+| 机器安装 | 实际编译并固定 Go 授权程序，在临时目录验证签名目录、字节流、目标路径、权限范围、残缺内容和禁止覆盖。Windows 只读验证真实 Node 的 Authenticode，错误发布者或摘要均被拒。拒绝授权后重启不再提示，明确重试才继续 |
+| 中断恢复 | 进程在试用时退出、旧目录占用、服务激活或恢复失败、候选清单损坏、冷启动失败和回执被修改。只有完整已验证集合能成为活动版。Rust 无 Node 迁移覆盖九种判定，应用更新和 SDK 定时回归继续通过 |
+
+Windows Node 24.22.3 通过 74 项 Auto 测试。WSL2 Ubuntu 24.04 Node 24.5.0 通过 73 项，跳过 Windows Authenticode。Go 1.26.1 接收端在 Windows 通过 3 项，Linux 通过目录和内容 2 项。Rust 1.93.1、Python 3.14.2。独立校验拒绝了对签名、窗口状态、回退顺序和传输统计的 44 次单项改动。
+
+**未在用户电脑触发 UAC、pkexec 或运行安装器。** 同意、取消和服务恢复由测试适配器模拟。没有实际安装 Sunshine、改动防火墙、注册服务、重启系统或向正式 GitHub 分支投放更新。WinDeck 旧解析器测试使用原项目的 `quietshift-local` 模式、测试公钥和合成数据，平台验收函数若被调用会直接失败。真实签名安装器、项目证书、权限界面、服务、跨账户和 WinDeck 业务状态须在接入方隔离环境复测。
+
+```sh
+node --test auto/tests/auto.test.cjs auto/tests/components.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
+python -B -X utf8 auto/tests/components_audit.py
+python -B -X utf8 auto/tests/components-native.py
+```
+
+原生互操作测试使用系统的 Go 与 Cargo 和离线依赖缓存。Windows 可另运行 `python -B -X utf8 auto/tests/windeck.py <WinDeck仓库目录>`，只读取指定提交的两份 Git 对象并核对 SHA-256。使用下文准备的 `hosts` 运行 `python -B -X utf8 auto/tests/pipeline.py ../hosts ../group.json --components`，再执行 `python -B -X utf8 auto/tests/components_audit.py ../group.json`。图形测试需要单独的 Windows 桌面和 WebView2。普通便笺体验包沿用单宿主模式，不能用它代替多组件测试。
+
 ## RC6 · 仅开发者配置 SDK 后台检查
 
 [配置说明](../docs/sdk-updates.md) · [原生接入](native/README.md) · [本次双通道记录](evidence/sdk-clock.json)
@@ -112,7 +140,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-使用 RC6 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC6 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4 和 RC5 演示保留独立的 ZIP 摘要和安装文件核验。
+使用 RC7 发布工具时，解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建 RC7 发行包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5 和 RC6 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

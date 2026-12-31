@@ -105,6 +105,19 @@ if len(sys.argv) > 2:
             if not user.PostMessageW(window['focus'], 0x0102, ord(code), 1):
                 raise c.WinError(c.get_last_error())
             time.sleep(0.02)
+    elif method == 'image':
+        kernel = c.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.restype = w.HANDLE
+        kernel.QueryFullProcessImageNameW.argtypes = [w.HANDLE, w.DWORD, w.LPWSTR, c.POINTER(w.DWORD)]
+        kernel.CloseHandle.argtypes = [w.HANDLE]
+        handle = kernel.OpenProcess(0x1000, False, target)
+        try:
+            buf = c.create_unicode_buffer(32768)
+            if not kernel.QueryFullProcessImageNameW(handle, 0, buf, c.byref(w.DWORD(len(buf)))):
+                raise c.WinError(c.get_last_error())
+            window['image'] = Path(buf.value).name
+        finally:
+            kernel.CloseHandle(handle)
     elif method == 'photo':
         picture(window['hwnd'], sys.argv[3])
     else:

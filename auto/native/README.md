@@ -4,9 +4,13 @@
 
 如果软件通过 `node start.cjs` 启动，只需按[标准接入](../../docs/sdk-updates.md)打开 `compatible`，不用加第二套检查。
 
+## 同步更新启动器和管理程序
+
+主程序已升级但 Windows 管理指令仍报错时，先确认提权实际启动了哪个文件。RC7 增加了[原生多组件接入及 WinDeck 迁移手册](components.md)，包括完整清单、普通与受保护目录、旧通道迁移、签发和故障恢复。下文的 `native --stdin` 保留给原单文件清单。
+
 ## 让 AI 核对已有原生接入
 
-先读 [AI 维护手册](../quietshift-auto/AGENTS.md)。在应用根目录使用受信 RC6 工具，旧工具尚未替换时可传入新工具的绝对路径。下列路径是定位示例。按实际源码匹配，文件若已改名，先搜索 `--cached-sdk` 和 `sdk check` 的调用点。
+先读 [AI 维护手册](../quietshift-auto/AGENTS.md)。在应用根目录使用受信 RC6 或更新工具，旧工具尚未替换时可传入新工具的绝对路径。下列路径是定位示例。按实际源码匹配，文件若已改名，先搜索 `--cached-sdk` 和 `sdk check` 的调用点。
 
 ```sh
 # Rust / WinDeck 类项目

@@ -16,7 +16,7 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 把下面这段话交给应用项目里的编程助手。它会先定位现有配置和真正负责定时检查的代码，再核对安装包。
 
-> 阅读 https://github.com/Hukerr/QuietShift/blob/v1.0.0-rc.6/auto/quietshift-auto/AGENTS.md ，将本项目现有 QuietShift 接入升级到 RC6。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
+> 阅读 https://github.com/Hukerr/QuietShift/blob/main/auto/quietshift-auto/AGENTS.md ，先核对本项目现有 QuietShift 接入、可信版本和安装方式。启用兼容的 SDK 更新，启动时检查，之后每小时检查，恢复联网时补查。SDK 更新在后台进行，用户界面不显示周期。保留软件自身更新频率、用户选择、应用签名和本地补丁。检查原生宿主是否仍有旧定时器。运行 doctor、打包并验证，把实际配置位置和复测命令写进项目文档。
 
 [AI 维护手册](auto/quietshift-auto/AGENTS.md) 随工具包分发。以后在应用根运行 `node quietshift-auto doctor` 可只读查看项目配置。已有 Rust 或 Go 更新器还需同步修改并重新编译宿主。[原生迁移步骤](auto/native/README.md)
 
@@ -50,6 +50,14 @@ node examples/quickstart/run.cjs
 
 **以后照常发版**。在自己的 GitHub 仓库发布 `v1.0.1` 这样的正式 Release。工作流把签名清单和资源块写到独立的 `quietshift-updates` 分支。客户端启动后检查，运行中默认间隔 15 分钟。检查时间还受随机偏移、网络和缓存影响。
 
+## 启动器、管理员助手和程序可以一起更新吗
+
+**Windows、Linux 原生应用可选择多组件更新。** 例如主程序要求管理员助手至少 v0.2.12，发布清单却带着 v0.2.10，工具会拒绝签发。客户端先下载缺少的内容，再将整套新版试运行。健康检查失败时恢复旧组合和最近收到的界面状态。
+
+普通用户目录里的版本可以直接交接。写受保护目录时请求系统授权，拒绝后继续用旧版，后台不反复弹窗。固定验签入口仍由可信安装器维护。旧版 WinDeck 只认识单个 `windeck.exe`，需要通过一次桥接更新启动迁移。仅升级 SDK 不会改写已安装的管理员助手。
+
+[WinDeck 故障分析与接入步骤](auto/native/components.md) · [发布、权限与恢复边界](auto/quietshift-auto/components/DESIGN.md) · [跨版本实测](auto/VALIDATION.md)
+
 ## 用户能选多久检查一次应用更新吗
 
 可以。新项目在 `init` 后加 `--interval 15m --checks-ui`，再把设置页接到 [检查间隔接口](docs/checks.md)。支持秒、分钟、小时或关闭，修改后立即生效。已安装程序也能在安装目录运行 `node start.cjs checks 1m` 改为每分钟检查，`node start.cjs checks default` 恢复默认。
@@ -80,7 +88,7 @@ RC6 启用后，QuietShift 在应用启动时检查一次自己的 SDK，之后�
 
 ## 项目状态与入口
 
-当前源码候选版为 **QuietShift Auto 1.0.0-rc.6**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前源码候选版为 **QuietShift Auto 1.0.0-rc.7**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

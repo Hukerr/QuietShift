@@ -48,7 +48,7 @@ def audit(r, baseline='1.0.0-rc.4'):
     need(re.fullmatch('[a-f0-9]{64}', r['base']) and
          {q['sha'] for q in early if q['part'] == 'app'} == {r['base']}
          and not any(q['part'] == 'block' for q in early), 'application remained unchanged')
-    expected = {200, 304, 503} if baseline == '1.0.0-rc.6' else {200, 304}
+    expected = {200, 304, 503} if baseline in ('1.0.0-rc.6', '1.0.0-rc.7') else {200, 304}
     need({q['status'] for q in early if q['part'] == 'sdk'} == expected
          and sum(q['part'] == 'block' for q in calls) == 16
          and len({q['sha'] for q in calls if q['part'] == 'app'}) == 2
@@ -144,7 +144,8 @@ def clock_trace(file):
 
 
 def validate_background(r):
-    audit(r, '1.0.0-rc.6')
+    need(r['bundled'] in ('1.0.0-rc.6', '1.0.0-rc.7'), 'background baseline')
+    audit(r, r['bundled'])
     clocks = r['timing']
     need(all(not any('sdk' in k.lower() for k in status) for status in clocks.values()), 'public settings')
     paused, resumed = clocks['stoppedPolling'], clocks['resumedPolling']

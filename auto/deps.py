@@ -66,6 +66,32 @@ def files():
                     needle = b'function taskBridge(options) {'
                     need(raw.count(needle) == 1, name)
                     raw = raw.replace(needle, needle+b'\n  if (options?.checks) return options.checks(taskBridge(options.tasks));')
+            # Restore any versioned external resources before resuming old UI.
+            if name == 'quietshift-native/desktop/index.cjs':
+                needle = b"""      await command(old, 'restore', checkpoint);
+      active = old;
+    }"""
+                need(raw.count(needle) == 1, name)
+                raw = raw.replace(needle, b"""    }
+    // An installation transaction can also own services or a data backup.
+    // Restore them after capturing edits but before the old window resumes.
+    if (updater.beforeRestore) await updater.beforeRestore(next.version);
+    if (active === next) {
+      await command(old, 'restore', checkpoint);
+      active = old;
+    }""")
+            # The component supervisor streams blocks through node:https. The
+            # legacy engine retains fetch when the caller supplies no transport.
+            if name == 'quietshift-native/transfer.cjs':
+                for old, new in [
+                    (b'offset, signal, stats) {', b'offset, signal, stats, get = fetch) {'),
+                    (b'await fetch(url,', b'await get(url,'),
+                    (b'0, signal, stats);', b'0, signal, stats, get);'),
+                    (b'offset, controller.signal, stats);', b'offset, controller.signal, stats, ctx.fetchBlock);'),
+                    (b'stream: Readable.fromWeb(body)', b'stream: response.stream ?? Readable.fromWeb(body)'),
+                ]:
+                    need(raw.count(old) == 1, name)
+                    raw = raw.replace(old, new)
             result[name] = raw
     return result
 

@@ -205,3 +205,107 @@ test('pre-existing unrelated branch stays intact',async t=>{
   await a.rejects(f.publish('1.0.0'),/无关/);
   a.equal(f.git('ls-remote','origin'),old);
 });
+
+test('GitHub Release can advance a complete native set without moving the legacy host',async t=>{
+  const f=fixture(t,'tauri');
+  f.repo();
+  a.equal((await f.publish('v0.2.10')).status,'published');
+  const blob=file=>execFileSync('git',['--git-dir='+f.origin,'show',f.head+':'+file]);
+  const old=blob('latest.qsu');
+  const {decode}=require(lib+'/components/manifest.cjs');
+  fs.writeFileSync(path.join(f.root,'quietshift.components.json'),JSON.stringify({
+    format:'quietshift/components/1',components:[
+      {id:'desktop',role:'app',version:'release',files:['main.exe'],requires:{worker:'v0.2.12'}},
+      {id:'worker',role:'admin',scope:'machine',version:'v0.2.12',files:['worker.exe']}
+    ]
+  }));
+  fs.writeFileSync(path.join(f.root,'worker.exe'),'signed new helper');
+  f.git('add','.'); f.git('commit','-m','Add component feed');
+  a.equal((await f.publish('v0.2.14')).status,'published');
+  a.equal((await f.publish('v0.2.14')).status,'unchanged');
+  a.deepEqual(blob('latest.qsu'),old);
+  const record=decode(blob('components.qsu'),f.config());
+  a.equal(record.tag,'v0.2.14');
+  a.equal(record.system.files[0].name,'worker.exe');
+  for(const [,spec] of record.image.entries) for(const [size,digest] of spec.blocks) {
+    const bytes=blob('blocks/'+digest+'.qsb');
+    a.equal(bytes.length,size);
+    a.equal(sha(bytes),digest);
+  }
+});
+
+test('one verified release gives the old client one standalone host, then only advances complete sets',async t=>{
+  const f=fixture(t,'tauri');
+  f.repo();
+  await f.publish('v0.2.10');
+  const {deliverVerified}=require(lib+'/github.cjs');
+  const payload=path.join(f.d,'verified');
+  fs.mkdirSync(payload);
+  const spec='quietshift.components.json';
+  const config={format:'quietshift/components/1',legacyBridge:{tag:'v0.2.15',file:'bridge.exe'},components:[
+    {id:'app',role:'app',version:'release',files:['main.exe'],requires:{worker:'v0.2.12'}},
+    {id:'worker',role:'admin',scope:'machine',version:'v0.2.12',files:['worker.exe']},
+    {id:'setup',role:'migration',version:'release',files:['setup.exe']}
+  ]};
+  fs.writeFileSync(path.join(f.root,spec),JSON.stringify(config));
+  // Match a workstation that keeps its source tree, signed artifacts
+  // and temporary Git transport in three independent directories.
+  const transport=path.join(f.d,'transport');
+  f.git('init','-q',transport);
+  f.git('-C',transport,'remote','add','origin',f.origin);
+  const run=tag=>deliverVerified(transport,tag,payload,f.root);
+  const head=()=>f.git('ls-remote','origin',f.head);
+  const before=head();
+  for(const file of ['quietshift.auto.json','quietshift.project.json']) {
+    fs.copyFileSync(path.join(f.root,file),path.join(payload,file));
+  }
+  const original=process.env.QUIETSHIFT_SIGNING_KEY;
+  process.env.QUIETSHIFT_SIGNING_KEY=read(f.key);
+  t.after(()=>{if(original===undefined)delete process.env.QUIETSHIFT_SIGNING_KEY;else process.env.QUIETSHIFT_SIGNING_KEY=original;});
+  const write=(name,value)=>fs.writeFileSync(path.join(payload,name),value);
+  write('main.exe','modern only');
+  write('worker.exe','worker');
+  write('setup.exe','signed setup');
+  a.throws(()=>run('v0.2.15'));
+  write(spec,JSON.stringify(config));
+  write('quietshift.auto.json',JSON.stringify({...f.config(),id:'wrong.project'}));
+  a.throws(()=>run('v0.2.15'));
+  write('quietshift.auto.json',JSON.stringify(f.config()));
+  a.throws(()=>run('v0.2.15'));
+  a.equal(head(),before);
+  write('bridge.exe','standalone legacy');
+  const local=()=>require(lib).release(payload,'v0.2.15',f.feed,f.key);
+  const first=await local();
+  const published=run('v0.2.15');
+  a.equal(published.status,'published');
+  a.equal(published.legacySha256,first.legacySha256);
+  a.equal(published.sha256,first.sha256);
+  a.deepEqual(fs.readdirSync(transport),['.git']);
+  a.throws(()=>deliverVerified(transport,'v0.2.15',payload));
+  const old=f.verifyRemote('v0.2.15');
+  a.equal(old.hash,published.legacySha256);
+  const image=JSON.parse(old.body);
+  a.equal(image.entry,'main.exe');
+  a.equal(image.entries.length,1);
+  a.equal(image.entries[0][1].sha256,sha('standalone legacy'));
+  const blob=name=>execFileSync('git',['--git-dir='+f.origin,'show',f.head+':'+name]);
+  for(const name of ['latest.qsu','components.qsu']) a.deepEqual(blob(name),fs.readFileSync(path.join(f.feed,name)));
+  a.equal(verified(blob('latest.qsu'),f.config(),path.join(f.feed,'blocks')).tag,'v0.2.15');
+  const {decode}=require(lib+'/components/manifest.cjs');
+  a.equal(decode(blob('components.qsu'),f.config()).image.entries[0][1].sha256,sha('modern only'));
+  const accepted=head();
+  a.equal(run('v0.2.15').status,'unchanged');
+  write('bridge.exe','changed');
+  a.throws(()=>run('v0.2.15'));
+  await a.rejects(local());
+  a.equal(head(),accepted);
+  fs.unlinkSync(path.join(payload,'bridge.exe'));
+  a.equal(run('v0.2.16').status,'published');
+  a.equal(decode(blob('components.qsu'),f.config()).tag,'v0.2.16');
+  a.equal(f.verifyRemote('v0.2.15').hash,old.hash);
+  const kept=head();
+  fs.unlinkSync(path.join(f.root,spec));
+  fs.unlinkSync(path.join(payload,spec));
+  a.throws(()=>run('v0.2.17'),/quietshift.components/);
+  a.equal(head(),kept);
+});

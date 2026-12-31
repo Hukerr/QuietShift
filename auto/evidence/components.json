@@ -1,0 +1,353 @@
+{
+  "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu727+4CA2UQyAYXwe9jLbx1DcpE+hhPOkCxD4PfXCU0=\n-----END PUBLIC KEY-----\n",
+  "seed": "NkjKP6VR9De7ZZ9rc/wY3IDrfHLU4Be3xYqGJUHgzLrdq7TFIJ1POLh9STVrDBEF05gkkG6MQIFwGHjnxWjbB3F1aWV0c2hpZnQvMQp0ZXN0LnNkawoxMDAwMDAwMDAwMDAxCnsiZm9ybWF0IjoicXVpZXRzaGlmdC9jb21wb25lbnRzLzEiLCJjb21wb25lbnRzIjpbeyJzY29wZSI6InVzZXIiLCJyZXF1aXJlcyI6eyJlbnRyeSI6InYxLjAuMCJ9LCJpZCI6ImRlc2t0b3AiLCJyb2xlIjoiYXBwIiwiZmlsZXMiOlsiYXBwLmV4ZSJdLCJ2ZXJzaW9uIjoidjEuMC4wIn0seyJzY29wZSI6InVzZXIiLCJyZXF1aXJlcyI6e30sImlkIjoiZW50cnkiLCJyb2xlIjoibGF1bmNoZXIiLCJmaWxlcyI6WyJsYXVuY2hlci5leGUiXSwidmVyc2lvbiI6InYxLjAuMCJ9LHsic2NvcGUiOiJ1c2VyIiwicmVxdWlyZXMiOnt9LCJpZCI6ImFzc2V0Iiwicm9sZSI6InJlc291cmNlIiwiZmlsZXMiOlsiZGF0YS50eHQiXSwidmVyc2lvbiI6InYxLjAuMCJ9XSwiaW1hZ2UiOnsiZm9ybWF0IjoicXVpZXRzaGlmdC9uYXRpdmUvMSIsInZlcnNpb24iOjEwMDAwMDAwMDAwMDEsIm9yaWdpbiI6MTAwMDAwMDAwMDAwMSwiZnJhbWV3b3JrIjoidGF1cmkiLCJlbnRyeSI6ImFwcC5leGUiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImFwcC5leGUiLHsic2l6ZSI6NzYwMDEyOCwic2hhMjU2IjoiYTZkZDY3OTM3NzRhMGM5Njk5ZDEwZGRmNzkxOWU5Y2YwYzRmYjcxZmExOWRlMDYxY2VkYmYxMDg3OTRhMTUwMSIsImJsb2NrcyI6W1szNDEzMDksIjlhNzZlNWU1NzM1OGZkNDFmNWU3NmQwMWExZjJiOTk4YzcxM2U5ODI2NDY5MmIwN2U4NTFiZWM1NjMzNTJjNjYiXSxbMjczOTE4LCJmOWNmODk4MDJlNTlkNjZmYjcwZmMzZTUyNjVhMzQzN2U4YTQyN2I1NDZjMTA0MjFlMmM4M2RmMzc1NzQ0NDI2Il0sWzEwNDg1NzYsIjE4ZjYxMjUwZTFhODhhMzlkMTVlY2U1ZDNlYjFlYzhmYjlmNjhhNjE2MzFlYWY2MTFmZDZmNjVlYjFiN2I2MGEiXSxbNTkwODY3LCIxZmZkMGI2MTEwODhmNTczMzNjMDE2OTg0MDkwYzJhOWM1YTcxM2JhOWFmNjFlYTU4OGFjODFjMzJhODZjMDE3Il0sWzI5MzM1NiwiYTExNjBlOGE0NDJmODQxYmE3MzMzZGVjMTkxNzhjY2UyYTg5NzU1ZjE3NWFhNDFmOWZjNTY2OGRkZGI5NzEyOSJdLFsxNDg4NTksImRjOTFiNjcyNDkwODY5MWMwZTQwMWUyYzNhMzVlY2UyMDE1MjM3YTY4MDY1MmJlNzY2ZmY3NWQzNTEwZjVkYTQiXSxbNDc5NTU1LCIxNmJjZjZiZDY5Y2VlMTY4YTZiYjZmZDA0ZTllOTJlYjM2YTZiMWRjOTdhY2VjNzhkNjI4NzNiMWY0OGYxYjVmIl0sWzE4NzI1NywiNzY5MTk4ZWRkOWVmZGVhYTNjMzgzMzMxOTYxMjhjZGUxNzc2MTQ3MDI2MTg5ZmQ2MmY5YTRkYWMzMTg4OGRjMiJdLFs1ODIyMzAsIjg2YTNlY2ViZThiZTI3ZjUyYzE5NDczNjllNDVlYjRmMzcxYThkNDEwYWQ5YWQyOTU1YTllNzU4MDVhOGU1NDMiXSxbMjYxNTEzLCIyNzU0MDkzYWEyNmMyZDM4MzYzZmUwMTJhZDM2ODk0NGI5NTRjOTA5YWViNzFiMTZmODc1ZTM2OGU0MGYxYmEyIl0sWzE3OTgxNywiNTk0NGMwNTJkNzA0MTk5MGJhNzVlNzExNGZjNmUzYzdhYzlkMzQyMzBjMTg5ZGJiMTZiYzI3Zjk5YjIxZmI3NCJdLFszOTUzMzQsImU1NGViZWEyODE1ODcwNDE5N2FkMjVhOWJiMDI4ZGFmODUyODIzMmJlNGVjYzI5MjRiMDY4YTBmNTFhOTM2YWIiXSxbMjY4NTg1LCJlZjU5YjhhNjk3MjkwYTMyZDIyYTEzYzQyMjVjYWZiZjA0OTNkNTI1ZmM4ODg4YmU2MzZlZmY2ODMyMDg3YTM1Il0sWzIzODgwOCwiZmNiNGZjYzYwYjNmODgwMmM3MDMxN2ZkMzVkMzQ2M2Y5YTI5Yzc1M2M5MDkzZGM4ZTdiMWY2OTA0OTdjZTFiNSJdLFszODQzNDgsIjU4ZjgxMWZkNzZjMmQxMjFiNTE2ZTY0ZGJkZTJiNTA3YmY4OTVmM2FmZTc5OGNhMjRhMDBjMzZmYmIzMWI3NTkiXSxbMTY3NjYwLCJkZjY2ZmYzNGViZjc0MjZhYzM1YmFiNzUwMDcwMTU0Mjk1MjIyNjIxY2MyYWI3YmUwMWM2Y2Q0NWMwNjE4Y2VhIl0sWzI0MDQ5MSwiNGMxNDQzNzQ3YjEyZGQ5NDA3ZDY0NmMzYjI3NzdmZmRiMWQzNDZmNmRmYTFkYzhkMTJmZDY5Zjg0ZjNlMzAyNSJdLFs5MDg4NDUsIjFhMjhhODkxMWQ0ZDJhMTM2ZTcxNDJlOGY5N2IxMGY1NTUzOGRjNjJkZTdhNmM0M2RkNDkxMDA4OGRiNGIyYTQiXSxbNDM4MjQyLCIyODliNjM0N2VjYTlhNWZjYmY1OGYwNmEzNzU5MTY3YmJjNTgyZGU3NzBmZWZlYTJkM2NhYmE0ODI4YzU5ZjRjIl0sWzE3MDU1OCwiM2Q2MWE0ODIyYWU1NjFiNGZlOTM1Mzc4NTA1ZDVkNjk3NTk0ZTVkODI1ZmExMWZjNDU0OTJlMTY0NDNhN2E4MyJdXX1dLFsibGF1bmNoZXIuZXhlIix7InNpemUiOjc2MDAxMjgsInNoYTI1NiI6ImE2ZGQ2NzkzNzc0YTBjOTY5OWQxMGRkZjc5MTllOWNmMGM0ZmI3MWZhMTlkZTA2MWNlZGJmMTA4Nzk0YTE1MDEiLCJibG9ja3MiOltbMzQxMzA5LCI5YTc2ZTVlNTczNThmZDQxZjVlNzZkMDFhMWYyYjk5OGM3MTNlOTgyNjQ2OTJiMDdlODUxYmVjNTYzMzUyYzY2Il0sWzI3MzkxOCwiZjljZjg5ODAyZTU5ZDY2ZmI3MGZjM2U1MjY1YTM0MzdlOGE0MjdiNTQ2YzEwNDIxZTJjODNkZjM3NTc0NDQyNiJdLFsxMDQ4NTc2LCIxOGY2MTI1MGUxYTg4YTM5ZDE1ZWNlNWQzZWIxZWM4ZmI5ZjY4YTYxNjMxZWFmNjExZmQ2ZjY1ZWIxYjdiNjBhIl0sWzU5MDg2NywiMWZmZDBiNjExMDg4ZjU3MzMzYzAxNjk4NDA5MGMyYTljNWE3MTNiYTlhZjYxZWE1ODhhYzgxYzMyYTg2YzAxNyJdLFsyOTMzNTYsImExMTYwZThhNDQyZjg0MWJhNzMzM2RlYzE5MTc4Y2NlMmE4OTc1NWYxNzVhYTQxZjlmYzU2NjhkZGRiOTcxMjkiXSxbMTQ4ODU5LCJkYzkxYjY3MjQ5MDg2OTFjMGU0MDFlMmMzYTM1ZWNlMjAxNTIzN2E2ODA2NTJiZTc2NmZmNzVkMzUxMGY1ZGE0Il0sWzQ3OTU1NSwiMTZiY2Y2YmQ2OWNlZTE2OGE2YmI2ZmQwNGU5ZTkyZWIzNmE2YjFkYzk3YWNlYzc4ZDYyODczYjFmNDhmMWI1ZiJdLFsxODcyNTcsIjc2OTE5OGVkZDllZmRlYWEzYzM4MzMzMTk2MTI4Y2RlMTc3NjE0NzAyNjE4OWZkNjJmOWE0ZGFjMzE4ODhkYzIiXSxbNTgyMjMwLCI4NmEzZWNlYmU4YmUyN2Y1MmMxOTQ3MzY5ZTQ1ZWI0ZjM3MWE4ZDQxMGFkOWFkMjk1NWE5ZTc1ODA1YThlNTQzIl0sWzI2MTUxMywiMjc1NDA5M2FhMjZjMmQzODM2M2ZlMDEyYWQzNjg5NDRiOTU0YzkwOWFlYjcxYjE2Zjg3NWUzNjhlNDBmMWJhMiJdLFsxNzk4MTcsIjU5NDRjMDUyZDcwNDE5OTBiYTc1ZTcxMTRmYzZlM2M3YWM5ZDM0MjMwYzE4OWRiYjE2YmMyN2Y5OWIyMWZiNzQiXSxbMzk1MzM0LCJlNTRlYmVhMjgxNTg3MDQxOTdhZDI1YTliYjAyOGRhZjg1MjgyMzJiZTRlY2MyOTI0YjA2OGEwZjUxYTkzNmFiIl0sWzI2ODU4NSwiZWY1OWI4YTY5NzI5MGEzMmQyMmExM2M0MjI1Y2FmYmYwNDkzZDUyNWZjODg4OGJlNjM2ZWZmNjgzMjA4N2EzNSJdLFsyMzg4MDgsImZjYjRmY2M2MGIzZjg4MDJjNzAzMTdmZDM1ZDM0NjNmOWEyOWM3NTNjOTA5M2RjOGU3YjFmNjkwNDk3Y2UxYjUiXSxbMzg0MzQ4LCI1OGY4MTFmZDc2YzJkMTIxYjUxNmU2NGRiZGUyYjUwN2JmODk1ZjNhZmU3OThjYTI0YTAwYzM2ZmJiMzFiNzU5Il0sWzE2NzY2MCwiZGY2NmZmMzRlYmY3NDI2YWMzNWJhYjc1MDA3MDE1NDI5NTIyMjYyMWNjMmFiN2JlMDFjNmNkNDVjMDYxOGNlYSJdLFsyNDA0OTEsIjRjMTQ0Mzc0N2IxMmRkOTQwN2Q2NDZjM2IyNzc3ZmZkYjFkMzQ2ZjZkZmExZGM4ZDEyZmQ2OWY4NGYzZTMwMjUiXSxbOTA4ODQ1LCIxYTI4YTg5MTFkNGQyYTEzNmU3MTQyZThmOTdiMTBmNTU1MzhkYzYyZGU3YTZjNDNkZDQ5MTAwODhkYjRiMmE0Il0sWzQzODI0MiwiMjg5YjYzNDdlY2E5YTVmY2JmNThmMDZhMzc1OTE2N2JiYzU4MmRlNzcwZmVmZWEyZDNjYWJhNDgyOGM1OWY0YyJdLFsxNzA1NTgsIjNkNjFhNDgyMmFlNTYxYjRmZTkzNTM3ODUwNWQ1ZDY5NzU5NGU1ZDgyNWZhMTFmYzQ1NDkyZTE2NDQzYTdhODMiXV19XSxbImRhdGEudHh0Iix7InNpemUiOjI1LCJzaGEyNTYiOiJlZDkyNjY1ZGQzZjQ2OWQ3MjVhNDA1MjdjODY3MDIzMTQ1NDk5OGE5ZTczNDM4OTkyYTk0OTIxOTk5YjM1YzgxIiwiYmxvY2tzIjpbWzI1LCJlZDkyNjY1ZGQzZjQ2OWQ3MjVhNDA1MjdjODY3MDIzMTQ1NDk5OGE5ZTczNDM4OTkyYTk0OTIxOTk5YjM1YzgxIl1dfV1dfSwiYXV0aG9yaXphdGlvbiI6bnVsbCwibGF1bmNoIjoibGF1bmNoZXIifQ==",
+  "next": "0JDWCgWPcFjRxxXXHSER4/m8aEnsAKbNvbsy8Xg+cY/d2Y6cNiGub20zZI3iAoyFd9FJYgSxYH//sWpY2x94AnF1aWV0c2hpZnQvMQp0ZXN0LnNkawoyMDAwMDAwMDAwMDAxCnsiZm9ybWF0IjoicXVpZXRzaGlmdC9jb21wb25lbnRzLzEiLCJjb21wb25lbnRzIjpbeyJzY29wZSI6InVzZXIiLCJyZXF1aXJlcyI6eyJlbnRyeSI6InYyLjAuMCJ9LCJpZCI6ImRlc2t0b3AiLCJyb2xlIjoiYXBwIiwiZmlsZXMiOlsiYXBwLmV4ZSJdLCJ2ZXJzaW9uIjoidjIuMC4wIn0seyJzY29wZSI6InVzZXIiLCJyZXF1aXJlcyI6e30sImlkIjoiZW50cnkiLCJyb2xlIjoibGF1bmNoZXIiLCJmaWxlcyI6WyJsYXVuY2hlci5leGUiXSwidmVyc2lvbiI6InYyLjAuMCJ9LHsic2NvcGUiOiJ1c2VyIiwicmVxdWlyZXMiOnt9LCJpZCI6ImFzc2V0Iiwicm9sZSI6InJlc291cmNlIiwiZmlsZXMiOlsiZGF0YS50eHQiXSwidmVyc2lvbiI6InYxLjAuMCJ9XSwiaW1hZ2UiOnsiZm9ybWF0IjoicXVpZXRzaGlmdC9uYXRpdmUvMSIsInZlcnNpb24iOjIwMDAwMDAwMDAwMDEsIm9yaWdpbiI6MjAwMDAwMDAwMDAwMSwiZnJhbWV3b3JrIjoidGF1cmkiLCJlbnRyeSI6ImFwcC5leGUiLCJvcyI6IndpbjMyIiwiYXJjaCI6Ing2NCIsImVudHJpZXMiOltbImFwcC5leGUiLHsic2l6ZSI6NzYwMDEyOCwic2hhMjU2IjoiODNiYWJmZmY1YTNhODI0ZWMyMGEyYjAwNTYxZmM5YmY0MGFkMTcwNzAxOGJkM2E1NmY4M2NmZWJiNzYyZTc1OCIsImJsb2NrcyI6W1szNDEzMDksIjExY2E4MzlhYzYwODhkN2Q2ODVjN2E4NzBmOGExMTAyZWQ3NGMzN2Q5MjNkOWE4OTE2M2UxMTVhODY3NWE5NzgiXSxbMjczOTE4LCJmOWNmODk4MDJlNTlkNjZmYjcwZmMzZTUyNjVhMzQzN2U4YTQyN2I1NDZjMTA0MjFlMmM4M2RmMzc1NzQ0NDI2Il0sWzEwNDg1NzYsIjM1MmVhMzFhN2E2ZDBmMTBjNjRjYjM1MzJkNjMyNmNhZjlhN2NhMmRlZTE0ZjIwOGVmNmI2MzY4MTNkMTEzNTUiXSxbNTkwODY3LCJhOGIxOWM1ODBiYzk4NmNhNjM5MDUzNTAwNDA5NjU0ZTM1Zjk1NmFmYTA2N2FiMGQ5MGEzZGNjNjY1ZmE0MTc1Il0sWzI5MzM1NiwiZTVlYTQ2NWZiYzhkYWZiOTRhZjlkN2FjOTRlM2YwOGYwM2Y3ODNmYzBhYTcwODU2Zjc0YmRlOTM1MTcxZjllOCJdLFsxNDg4NTksIjBjNWQyZjZlZDg1NzZjZGJhYTgyYmMwODBjYmU1NWU1OWVmYTdjZTg3NjIxMTM4YjQ1ZDhjNTI4MWZmZjU0YTAiXSxbNDc5NTU1LCJmMmRiMGY2MWM4ZmU4YTFiY2QzMDRjNjE2ZTQzOTc2MmEwNzM0Y2UwMjQzMzMyOTIwZjFjYmJkZDljYWQ5MjJmIl0sWzc2OTQ4NywiY2ZiZWZmNGQ3ZTIyYmFlNGRiNTUyNmI3OGMxYTM3NjQ5YzM0N2EzOWY5N2NkZTEwMDk0MGI2OTQ4Y2JjMzQzYiJdLFsyMzM4OTYsIjIwMGZlZmJjNjZhMmE1N2Y0MmNjM2M0YjZhMjg1ZTI4MDMxNzhhZWUyZmJjNzdkNDhlY2Q5MWQyNzIxZDE0OWMiXSxbMjA3NDM0LCJjODM5MWRmZmQwMzk1YTU2MzgzNTQzYzBlODhiMjU3MzkwMTJiNzY0ZmVjZWM5NWYxOWU1MWM3ZGE1NTYyY2JkIl0sWzQxMTM3MywiYWEyNTkyNGVlZTk0YjBhMzc3M2UxMzBiMjI3MzBjMWUwZDZlYzAxZTUxNjhjZmNjNjdmYzMyNzk5ZDg1YzE1YyJdLFsyNTI2NTgsIjFjZjE2ZDBiOGRmYTI1NjQ3OTM1MGYzOTU3ZDE3Y2RlNDEzZThjZTVmZDc1ZTRjZTBiY2U5NWU2ODI3NDAyZmMiXSxbNjIzMTcyLCIwNjVkMmIzMmRlMWEwOThmOGEyODY1NzM4OGY2ZTQ0ZjRjYTlhYjZlZjNhNTExZjM4YTJjMmNkY2Q1YTYwMzU1Il0sWzE2NzY2MCwiZjk5OGQzMzU4NDE2MWVlMGZjYmY0NTdjNDFjNTMxNmM0MjcwNDhhMmQyOWZlMTMzYzUzYzNhYTRiZTkyNDgxZSJdLFsxMDQ4NTc2LCIwMmM1YjY3YmM3NWZiZGQyZTA0NWExNzI1YjdjMDI1MTMzM2ZkODYwODUzOWFmODY0NjkzYjdhNzg0MWVmMTFjIl0sWzEzMzM4NiwiZTk0OTAzNjExY2I4MTgwMjUzOGRiOWQ2Zjk3MDgzZmNjOGY0NzZmNTljNTNlODJlN2U0MTVkMDUxMzhhMjA4ZiJdLFs1NzYwNDYsIjAwZjY3NWVjNWVlMzJlMTAxNzkwMjBhNzc1MTNkNGY0MzkwYzhkY2FhYTMzNmY0OTMzZDY3YWRlZWY2YTI1MTgiXV19XSxbImxhdW5jaGVyLmV4ZSIseyJzaXplIjo3NjAwMTI4LCJzaGEyNTYiOiI4M2JhYmZmZjVhM2E4MjRlYzIwYTJiMDA1NjFmYzliZjQwYWQxNzA3MDE4YmQzYTU2ZjgzY2ZlYmI3NjJlNzU4IiwiYmxvY2tzIjpbWzM0MTMwOSwiMTFjYTgzOWFjNjA4OGQ3ZDY4NWM3YTg3MGY4YTExMDJlZDc0YzM3ZDkyM2Q5YTg5MTYzZTExNWE4Njc1YTk3OCJdLFsyNzM5MTgsImY5Y2Y4OTgwMmU1OWQ2NmZiNzBmYzNlNTI2NWEzNDM3ZThhNDI3YjU0NmMxMDQyMWUyYzgzZGYzNzU3NDQ0MjYiXSxbMTA0ODU3NiwiMzUyZWEzMWE3YTZkMGYxMGM2NGNiMzUzMmQ2MzI2Y2FmOWE3Y2EyZGVlMTRmMjA4ZWY2YjYzNjgxM2QxMTM1NSJdLFs1OTA4NjcsImE4YjE5YzU4MGJjOTg2Y2E2MzkwNTM1MDA0MDk2NTRlMzVmOTU2YWZhMDY3YWIwZDkwYTNkY2M2NjVmYTQxNzUiXSxbMjkzMzU2LCJlNWVhNDY1ZmJjOGRhZmI5NGFmOWQ3YWM5NGUzZjA4ZjAzZjc4M2ZjMGFhNzA4NTZmNzRiZGU5MzUxNzFmOWU4Il0sWzE0ODg1OSwiMGM1ZDJmNmVkODU3NmNkYmFhODJiYzA4MGNiZTU1ZTU5ZWZhN2NlODc2MjExMzhiNDVkOGM1MjgxZmZmNTRhMCJdLFs0Nzk1NTUsImYyZGIwZjYxYzhmZThhMWJjZDMwNGM2MTZlNDM5NzYyYTA3MzRjZTAyNDMzMzI5MjBmMWNiYmRkOWNhZDkyMmYiXSxbNzY5NDg3LCJjZmJlZmY0ZDdlMjJiYWU0ZGI1NTI2Yjc4YzFhMzc2NDljMzQ3YTM5Zjk3Y2RlMTAwOTQwYjY5NDhjYmMzNDNiIl0sWzIzMzg5NiwiMjAwZmVmYmM2NmEyYTU3ZjQyY2MzYzRiNmEyODVlMjgwMzE3OGFlZTJmYmM3N2Q0OGVjZDkxZDI3MjFkMTQ5YyJdLFsyMDc0MzQsImM4MzkxZGZmZDAzOTVhNTYzODM1NDNjMGU4OGIyNTczOTAxMmI3NjRmZWNlYzk1ZjE5ZTUxYzdkYTU1NjJjYmQiXSxbNDExMzczLCJhYTI1OTI0ZWVlOTRiMGEzNzczZTEzMGIyMjczMGMxZTBkNmVjMDFlNTE2OGNmY2M2N2ZjMzI3OTlkODVjMTVjIl0sWzI1MjY1OCwiMWNmMTZkMGI4ZGZhMjU2NDc5MzUwZjM5NTdkMTdjZGU0MTNlOGNlNWZkNzVlNGNlMGJjZTk1ZTY4Mjc0MDJmYyJdLFs2MjMxNzIsIjA2NWQyYjMyZGUxYTA5OGY4YTI4NjU3Mzg4ZjZlNDRmNGNhOWFiNmVmM2E1MTFmMzhhMmMyY2RjZDVhNjAzNTUiXSxbMTY3NjYwLCJmOTk4ZDMzNTg0MTYxZWUwZmNiZjQ1N2M0MWM1MzE2YzQyNzA0OGEyZDI5ZmUxMzNjNTNjM2FhNGJlOTI0ODFlIl0sWzEwNDg1NzYsIjAyYzViNjdiYzc1ZmJkZDJlMDQ1YTE3MjViN2MwMjUxMzMzZmQ4NjA4NTM5YWY4NjQ2OTNiN2E3ODQxZWYxMWMiXSxbMTMzMzg2LCJlOTQ5MDM2MTFjYjgxODAyNTM4ZGI5ZDZmOTcwODNmY2M4ZjQ3NmY1OWM1M2U4MmU3ZTQxNWQwNTEzOGEyMDhmIl0sWzU3NjA0NiwiMDBmNjc1ZWM1ZWUzMmUxMDE3OTAyMGE3NzUxM2Q0ZjQzOTBjOGRjYWFhMzM2ZjQ5MzNkNjdhZGVlZjZhMjUxOCJdXX1dLFsiZGF0YS50eHQiLHsic2l6ZSI6MjUsInNoYTI1NiI6ImVkOTI2NjVkZDNmNDY5ZDcyNWE0MDUyN2M4NjcwMjMxNDU0OTk4YTllNzM0Mzg5OTJhOTQ5MjE5OTliMzVjODEiLCJibG9ja3MiOltbMjUsImVkOTI2NjVkZDNmNDY5ZDcyNWE0MDUyN2M4NjcwMjMxNDU0OTk4YTllNzM0Mzg5OTJhOTQ5MjE5OTliMzVjODEiXV19XV19LCJhdXRob3JpemF0aW9uIjpudWxsLCJsYXVuY2giOiJsYXVuY2hlciJ9",
+  "runs": [
+    {
+      "before": {
+        "hwnd": 25364742,
+        "active": true,
+        "focus": 8068428,
+        "pid": 42192,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "trial": {
+        "hwnd": 39653954,
+        "active": true,
+        "focus": 8263630,
+        "pid": 65980,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false,
+        "image": "launcher.exe"
+      },
+      "after": {
+        "hwnd": 25364742,
+        "active": true,
+        "focus": 8068428,
+        "pid": 42192,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "cold": {
+        "hwnd": 13896302,
+        "active": true,
+        "focus": 4199412,
+        "pid": 31608,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false,
+        "image": "launcher.exe"
+      },
+      "crash": true,
+      "bytes": {
+        "phase": "verified",
+        "version": 2000000000001,
+        "offline": false,
+        "manifestBytes": 3164,
+        "totalBytes": 15200281,
+        "verifiedBytes": 15200281,
+        "reusedBytes": 7874071,
+        "resumedBytes": 0,
+        "downloadedBytes": 7326210,
+        "localBytes": 0,
+        "requests": 16
+      },
+      "tag": "v1.0.0",
+      "activeSDK": "1.0.1",
+      "events": [
+        {
+          "phase": "idle",
+          "pid": 42192
+        },
+        {
+          "phase": "preparing",
+          "pid": 42192
+        },
+        {
+          "phase": "switching",
+          "pid": 42192
+        },
+        {
+          "phase": "observing",
+          "pid": 65980
+        },
+        {
+          "phase": "recovering",
+          "pid": 65980
+        },
+        {
+          "phase": "idle",
+          "pid": 42192
+        },
+        {
+          "phase": "closed",
+          "pid": 42192
+        },
+        {
+          "phase": "idle",
+          "pid": 31608
+        },
+        {
+          "phase": "closed",
+          "pid": 31608
+        }
+      ],
+      "transactions": [
+        "backup",
+        "restore:recovering"
+      ],
+      "networkBytes": 7326210,
+      "retained": {
+        "direction": "forward",
+        "end": 20,
+        "start": 20,
+        "text": "周末去看海，记得带上相机。版本一起切换。",
+        "top": 0
+      },
+      "finalText": "周末去看海，记得带上相机。版本一起切换。继续。",
+      "diagnostic": "restored"
+    },
+    {
+      "before": {
+        "hwnd": 25495814,
+        "active": true,
+        "focus": 4264948,
+        "pid": 25340,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "trial": {
+        "hwnd": 4590784,
+        "active": true,
+        "focus": 16846872,
+        "pid": 31928,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false,
+        "image": "launcher.exe"
+      },
+      "after": {
+        "hwnd": 4590784,
+        "active": true,
+        "focus": 16846872,
+        "pid": 31928,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false
+      },
+      "cold": {
+        "hwnd": 84871856,
+        "active": true,
+        "focus": 37422040,
+        "pid": 71376,
+        "visible": true,
+        "rect": [
+          1370,
+          609,
+          2469,
+          1490
+        ],
+        "minimized": false,
+        "maximized": false,
+        "image": "launcher.exe"
+      },
+      "crash": false,
+      "bytes": {
+        "phase": "verified",
+        "version": 2000000000001,
+        "offline": false,
+        "manifestBytes": 3164,
+        "totalBytes": 15200281,
+        "verifiedBytes": 15200281,
+        "reusedBytes": 7874071,
+        "resumedBytes": 32769,
+        "downloadedBytes": 7293441,
+        "localBytes": 0,
+        "requests": 16
+      },
+      "tag": "v2.0.0",
+      "activeSDK": "1.0.1",
+      "events": [
+        {
+          "phase": "idle",
+          "pid": 25340
+        },
+        {
+          "phase": "preparing",
+          "pid": 25340
+        },
+        {
+          "phase": "idle",
+          "pid": 25340
+        },
+        {
+          "phase": "preparing",
+          "pid": 25340
+        },
+        {
+          "phase": "idle",
+          "pid": 25340
+        },
+        {
+          "phase": "preparing",
+          "pid": 25340
+        },
+        {
+          "phase": "idle",
+          "pid": 25340
+        },
+        {
+          "phase": "preparing",
+          "pid": 25340
+        },
+        {
+          "phase": "idle",
+          "pid": 25340
+        },
+        {
+          "phase": "preparing",
+          "pid": 25340
+        },
+        {
+          "phase": "switching",
+          "pid": 25340
+        },
+        {
+          "phase": "observing",
+          "pid": 31928
+        },
+        {
+          "phase": "idle",
+          "pid": 31928
+        },
+        {
+          "phase": "closed",
+          "pid": 31928
+        },
+        {
+          "phase": "idle",
+          "pid": 71376
+        },
+        {
+          "phase": "closed",
+          "pid": 71376
+        }
+      ],
+      "transactions": [
+        "backup"
+      ],
+      "networkBytes": 7326210,
+      "retained": {
+        "direction": "forward",
+        "end": 20,
+        "start": 20,
+        "text": "周末去看海，记得带上相机。版本一起切换。",
+        "top": 0
+      },
+      "finalText": "周末去看海，记得带上相机。版本一起切换。",
+      "diagnostic": null
+    }
+  ],
+  "automatic": {
+    "before": {
+      "hwnd": 14092910,
+      "active": true,
+      "focus": 37487576,
+      "pid": 32588,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false
+    },
+    "after": {
+      "hwnd": 44962068,
+      "active": true,
+      "focus": 8720298,
+      "pid": 64712,
+      "visible": true,
+      "rect": [
+        1370,
+        609,
+        2469,
+        1490
+      ],
+      "minimized": false,
+      "maximized": false,
+      "image": "launcher.exe"
+    },
+    "beforePublish": 1,
+    "polls": 2,
+    "decisions": [
+      "selected",
+      "activated"
+    ],
+    "state": {
+      "direction": "forward",
+      "end": 18,
+      "start": 18,
+      "text": "周末去看海，记得带上相机。定时检查。",
+      "top": 0
+    },
+    "restored": {
+      "direction": "forward",
+      "end": 18,
+      "start": 18,
+      "text": "周末去看海，记得带上相机。定时检查。",
+      "top": 0
+    },
+    "intervalMs": 1000,
+    "version": "v2.0.0"
+  }
+}

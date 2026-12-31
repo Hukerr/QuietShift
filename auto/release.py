@@ -16,7 +16,7 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0-rc.6'
+VERSION = '1.0.0-rc.7'
 STEM = 'quietshift-auto-'+VERSION
 SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
@@ -30,12 +30,14 @@ DIAGNOSTICS = 'index.cjs issue.cjs prompt.cjs prompt.ps1 journal.cjs reason.cjs'
 KIT_FILES = ('.gitattributes AGENTS.md README.md LICENSE package.json doctor.cjs index.cjs common.cjs publish.cjs github.cjs '
              'start.cjs workflow.yml 报错弹窗演示.cmd runtime.cjs native.cjs')
 BOOTSTRAP = 'format.cjs install.cjs loader.cjs probe.cjs store.cjs switch.cjs clock.cjs sdk-clock.cjs controls.cjs policy.cjs trust.json'.split()
+COMPONENTS = ('DESIGN.md bridge.cjs build.cjs desktop.cjs https.cjs index.cjs installer.ps1 machine.cjs manifest.cjs '
+              'slots.cjs windows.cjs gate/main.go gate/elevate_linux.go gate/elevate_windows.go').split()
 SOURCES = {
     '': 'AGENTS.md LICENSE README.md SECURITY.md CONTRIBUTING.md PROTOCOL.md .gitattributes',
     '.github/workflows/': 'checks.yml sdk-channel.yml',
     'docs/': 'getting-started.md frameworks.md releasing.md diagnostics.md sdk-updates.md checks.md',
     'auto/maintainer/': 'README.md key.cjs runtime-files.json pack.cjs deliver.cjs',
-    'auto/native/': 'README.md quietshift.go quietshift_windows.go quietshift.rs',
+    'auto/native/': 'README.md components.md components.rs admin.rs migration.rs quietshift.go quietshift_windows.go quietshift.rs',
     'node/': 'README.md bin.cjs index.cjs index.d.ts owner.cjs package.json wire.cjs',
     'tests/': 'node.test.cjs',
     'examples/': 'stream.mjs stream-host.mjs stream-scenario.mjs',
@@ -43,10 +45,11 @@ SOURCES = {
     'auto/': 'README.md VALIDATION.md demo.py deps.py release.py shortcut.py',
     'auto/demo/': 'Cargo.toml Cargo.lock build.rs src/main.rs icon.ico tauri.conf.json launcher.rs run.cjs v2.js',
     'auto/demo/ui/': 'index.html note.css sea.svg note.js edition.js',
-    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json clock.json sdk-clock.json',
+    'auto/evidence/': 'diagnostics.png note1.png note2.png success.json rollback.json pipeline.json sdk.json clock.json sdk-clock.json components.json',
     'auto/tests/': ('auto.test.cjs diagnostics.test.cjs prompt.cjs prompt.py notes.cjs other.cjs pipeline.cjs '
                     'pipeline.py window.py exe.py dual.cjs sdk.test.cjs sdk-fixture.cjs sdk_audit.py native.py clock.test.cjs '
-                    'sdk-clock.test.cjs doctor.test.cjs'),
+                    'sdk-clock.test.cjs doctor.test.cjs components.test.cjs component-windows.cjs components-native.py '
+                    'components_audit.py gate_test.go windeck.py'),
     'integration/tests/': 'isolate.py customer.py native.py bytes.js lines.js driver.js',
     'integration/leaf/': 'package.json main.cjs index.html editor.js paper.css vendor/markdown-it.umd.min.js vendor/LICENSE',
     'platforms/': 'example/paper.py tests/probe.py',
@@ -69,6 +72,8 @@ def toolkit():
     need(read(ROOT/'LICENSE') == result['LICENSE'], 'License')
     for name in BOOTSTRAP:
         result['bootstrap/'+name] = read(KIT/'bootstrap'/name)
+    for name in COMPONENTS:
+        result['components/'+name] = read(KIT/'components'/name)
     for name in DIAGNOSTICS:
         result['diagnostics/'+name] = read(KIT/'diagnostics'/name)
     for name, value in files().items():
@@ -230,14 +235,20 @@ def prior(app):
         return 4
     if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
         return 5
+    if json.loads(read(app/'editor/package.json')).get('version') == '1.0.0-rc.6':
+        return 6
     return None
 
 
 def verify_prior(out, app, number):
     # Identify installers only by exact archived bytes, never just a version flag.
     stem = f'quietshift-auto-1.0.0-rc.{number}'
-    # Pin the previous launcher independently of the current scheduling code.
+    # Pin prior kits independently of the current installation code.
     hashes = {
+        'kit': '36bbe7bb60bb27b86e1740bdebd411c069eadec10a4a33b007e99e66fcabf1c8',
+        'source': 'b6d744c326a9e0c657ac7104ec6d27401b79aa03334478cdb0d0483cb3a12be8',
+        'win-x64': '9aabfd99d1e5c19480db0107eac1eb26d0fbe4911568ebc03894b20a050e04f5',
+    } if number == 6 else {
         'kit': 'c39b741f04afc19f5dfdb04b9fdc3c1e944b1df7f036e4d95835d6f2731a81db',
         'source': '6a86c058e7da999094b4b34abce770a798422e6d19f0f0042c79060b4aa0db4d',
         'win-x64': '141fbb00c9a94a76985b8c58fc18d1c9e5cefef8a5c75dda232ac2b04b64e004',
@@ -276,7 +287,8 @@ def release(out, app, create):
     if number := prior(app):
         need(not create, 'Use a fresh demo build to archive a new version')
         return verify_prior(out, app, number)
-    subprocess.run([sys.executable, '-B', '-X', 'utf8', HERE/'tests/sdk_audit.py'], check=True)
+    for script in ('sdk_audit.py', 'components_audit.py'):
+        subprocess.run([sys.executable, '-B', '-X', 'utf8', HERE/'tests'/script], check=True)
     kit = toolkit()
     source = sources(kit)
     demo = portable(app, kit)

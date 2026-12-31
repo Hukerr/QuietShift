@@ -18,6 +18,10 @@
 
 **已经用 CI 创建 Release？** GitHub 默认 `GITHUB_TOKEN` 创建的事件通常不会触发另一个工作流。可在现有发布任务中直接执行下文的 `release` 签发命令并部署到 HTTPS，或按 [GitHub 事件规则](https://docs.github.com/actions/using-workflows/triggering-a-workflow)使用有适当权限的 GitHub App。`node quietshift-auto github` 只处理真实的正式 Release 事件，会核对仓库、标签和检出的提交。
 
+## 原生多组件发布
+
+RC7 起，已有原生项目可以增加 `quietshift.components.json`。清单指定所有组件、最低版本和安装范围。新客户端改查同目录的 `components.qsu`，旧客户端继续查 `latest.qsu`。需要迁移时用指定标签单独提供兼容的旧单文件宿主。不会自动把多文件包交给旧入口。保留更新分支的旧文件，先核对[签发、迁移和授权流程](../auto/native/components.md)。
+
 ## 客户端何时生效
 
 1. 标准 `start.cjs` 启动后检查，运行中默认间隔 15 分钟并加少量随机延迟。RC5 起可[随时调整或关闭](checks.md)。更新入口位于 `quietshift.auto.json` 的 `url`。公开仓库默认使用 `https://raw.githubusercontent.com/owner/repo/quietshift-updates/latest.qsu`。

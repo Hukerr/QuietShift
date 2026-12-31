@@ -71,9 +71,11 @@ fn main() {
 ```
 
 4. 页面就绪后调用一次 `window.quietshift.registerState({ capture, restore, isBusy, onActive, healthCheck })`。每次用户编辑后调用 `window.quietshift.changed()`。接口见[类型声明](../studio/tauri/adapter.d.ts)。晴笺里的 `healthCheck` 对特定演示版本做了断言，移植时请换成业务可用性检查。
-5. 先构建前端和正式应用本体，在项目根目录准备 `app.exe`。执行 `node quietshift-auto init --kind tauri --entry app.exe`。若二进制不在 Git 中，在生成的工作流 **Sign and deliver 之前**补上相同构建步骤，把产物放到指定路径。更新对象是已适配的程序本体。安装包、MSI 和运行时由原安装渠道维护。
+5. 先构建前端和正式应用本体，在项目根目录准备 `app.exe`。执行 `node quietshift-auto init --kind tauri --entry app.exe`。若二进制不在 Git 中，在生成的工作流 **Sign and deliver 之前**补上相同构建步骤，把产物放到指定路径。更新对象是已适配的程序本体。单宿主方案的安装器和运行时由原安装渠道维护。应用私有运行时也可纳入[原生组件集合](../auto/native/components.md)。
 
 ## 复杂应用与 WinDeck
+
+若实际启动的管理员助手仍停留在首装版本，先看[旧入口与串流指令不兼容的原因及迁移步骤](../auto/native/components.md#windeck-迁移步骤)。
 
 [WinDeck](https://github.com/Hukerr/windeck) 是 Windows 上的实际接入案例。它复用了 QuietShift 的更新清单签名、资源块和更新分支，使用自己的 Rust 宿主管理单实例、托盘、窗口和数据交接。它还验证项目签名，并由受控的签名工作站发版。它的检查周期、运行时和授权流程与标准 Auto 模板不同。
 

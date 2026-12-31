@@ -27,6 +27,12 @@
 
 应用应提供可序列化的草稿、选区等状态，在写数据库、支付或处理独占操作时报告忙碌，并在恢复失败时拒绝接管。已提交的数据、数据库迁移和长任务归业务程序管理。只把运行时依赖放在安装端，勿把私钥交给客户端。
 
+## 可选　应用与原生组件一起更新
+
+RC7 支持 Windows 和 Linux 的原生组件集合。已有 `tauri` 项目增加 `quietshift.components.json` 后，`bundle` 会生成 `component-base.qsu`，`release` 和 `github` 会发布 `components.qsu`。安装后执行 `node quietshift-auto doctor --installed ../my-app --expect components` 核对产物。没有组件清单的原有项目继续使用单宿主方式。
+
+机器文件只由安装器预置的授权程序或受信服务写入，普通 GUI 保持标准用户权限。旧客户端需要先确认能否委派启动，必要时通过一次签名迁移安装引入新入口。不要把下载缓存里的程序直接交给 UAC。请先读[设计与权限要求](components/DESIGN.md)和[完整接入示例](https://github.com/Hukerr/QuietShift/blob/main/auto/native/components.md)。
+
 ## 可选　设置应用检查间隔
 
 RC5 起，新项目给 `init` 加 `--interval 15m --checks-ui`。前者设置默认间隔，后者允许活动窗口读写用户偏好。设置页面由应用自己提供。老项目替换工具目录，保留原密钥与配置，用 `node quietshift-auto checks 5m` 指定应用默认值。需要窗口接口时在 `quietshift.auto.json` 中加 `"checksUI": true`。随可信安装包分发一次新启动器。

@@ -7,7 +7,7 @@
 在仓库根目录使用 Git 和 Node.js 24.5+ 执行。以下命令使用源码和临时目录，不依赖已有的 `dist/` 或 npm 安装。
 
 ```sh
-node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs
 node --test tests/node.test.cjs
 node examples/stream.mjs
 ```
@@ -23,6 +23,8 @@ python -B -X utf8 integration/tests/isolate.py node examples/quickstart/run.cjs 
 组件 SDK 的 Python 测试需要 `cryptography>=42`。若要在独立的工作副本内构建 0.2.0 安装包，请准备 npm、pip 和 setuptools 70.1+，再执行 `python -B -X utf8 tools/check.py`。此命令会写入本地 `dist/`。
 
 Windows 的 `python -B -X utf8 auto/tests/prompt.py` 在独立桌面测试真实选择窗口。它替换所有发帖和打开网页的动作，不会向 GitHub 发送报告。
+
+原生组件测试使用本地测试密钥。`python -B -X utf8 auto/tests/components_audit.py` 离线核对签名、下载量与窗口回退。编译 Rust、Go 并验证实际旧版清单的可选步骤见[验证记录](auto/VALIDATION.md)。请在隔离系统验证真实安装授权，回归脚本不请求 UAC。
 
 ## 找到对应代码
 

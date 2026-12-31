@@ -8,6 +8,7 @@
 | --- | --- |
 | 应用已有 `quietshift.auto.json`，需要检查或修改 | [只读核对与命令表](auto/quietshift-auto/AGENTS.md) |
 | 希望 QuietShift 自己更新，普通用户看不到 SDK 间隔 | [SDK 策略与后台检查](docs/sdk-updates.md) |
+| 启动器、管理员助手、服务或 DLL 落后，正在迁移单文件用户 | [原生多组件、权限与 WinDeck 迁移](auto/native/components.md) |
 | 正在改 WinDeck、AirPane 或自管更新器 | [原生迁移、网络恢复与验收](auto/native/README.md) |
 | 应用想让用户选择软件版本检查频率 | [应用检查设置](docs/checks.md) |
 | 第一次接入，尚无受信入口 | [首次接入](docs/getting-started.md) · [框架适配](docs/frameworks.md) |

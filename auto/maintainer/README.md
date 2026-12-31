@@ -15,7 +15,7 @@
 2. 在 Windows 和 Linux 跑下面的单元测试，完成[实机验证](../VALIDATION.md)。确认发布提交已经推送并通过 CI，签名工作树干净，最好从已审核提交新建干净克隆。示例中 `v1.0.0` 换成实际标签，输出路径必须不存在。
 
 ```sh
-node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs
+node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs
 node auto/maintainer/pack.cjs sign ../auto-v1.qsu v1.0.0
 node auto/maintainer/pack.cjs check ../auto-v1.qsu v1.0.0
 python -B -X utf8 auto/tests/sdk_audit.py --signed ../auto-v1.qsu
