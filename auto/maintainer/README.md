@@ -12,12 +12,12 @@
 ## 每个兼容正式版
 
 1. 使用比当前通道更高的正式版本。更新 `auto/quietshift-auto/package.json`，对齐发布验证工具、变更记录和文件清单。保留兼容的 API 1、首次安装信任、应用签名和缓存协议。新版运行时要能在已发出的旧引导器上运行。破坏性变更走新接口和新首包。
-2. 在 Windows 和 Linux 跑下面的单元测试，完成[实机验证](../VALIDATION.md)。确认发布提交已经推送并通过 CI，签名工作树干净，最好从已审核提交新建干净克隆。示例中 `v1.0.0` 换成实际标签，输出路径必须不存在。
+2. 在 Windows 和 Linux 跑下面的单元测试，完成[实机验证](../VALIDATION.md)。确认发布提交已经推送并通过 CI，签名工作树干净，最好从已审核提交新建干净克隆。示例中 `v1.1.0` 换成实际标签，输出路径必须不存在。
 
 ```sh
 node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs auto/tests/sdk.test.cjs auto/tests/clock.test.cjs auto/tests/sdk-clock.test.cjs auto/tests/doctor.test.cjs auto/tests/components.test.cjs
-node auto/maintainer/pack.cjs sign ../auto-v1.qsu v1.0.0
-node auto/maintainer/pack.cjs check ../auto-v1.qsu v1.0.0
+node auto/maintainer/pack.cjs sign ../auto-v1.qsu v1.1.0
+node auto/maintainer/pack.cjs check ../auto-v1.qsu v1.1.0
 python -B -X utf8 auto/tests/sdk_audit.py --signed ../auto-v1.qsu
 ```
 

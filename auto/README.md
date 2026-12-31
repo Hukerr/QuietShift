@@ -1,6 +1,6 @@
 # QuietShift Auto
 
-**开发者发正式版，客户端自己更新。** 这是 QuietShift Auto 1.0.0 正式版的默认用法。
+**开发者发正式版，客户端自己更新。** 这是 QuietShift Auto 1.1.0 正式版的默认用法。
 
 已有项目请从 [AI 维护手册](quietshift-auto/AGENTS.md) 开始。它包括只读检查、SDK 自更新、应用更新和原生宿主的分步验收。工具包内附同一份文件。
 
@@ -32,7 +32,7 @@ node quietshift-auto init
 
 在已有原生应用中增加 `quietshift.components.json`，声明程序、启动器、管理员助手、服务及依赖的最低版本。安装器先交付可信入口，后续正式版按同一份清单验签、增量下载、试用和回退。涉及机器目录时需要正常授权。旧单文件入口可先收一次迁移宿主。[WinDeck 示例与接入手册](native/components.md)
 
-**同一份 EXE 兼任多个角色**时，当前源码可以一次生成新旧两份签名清单。Go / WebView2 应用可先引入离线验证，再按需接入临时监督器的更新事务和机器组件回执。请从 [便携版步骤](native/portable.md) 和 [Doctor](../docs/doctor.md) 开始。正式版 1.0.0 的发布工具尚未包含这些增量。
+**同一份 EXE 兼任多个角色**时，1.1.0 可以一次生成新旧两份签名清单。Go / WebView2 应用可先引入离线验证，再按需接入临时监督器的更新事务和机器组件回执。请从 [便携版步骤](native/portable.md) 和 [Doctor](../docs/doctor.md) 开始。从 1.0.0 升级时，先更新签发工具。Go 和 Rust 接口请从源码包引入应用并重新编译。
 
 ## 让 QuietShift 自己更新
 

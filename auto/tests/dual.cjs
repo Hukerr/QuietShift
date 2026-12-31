@@ -1,6 +1,7 @@
 'use strict';
 // Run only under integration/tests/isolate.py. TLS trust is process-local.
-const {fixture,read}=require('./sdk-fixture.cjs');
+const {fixture,read,nextSDK}=require('./sdk-fixture.cjs');
+const [first,badHealth,fixed,deferred,badBoot]=[1,2,3,4,5].map(nextSDK);
 const fs=require('node:fs'),path=require('node:path'),https=require('node:https');
 const {once}=require('node:events');
 const {setTimeout:delay}=require('node:timers/promises');
@@ -55,8 +56,8 @@ async function run() {
     f=fixture(tmp,url+'/sdk','tauri',bytes(path.join(hosts,'v1.exe')));
     const installed=path.join(f.app,'base.qsu');
     const hash=DIGEST(bytes(installed));
-    const first=await qs.release(f.src,'v1.0.0',f.out,f.key);
-    a.equal(first.sha256,hash);
+    const initial=await qs.release(f.src,'v1.0.0',f.out,f.key);
+    a.equal(initial.sha256,hash);
     const source=url+'/app/latest.qsu';
     const start=()=>f.start().openAuto(f.app,{source,home:f.home,checkInterval:235,
       quietMs:200,observeMs:1300,prompt:false,
@@ -64,7 +65,7 @@ async function run() {
       onSDK:r=>{if(!['unchanged','quarantined'].includes(r.type))events.push({at:at(),sdk:r.type,version:r.version});},
       onRelease:r=>events.push({at:at(),app:r.type}),onError:e=>events.push({at:at(),error:e.name}),
       onDiagnostic:({record})=>faults.push(record)});
-    sdk=f.make('1.0.1',instrument('1.0.1'));
+    sdk=f.make(first,instrument(first));
     const valid=Buffer.from(sdk);
     sdk[51]^=1;
     const capture=async()=>(await app.job({})).result;
@@ -98,14 +99,14 @@ async function run() {
     a.equal(sdkCalls().length,1);
     sdk=valid;
     await reconnect(200);
-    await until(()=>seen('1.0.1'));
+    await until(()=>seen(first));
     await reconnect(304);
     await until(()=>calls.some(c=>c.part==='sdk' && c.status===304));
     const handover=inspect(app.status().pid);
     a.equal(handover.hwnd,window.hwnd);
     a.equal(app.status().pid,before.pid);
     a.equal(app.status().version,v);
-    a.equal(app.sdk.status().active,'1.0.1');
+    a.equal(app.sdk.status().active,first);
     a.deepEqual((await capture()).state,typed.state);
     a(handover.active&&handover.visible&&window.active);
     await until(()=>!app.checks.status().checking);
@@ -115,12 +116,12 @@ async function run() {
     unavailable=true;
     await reconnect(503);
     unavailable=false;
-    a.equal(app.sdk.status().active,'1.0.1');
+    a.equal(app.sdk.status().active,first);
     a.equal(app.status().pid,before.pid);
-    sdk=f.make('1.0.2','module.exports.health=()=>false');
+    sdk=f.make(badHealth,'module.exports.health=()=>false');
     await reconnect(200,1100);
-    await until(()=>app.sdk.status().blocked==='1.0.2');
-    a.equal(app.sdk.status().active,'1.0.1');
+    await until(()=>app.sdk.status().blocked===badHealth);
+    a.equal(app.sdk.status().active,first);
     a.equal(app.status().pid,before.pid);
     a.equal(events.filter(e=>e.host).length,1);
     a(!calls.some(c=>c.part==='app' && c.sha!==hash));
@@ -128,18 +129,18 @@ async function run() {
     const fixedAt=at();
     const badCount=events.filter(e=>e.sdk==='rollback').length;
     a.equal(badCount,1);
-    sdk=f.make('1.0.3',instrument('1.0.3'));
+    sdk=f.make(fixed,instrument(fixed));
     await reconnect(200);
-    await until(()=>app.sdk.status().active==='1.0.3');
+    await until(()=>app.sdk.status().active===fixed);
     await delay(550);
     a.equal(app.checks.status().choice,'off');
     a.equal(app.checks.status().nextCheckAt,null);
     a.equal(calls.filter(c=>c.part==='app').length,quiet);
-    a(!seen('1.0.3'));
+    a(!seen(fixed));
     const resumedPolling={at:at(),...await app.checks.reset()};
-    await until(()=>seen('1.0.3'));
+    await until(()=>seen(fixed));
     a.equal(app.status().pid,before.pid);
-    a.equal(app.sdk.status().active,'1.0.3');
+    a.equal(app.sdk.status().active,fixed);
     const held=await capture();
     a.deepEqual(held.state,typed.state);
     const restored=inspect(before.pid);
@@ -149,14 +150,14 @@ async function run() {
     await qs.release(f.src,'v2.0.0',f.out,f.key);
     await until(()=>app.status().phase==='observing');
     // This generation must wait for the simultaneous application trial.
-    sdk=f.make('1.0.4',instrument('1.0.4'));
+    sdk=f.make(deferred,instrument(deferred));
     await reconnect(200);
-    await until(()=>app.sdk.status().pending==='1.0.4');
+    await until(()=>app.sdk.status().pending===deferred);
     a.equal(app.status().phase,'observing');
-    a.equal(app.sdk.status().active,'1.0.3');
-    await until(()=>seen('1.0.4'));
+    a.equal(app.sdk.status().active,fixed);
+    await until(()=>seen(deferred));
     a.equal(app.status().version,qs.serial('2.0.0'));
-    a.equal(app.sdk.status().active,'1.0.4');
+    a.equal(app.sdk.status().active,deferred);
     const newHost=inspect(app.status().pid);
     a(newHost.active && newHost.visible && newHost.hwnd!==window.hwnd);
     const upgraded=await capture();
@@ -167,11 +168,11 @@ async function run() {
     a.equal(DIGEST(bytes(installed)),hash);
     // Hot polling can be healthy even if a later full host startup fails.
     // Fail *after* opening the desktop to exercise its lock and process cleanup.
-    sdk=f.make('1.0.5',instrument('1.0.5')+
+    sdk=f.make(badBoot,instrument(badBoot)+
       ";module.exports.openAuto=async(...args)=>{await openAuto(...args);throw Error('cold failure')}");
     await reconnect(200);
-    await until(()=>seen('1.0.5'));
-    a.equal(app.sdk.status().active,'1.0.5');
+    await until(()=>seen(badBoot));
+    a.equal(app.sdk.status().active,badBoot);
     a.equal(app.sdk.status().host,BUNDLED);
     await app.checks.set('5m');
     a.equal(app.status().pid,newHost.pid);
@@ -179,14 +180,14 @@ async function run() {
     await new Promise(resolve=>server.close(resolve));
     const offlineAt=at();
     app=await start();
-    a.equal(app.sdk.status().host,'1.0.4');
+    a.equal(app.sdk.status().host,deferred);
     a.equal(app.checks.status().choice,'5m');
     a.equal(app.checks.status().intervalMs,300000);
-    a.equal(app.sdk.status().active,'1.0.4');
-    a.equal(app.sdk.status().blocked,'1.0.5');
-    a.equal(events.filter(e=>e.sdk==='rollback'&&e.version==='1.0.5').length,1);
+    a.equal(app.sdk.status().active,deferred);
+    a.equal(app.sdk.status().blocked,badBoot);
+    a.equal(events.filter(e=>e.sdk==='rollback'&&e.version===badBoot).length,1);
     // With a 5 minute user preference, allow the startup jitter to elapse.
-    await until(()=>app.checks.status().failures===1 && bytes(marker).toString().trim().endsWith('1.0.4'));
+    await until(()=>app.checks.status().failures===1 && bytes(marker).toString().trim().endsWith(deferred));
     const coldSDK=app.sdk.status();
     const timing={stoppedPolling,resumedPolling,cold:app.checks.status()};
     a.equal((await capture()).version,'2.0');

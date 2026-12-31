@@ -4,7 +4,9 @@ const {generateKeyPairSync}=require('node:crypto');
 const {root,sign}=require('../maintainer/pack.cjs');
 const qs=require('../quietshift-auto');
 const {wire}=require('../quietshift-auto/common.cjs');
-const {ID,version}=require('../quietshift-auto/bootstrap/format.cjs');
+const {ID,version,BUNDLED}=require('../quietshift-auto/bootstrap/format.cjs');
+const base=version(BUNDLED);
+const nextSDK=n=>[base.major,base.minor,base.patch+n].join('.');
 
 const json=(file,value)=>fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');
 const read=file=>JSON.parse(fs.readFileSync(file));
@@ -46,4 +48,4 @@ function testProject(t,source) {
   t.after(()=>fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5}));
   return fixture(tmp,source);
 }
-module.exports={fixture,testProject,read,json};
+module.exports={fixture,testProject,read,json,nextSDK};

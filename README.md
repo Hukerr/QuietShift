@@ -4,7 +4,7 @@
 
 QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Electron、Tauri 2 和 Python/Tk**。默认走 GitHub Releases，也能连接你自己的 HTTPS 更新源。无需注册服务或部署管理后台。
 
-[**1.0.0 正式版**](https://github.com/Hukerr/QuietShift/releases/tag/v1.0.0) · [开发者工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-kit.zip) · [Windows x64 演示](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-win-x64.zip) · [源码及原生示例](https://github.com/Hukerr/QuietShift/releases/download/v1.0.0/quietshift-auto-1.0.0-source.zip)
+[**1.1.0 正式版**](https://github.com/Hukerr/QuietShift/releases/tag/v1.1.0) · [开发者工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-kit.zip) · [Windows x64 演示](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-win-x64.zip) · [源码及原生示例](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-source.zip)
 
 [本机试跑](#本机试跑) · [接入自己的软件](docs/getting-started.md) · [按框架看示例](docs/frameworks.md) · [发版和排错](docs/releasing.md) · [WinDeck 实例](https://github.com/Hukerr/windeck/blob/85e56cedf000815f29e476ee55e64a627bbe183a/docs/quietshift.md)
 
@@ -16,7 +16,7 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 
 ## Windows 便携版与 Go 原生接入
 
-**当前源码新增，尚未发布。** 上面的 1.0.0 下载链接仍指向原正式版。一个 EXE 兼任主程序、管理员助手和服务时，可用 [便携版迁移指南](auto/native/portable.md) 和 [可运行的验签示例](auto/native/examples/verify.go)。构建一次，按原应用密钥同时签发 `latest.qsu` 和 `components.qsu`，在更新分支用一次快进提交发布，共用分块。旧用户沿原地址升级，无需额外制作迁移程序。
+**1.1.0 新增便携版双清单。** 一个 EXE 兼任主程序、管理员助手和服务时，可用 [便携版迁移指南](auto/native/portable.md) 和 [可运行的验签示例](auto/native/examples/verify.go)。构建一次，按原应用密钥同时签发 `latest.qsu` 和 `components.qsu`，在更新分支用一次快进提交发布，共用分块。旧用户沿原地址升级，无需额外制作迁移程序。
 
 已有 Go / WebView2 监督器可以单独引入离线验签，也可复用下载、备份、试用、回退和进程中断恢复。系统服务仍需项目的受信管理端配合。用 [Doctor](docs/doctor.md) 分开检查项目配置、宿主调度、签名清单和运行回执，保留用户选择的应用周期。
 
@@ -35,7 +35,7 @@ QuietShift 是一个免费、MIT 开源的桌面应用更新 SDK。支持 **Elec
 **从源码试跑**。准备 Git、Node.js 24.5+、带 Tk 的 Python 3.11+ 和可用的图形桌面。
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/Hukerr/QuietShift.git
+git clone --branch v1.1.0 --depth 1 https://github.com/Hukerr/QuietShift.git
 cd QuietShift
 node examples/quickstart/run.cjs
 ```
@@ -76,7 +76,9 @@ node examples/quickstart/run.cjs
 
 ## 应用不发版时，QuietShift 也能更新吗
 
-**可以，默认关闭，由开发者开启。** 已安装 RC4 至 RC7 标准引导器、启用 `compatible` 或 `patch` 的应用，可以独立接收签名的 1.0.0 运行时。应用版本保持不变。更新检查逻辑可在空闲时接手，完整宿主在下次自然启动时加载。
+**可以，默认关闭，由开发者开启。** 从 RC4 到 1.0.0 的标准引导器启用 `compatible` 后，可以独立接收签名的 1.1.0 运行时。内置 1.0.x 且选择 `patch` 的应用会留在 1.0 系列。应用版本保持不变。
+
+**要使用这次新增的双清单和 Doctor**，请更新开发机与 CI 的[工具包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-kit.zip)。Go 和 Rust 接口在[源码包](https://github.com/Hukerr/QuietShift/releases/download/v1.1.0/quietshift-auto-1.1.0-source.zip)的 `auto/native/`，需要编译进应用。
 
 尚未开启的项目可在应用仓库运行 `node quietshift-auto sdk compatible`，再用原密钥重打并分发一次带新引导器的安装包。固定启动器、开发工具和需要系统授权的组件仍由应用方交付。
 
@@ -100,7 +102,7 @@ node examples/quickstart/run.cjs
 
 ## 项目状态与入口
 
-当前正式版为 **QuietShift Auto 1.0.0**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
+当前正式版为 **QuietShift Auto 1.1.0**。Windows x64 已做窗口交接与故障恢复实测。Linux 有协议及发布测试，其他桌面环境还需在你的目标机器验收。先选一个测试应用，再逐步推给真实用户。
 
 - [发版、私有 HTTPS、回退与排错](docs/releasing.md) · [安全说明](SECURITY.md) · [验证记录](auto/VALIDATION.md)
 - [组件更新与流式任务](examples/stream.mjs) · [持久后台任务](integration/TASKS.md) · [分块传输](integration/TRANSFER.md)

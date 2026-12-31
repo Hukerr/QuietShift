@@ -66,6 +66,8 @@ def audit(proof):
           and b['image'] == 'launcher.exe', 'automatic handover')
     check(timed['state'] == timed['restored'] and timed['state']['text'].endswith('定时检查。')
           and timed['state']['end'] == timed['state']['start'] == len(timed['state']['text']), 'automatic draft')
+    # The original RC7 receipt predates the explicit bundled version.
+    expected_sdk = {'1.0.0-rc.7': '1.0.1', '1.0.0': '1.0.1', '1.1.0': '1.1.1'}[proof.get('bundled', '1.0.0-rc.7')]
     check([r['crash'] for r in proof['runs']] == [True, False], 'both outcomes')
     for r in proof['runs']:
         a, b, after, cold = [r[k] for k in ('before', 'trial', 'after', 'cold')]
@@ -77,7 +79,7 @@ def audit(proof):
         chosen = a if failed else b
         check(after['pid'] == chosen['pid'] and after['hwnd'] == chosen['hwnd'] and
               a['rect'] == b['rect'] == after['rect'], 'same window')
-        check(r['tag'] == ('v1.0.0' if failed else 'v2.0.0') and r['activeSDK'] == '1.0.1', 'offline restart')
+        check(r['tag'] == ('v1.0.0' if failed else 'v2.0.0') and r['activeSDK'] == expected_sdk, 'offline restart')
         check(r['transactions'] == (['backup', 'restore:recovering'] if failed else ['backup'])
               and r['diagnostic'] == ('restored' if failed else None), 'recovery ordering')
         state = r['retained']

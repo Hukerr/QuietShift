@@ -2,7 +2,7 @@
 
 适用于一个可直接运行的 EXE 同时承担窗口、启动入口、管理员助手或服务的项目。WebView2 和 Tauri 只是窗口技术。先看谁在读清单、谁在退出后换文件、谁能写受保护目录。
 
-**本页描述仓库的原生开发增量。** 正式发布的 v1.0.0 已可读取两种既有协议，各旧端继续用自己认识的协议。新增发布选项、Go 代码、离线复核命令和 Doctor 随当前源码交付。不要从 `package.json` 仍为 `1.0.0` 推断这些功能已在用户电脑上。
+**适用 QuietShift Auto v1.1.0。** 从[正式版](https://github.com/Hukerr/QuietShift/releases/tag/v1.1.0)下载 `quietshift-auto-1.1.0-kit.zip`，用于签发和 Doctor 核对。需要 Go 或 Rust 时下载源码包并查看 `auto/native/`。原 v1.0.0 客户端可继续读取各自支持的清单。使用新增的 `components verify --stdin` 需随应用交付新版组件桥。
 
 ## 选择路径
 

@@ -1,5 +1,7 @@
 'use strict';
-const {fixture,json}=require('./sdk-fixture.cjs');
+const {fixture,json,nextSDK}=require('./sdk-fixture.cjs');
+const {BUNDLED}=require('../quietshift-auto/bootstrap/format.cjs');
+const next=nextSDK(1);
 const qs=require('../quietshift-auto');
 const {once}=require('node:events');
 const {execFileSync}=require('node:child_process');
@@ -81,8 +83,8 @@ async function run() {
   };
   try {
     f=fixture(tmp,url+'/sdk');
-    sdk=f.make('1.0.1',";module.exports.openDesktop=(...args)=>{require('node:fs').writeFileSync("+
-      JSON.stringify(path.join(tmp,'proof'))+",'1.0.1');return openDesktop(...args)};");
+    sdk=f.make(next,";module.exports.openDesktop=(...args)=>{require('node:fs').writeFileSync("+
+      JSON.stringify(path.join(tmp,'proof'))+","+JSON.stringify(next)+");return openDesktop(...args)};");
     qs.bundle(f.src,set(1),installed,f.key);
     const config=path.join(installed,'quietshift.auto.json');
     json(config,{...JSON.parse(read(config)),checkInterval:'off',url:url+'/latest.qsu'});
@@ -90,7 +92,7 @@ async function run() {
     await qs.release(f.src,set(2),f.out,f.key);
     const kit=require(path.join(installed,'start.cjs'));
     const evidence=[];
-    const proof={
+    const proof={bundled:BUNDLED,
       key:JSON.parse(read(config)).publicKey,
       seed:read(path.join(installed,'component-base.qsu')).toString('base64'),
       next:read(path.join(f.out,'components.qsu')).toString('base64')
@@ -112,7 +114,7 @@ async function run() {
       const capture=async()=>(await app.job({})).result;
       await until(async()=>(await capture()).state.text.endsWith('版本一起切换。'));
       const saved=(await capture()).state;
-      await until(()=>app.sdk.status().pending==='1.0.1');
+      await until(()=>app.sdk.status().pending===next);
       const transferred=blocks;
       resumed=0;
       if(!crash) {
@@ -179,11 +181,11 @@ async function run() {
       fs.rmSync(path.join(tmp,'proof'),{force:true});
       app=await start();
       a.equal(app.status().components.active.tag,tag);
-      a.equal(read(path.join(tmp,'proof'),'utf8'),'1.0.1');
+      a.equal(read(path.join(tmp,'proof'),'utf8'),next);
       a.equal(app.checks.status().enabled,false);
       const cold=inspect(app.status().pid,'image');
       const activeSDK=app.sdk.status().active;
-      a.equal(activeSDK,'1.0.1');
+      a.equal(activeSDK,next);
       await app.close();
       evidence.push({before,trial,after,cold,crash,bytes,tag,activeSDK,events,transactions,
         networkBytes:blocks-transferred,retained:saved,finalText,

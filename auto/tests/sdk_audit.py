@@ -12,7 +12,12 @@ from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 AUTO = Path(__file__).resolve().parents[1]
 KIT = AUTO / 'quietshift-auto'
-BACKGROUND_BASELINES = ('1.0.0-rc.6', '1.0.0-rc.7', '1.0.0')
+BACKGROUND_BASELINES = ('1.0.0-rc.6', '1.0.0-rc.7', '1.0.0', '1.1.0')
+
+
+def trial_sdks(baseline):
+    prefix, patch = baseline.split('-')[0].rsplit('.', 1)
+    return [f'{prefix}.{int(patch)+step}' for step in range(1, 6)]
 
 
 def need(value, name):
@@ -23,6 +28,7 @@ def need(value, name):
 def audit(r, baseline='1.0.0-rc.4'):
     # These are the versions used in the captured experiments.
     need(r['bundled'] == baseline, 'baseline')
+    first, broken, fixed, deferred, failed_boot = trial_sdks(baseline)
     a, b, c, newer, cold = (r[k] for k in ('window', 'handover', 'restored', 'newHost', 'last'))
     need(a == b == c and all(w['visible'] and w['focus'] and w['active'] and not w['minimized']
                              for w in (a, newer, cold)), 'native desktop')
@@ -35,11 +41,11 @@ def audit(r, baseline='1.0.0-rc.4'):
     for stream in (events, calls):
         need([e['at'] for e in stream] == sorted(e['at'] for e in stream), 'timing')
     stages = [(e['sdk'], e['version']) for e in events if e.get('sdk') in {'activated', 'rollback'}]
-    need(stages == [('activated', '1.0.1'), ('rollback', '1.0.2'), ('activated', '1.0.3'),
-                    ('activated', '1.0.4'), ('activated', '1.0.5'), ('rollback', '1.0.5'),
-                    ('activated', '1.0.4')], 'SDK sequence')
+    need(stages == [('activated', first), ('rollback', broken), ('activated', fixed),
+                    ('activated', deferred), ('activated', failed_boot), ('rollback', failed_boot),
+                    ('activated', deferred)], 'SDK sequence')
     witnesses = [n for i, n in enumerate(r['witness']) if not i or n != r['witness'][i-1]]
-    need(witnesses == ['1.0.1', '1.0.3', '1.0.4', '1.0.5', '1.0.4'], 'real application polls')
+    need(witnesses == [first, fixed, deferred, failed_boot, deferred], 'real application polls')
     hosts = [e for e in events if 'host' in e]
     need(len(hosts) == 4 and [h['tag'] for h in hosts] == ['v1.0.0']+['v2.0.0']*3
          and [h['host'] for h in hosts[:2]] == [a['pid'], newer['pid']]
@@ -59,22 +65,23 @@ def audit(r, baseline='1.0.0-rc.4'):
     def at(**items):
         return next(e['at'] for e in events if items.items() <= e.items())
 
-    need(at(sdk='rollback', version='1.0.2') <= r['fixedAt'] < at(sdk='activated', version='1.0.3')
-         <= begin < hosts[1]['at'] < at(sdk='staged', version='1.0.4') < at(app='activated')
-         < at(sdk='activated', version='1.0.4') < offline <= hosts[2]['at']
-         < at(sdk='rollback', version='1.0.5') < hosts[3]['at'], 'handover order')
+    need(at(sdk='rollback', version=broken) <= r['fixedAt'] < at(sdk='activated', version=fixed)
+         <= begin < hosts[1]['at'] < at(sdk='staged', version=deferred) < at(app='activated')
+         < at(sdk='activated', version=deferred) < offline <= hosts[2]['at']
+         < at(sdk='rollback', version=failed_boot) < hosts[3]['at'], 'handover order')
     status = r['coldSDK']
-    need(status['active'] == status['host'] == '1.0.4' and status['blocked'] == '1.0.5'
+    need(status['active'] == status['host'] == deferred and status['blocked'] == failed_boot
          and status['pending'] is None and ['sdk', 'SIGNATURE'] in r['faults'], 'cold rollback')
 
 
 def trace(file):
     proof = json.loads(file.read_bytes())
     audit(proof)
+    failed_boot = trial_sdks(proof['bundled'])[-1]
     tests = [('bundled', ''), ('held.text', ''), ('window.pid', 0), ('handover.hwnd', 123),
              ('newHost.focus', 0), ('restored.visible', False), ('last.active', False),
              ('base', 'a'*64), ('witness', []), ('newAppAt', 0), ('offlineAt', 1),
-             ('coldSDK.blocked', None), ('coldSDK.active', '1.0.5'), ('faults', [])]
+             ('coldSDK.blocked', None), ('coldSDK.active', failed_boot), ('faults', [])]
     for key, replacement in tests:
         bad = deepcopy(proof)
         head, sep, tail = key.partition('.')
@@ -90,6 +97,7 @@ def trace(file):
 def validate_clock(receipt):
     dual, network = receipt['dual'], receipt['network']
     audit(dual, '1.0.0-rc.5')
+    _, broken, fixed, _, _ = trial_sdks(dual['bundled'])
     timing = dual['timing']
     paused, resumed, cold = (timing[k] for k in ('stoppedPolling', 'resumedPolling', 'cold'))
     need(paused['choice'] == 'off' and not paused['enabled'] and paused['nextCheckAt'] is None
@@ -100,7 +108,7 @@ def validate_clock(receipt):
     during = [c for c in dual['calls'] if begin <= c['at'] < end]
     need(len(during) >= 2 and all(c['part'] == 'sdk' for c in during), 'independent requests')
     need([(e['sdk'], e['version']) for e in dual['events'] if begin <= e['at'] < end
-          and e.get('sdk') in {'rollback', 'activated'}] == [('rollback', '1.0.2'), ('activated', '1.0.3')],
+          and e.get('sdk') in {'rollback', 'activated'}] == [('rollback', broken), ('activated', fixed)],
          'SDK change during pause')
     need(cold['choice'] == '5m' and cold['intervalMs'] == 300000 and cold['failures'] == 1
          and 600000 <= cold['nextCheckAt']-cold['lastCheckedAt'] <= 660000, 'persisted choice')
@@ -147,6 +155,7 @@ def clock_trace(file):
 def validate_background(r):
     need(r['bundled'] in BACKGROUND_BASELINES, 'background baseline')
     audit(r, r['bundled'])
+    _, broken, fixed, _, _ = trial_sdks(r['bundled'])
     clocks = r['timing']
     need(all(not any('sdk' in k.lower() for k in status) for status in clocks.values()), 'public settings')
     paused, resumed = clocks['stoppedPolling'], clocks['resumedPolling']
@@ -173,12 +182,13 @@ def validate_background(r):
     need([c for c in r['calls'] if during_pause(c)] == requests[3:6], 'only SDK while paused')
     transitions = [(e['sdk'], e['version']) for e in r['events'] if during_pause(e)
                    and e.get('sdk') in {'activated', 'rollback'}]
-    need(transitions == [('rollback', '1.0.2'), ('activated', '1.0.3')], 'background recovery')
+    need(transitions == [('rollback', broken), ('activated', fixed)], 'background recovery')
 
 
 def background_trace(file):
     proof = json.loads(file.read_bytes())
     validate_background(proof)
+    failed_boot = trial_sdks(proof['bundled'])[-1]
     mutations = [
         lambda d: d['background'].update(prompts=1),
         lambda d: d['background']['recoveries'][2].update(signals=1),
@@ -191,7 +201,7 @@ def background_trace(file):
         lambda d: d['timing']['resumedPolling'].update(at=0),
         lambda d: d['window'].update(pid=0),
         lambda d: d['held'].update(text='lost'),
-        lambda d: d['coldSDK'].update(active='1.0.5'),
+        lambda d: d['coldSDK'].update(active=failed_boot),
     ]
     for mutate in mutations:
         bad = deepcopy(proof)

@@ -1,10 +1,16 @@
 # QuietShift Auto 验证记录
 
-## 原生增量 1.0.0+native.1 · 便携版和受保护组件
+## 1.1.0 · 便携版和受保护组件
+
+正式 SDK 保留 API 1。使用已校验的 1.0.0 工具包比对 49 个运行时文件，除 `package.json` 中的版本号外，其余字节一致。固定启动脚本和 SDK 信任配置保持原样。旧版引导器的 `compatible` 和精确指定 1.1.0 都接受本版，`off`、`patch` 和精确锁定 1.0.0 均不接收。用 1.1.0 的 Doctor 核对旧桥时，保留 `LEGACY_VERIFIER` 提示，并报告 `TOOL_VERSION`，避免将旧桥当成同版产物。
+
+本版在 Windows 和 Ubuntu 上复跑下列协议、原生和发布测试。隔离桌面的 SDK 试验按内置版本递增补丁号，使用临时信任。测试版 1.1.2 健康检查失败，保留 1.1.1。1.1.5 启动失败，离线回到 1.1.4。上述补丁号仅用于故障注入。正式版验收另用 `node auto/maintainer/pack.cjs check ../auto-v1.qsu v1.1.0` 和 `python -B -X utf8 auto/tests/sdk_audit.py --signed ../auto-v1.qsu` 复核公开附件。
+
+### 1.0.0+native.1 开发批次的详细记录
 
 [便携迁移与接口](native/portable.md) · [可编译的预检例子](native/examples/verify.go) · [Doctor](../docs/doctor.md) · [验证脚本](tests/portable-native.py)
 
-本次仅在本地构建。`+native.1` 用于区分开发包，签名运行时仍为 1.0.0。没有新签发官方运行时，没有更改生产更新源。下面逐项记录验收范围。测试密钥、应用目录、Git 远端和 HTTPS 服务均用于隔离验证。
+以下为 1.1.0 发布前的本地开发批次。`+native.1` 用于区分当时的开发包，内置运行时为 1.0.0。该批次未签发新运行时或更改生产更新源。下面逐项记录验收范围。测试密钥、应用目录、Git 远端和 HTTPS 服务均用于隔离验证。
 
 | 编号 | 验收项 | 实测与边界 |
 | --- | --- | --- |
@@ -189,7 +195,7 @@ node --test auto/tests/auto.test.cjs auto/tests/diagnostics.test.cjs
 python -B -X utf8 auto/deps.py
 ```
 
-当前开发包的 `archive` 输出使用 `1.0.0+native.1` 文件名。用同批次 Windows 解压目录验证或重建。原始 1.0.0 ZIP 使用固定摘要独立验证。解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建当前开发包。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
+`archive` 输出使用 `1.1.0` 文件名。用同批次 Windows 解压目录验证或重建。原始 1.0.0 和本地 1.0.0+native.1 ZIP 使用固定摘要独立验证。解压同版 Windows 包到 `dist/QuietShift-Auto-win-x64`，或对下面的 inspect 和 verify 添加 `--app <解压后的应用目录>`。inspect 检查两个 Ed25519 签名、应用 ID、版本、资源散列、实际 x64 程序、运行时、启动器及测试记录。verify 还需要把三个 ZIP 和 SHA256SUMS 清单放在 dist 下，或使用 `--out` 指定位置。archive 可向空目录重建本版交付物。若同名文件夹已存在，请保持原样，用 `--app` 指向新解压的副本。原 RC2、RC3、RC4、RC5、RC6 和 RC7 演示保留独立的 ZIP 摘要和安装文件核验。
 
 ```sh
 python -B -X utf8 auto/release.py inspect

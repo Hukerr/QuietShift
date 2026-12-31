@@ -10,10 +10,13 @@ from tempfile import TemporaryDirectory
 
 AUTO = Path(__file__).resolve().parents[1]
 SUFFIX = '.exe' if os.name == 'nt' else ''
+BUNDLED = json.loads((AUTO/'quietshift-auto/package.json').read_bytes())['version']
+prefix, patch = BUNDLED.split('-')[0].rsplit('.', 1)
+NEXT = f'{prefix}.{int(patch)+1}'
 JS = """
 const fs=require('node:fs'), path=require('node:path');
 const f=require(process.argv[1]).fixture(process.argv[2]);
-f.publish('1.0.1');
+f.publish(process.argv[3]);
 fs.copyFileSync(path.join(f.app,'base.qsu'),path.join(f.tmp,'manifest.qsu'));
 """
 GO = """
@@ -35,7 +38,7 @@ func main() {
             calls++
             switch calls {
             case 1:
-                if s,e:=quietshift.RefreshSDK(ctx,dir);e!=nil||s.Active!="1.0.1"{panic("cold SDK")}
+                if s,e:=quietshift.RefreshSDK(ctx,dir);e!=nil||s.Active!="@NEXT@"{panic("cold SDK")}
                 network<-false; network<-true; network<-true
                 done=time.Now()
             case 2:
@@ -101,7 +104,7 @@ fn main() {
         quietshift::watch_sdk(dir,rx,||{
             calls+=1;
             match calls {
-                1=>assert_eq!(quietshift::refresh_sdk(dir).unwrap()["active"],"1.0.1"),
+                1=>assert_eq!(quietshift::refresh_sdk(dir).unwrap()["active"],"@NEXT@"),
                 2=>assert!(end.elapsed().as_millis()>=1000),
                 3=>{
                     assert!(end.elapsed().as_millis()<1000);
@@ -158,7 +161,7 @@ fn main() {
 def compile_clients(tmp):
     src = AUTO/'native'
     (tmp/'go.mod').write_text('module local.test/bridge\n\ngo 1.22\n', encoding='utf-8')
-    (tmp/'main.go').write_text(GO, encoding='utf-8')
+    (tmp/'main.go').write_text(GO.replace('@NEXT@', NEXT), encoding='utf-8')
     (tmp/'quietshift').mkdir()
     for p in src.glob('*.go'):
         shutil.copyfile(p, tmp/'quietshift'/p.name)
@@ -166,7 +169,7 @@ def compile_clients(tmp):
     subprocess.run(['go', 'build', '-trimpath', '-o', go, '.'], cwd=tmp, check=True,
                    env={**os.environ, 'GOWORK': 'off', 'GOPROXY': 'off'})
     (tmp/'src').mkdir()
-    (tmp/'src/main.rs').write_text(RUST, encoding='utf-8')
+    (tmp/'src/main.rs').write_text(RUST.replace('@NEXT@', NEXT), encoding='utf-8')
     shutil.copyfile(src/'quietshift.rs', tmp/'src/quietshift.rs')
     (tmp/'Cargo.toml').write_text(
         '[package]\nname="client"\nversion="0.1.0"\nedition="2021"\n'
@@ -179,7 +182,7 @@ def test(tmp, cfg=None, qsu=None, current='v1.2.2', tag='v1.2.3'):
     clients = compile_clients(tmp)
     env = dict(os.environ, HOME=str(tmp), USERPROFILE=str(tmp), LOCALAPPDATA=str(tmp), QUIETSHIFT_NO_PROMPT='1')
     env.pop('QUIETSHIFT_SIGNING_KEY', None)
-    subprocess.run(['node', '-e', JS, AUTO/'tests/sdk-fixture.cjs', tmp], env=env, cwd=tmp, check=True)
+    subprocess.run(['node', '-e', JS, AUTO/'tests/sdk-fixture.cjs', tmp, NEXT], env=env, cwd=tmp, check=True)
     src, out = tmp/'project', tmp/'调用 目录'
     node = Path(shutil.which('node')).resolve()
     if cfg is not None:
@@ -224,7 +227,7 @@ def test(tmp, cfg=None, qsu=None, current='v1.2.2', tag='v1.2.3'):
         print('PASS', name, '1m, invalid edit, retry, online, off and reset')
         check = subprocess.run([client, out], cwd=tmp, env=env, capture_output=True, timeout=40,
                                encoding='utf-8', check=True)
-        if check.stdout.split() != ['true', 'compatible', '1.0.1']:
+        if check.stdout.split() != ['true', 'compatible', NEXT]:
             raise RuntimeError((name, check.stdout, check.stderr))
 
         def invoke(app_id, here, file, reject=False, cached=False):
@@ -235,7 +238,7 @@ def test(tmp, cfg=None, qsu=None, current='v1.2.2', tag='v1.2.3'):
                 if proc.returncode != 3:
                     raise RuntimeError('Bad input accepted or client crashed')
             else:
-                expected = [app_id, '1.0.1', tag, 'unchanged' if here == tag else 'available', digest]
+                expected = [app_id, NEXT, tag, 'unchanged' if here == tag else 'available', digest]
                 if proc.returncode or proc.stdout.split() != expected:
                     raise RuntimeError((name, proc.returncode, proc.stdout, proc.stderr, expected))
 
@@ -245,7 +248,7 @@ def test(tmp, cfg=None, qsu=None, current='v1.2.2', tag='v1.2.3'):
         invoke(project, current, bad, True, cached=True)
         invoke(project, current, bad, True)
         invoke('wrong.app', current, qsu, True)
-        print('PASS', name, project, tag, 'independent SDK 1.0.1, new/current, invalid signature and mismatched ID')
+        print('PASS', name, project, tag, 'independent SDK', NEXT, 'new/current, invalid signature and mismatched ID')
 
 
 if __name__ == '__main__':

@@ -11,7 +11,19 @@ async function run(){
   a.equal(require(rc6+'/package.json').version,'1.0.0-rc.6');
   a.equal(require(v1+'/package.json').version,'1.0.0');
   const stable=require('../maintainer/runtime-files.json');
-  for(const name of [...stable,'start.cjs','bootstrap/trust.json'])a.deepEqual(fs.readFileSync(path.join(root,name)),fs.readFileSync(path.join(v1,name)),name);
+  a.equal(stable.length,49);
+  const {BUNDLED}=require(root+'/bootstrap/format.cjs');
+  a.equal(BUNDLED,'1.1.0');
+  const legacy=require(v1+'/bootstrap/format.cjs');
+  for(const setting of ['off','patch','compatible','1.0.0','1.1.0'])
+    a.equal(legacy.policy(setting).accepts(BUNDLED),['compatible',BUNDLED].includes(setting),setting);
+  for(const name of [...stable,'start.cjs','bootstrap/trust.json']){
+    const current=fs.readFileSync(path.join(root,name));
+    const previous=fs.readFileSync(path.join(v1,name));
+    if(name==='package.json'){
+      a.deepEqual(JSON.parse(current),{...JSON.parse(previous),version:BUNDLED});
+    }else a.deepEqual(current,previous,name);
+  }
   const src=path.join(dir,'src'),feed=path.join(dir,'feed'),key=path.join(dir,'local.pem');
   const old=path.join(dir,'old');
   fs.mkdirSync(src);
@@ -43,11 +55,13 @@ async function run(){
   const inspect=()=>spawnSync(process.execPath,[root,'doctor','--installed',old,'--expect','bridge',
     '--manifest',path.join(feed,'components.qsu'),'--latest',path.join(feed,'latest.qsu')],{env,cwd:src,encoding:'utf8'});
   const report=inspect();
-  a.equal(report.status,0,JSON.parse(report.stdout).errors.join(','));
+  a.equal(report.status,1);
+  a.deepEqual(JSON.parse(report.stdout).errors,['TOOL_VERSION']);
+  a.equal(JSON.parse(report.stdout).installed.versionMatches,false);
   a(JSON.parse(report.stdout).findings.some(x=>x.code==='LEGACY_VERIFIER'&&x.level==='Info'));
   fs.appendFileSync(path.join(old,'components/manifest.cjs'),'/* changed */');
   const corrupt=inspect();
   a.equal(corrupt.status,1);a(JSON.parse(corrupt.stdout).errors.includes('COMPONENTS'));
-  console.log('PASS RC6 + stable old readers, v1.0.0 group and bridge, intact runtime files',stable.length);
+  console.log('PASS RC6 + stable old readers, v1.0.0 bridge, patch isolation, unchanged runtime except version',stable.length);
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>fs.rmSync(dir,{recursive:true,force:true,maxRetries:3}));

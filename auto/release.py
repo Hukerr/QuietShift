@@ -16,11 +16,9 @@ from demo import ADAPTER, APP, RUNTIME
 from deps import ROOT, HERE, KIT, DIST, RC, need, read, sha, files
 
 
-VERSION = '1.0.0'
-# Native tools and installed adapters only. The signed 1.0.0 runtime is unchanged.
-BUILD = VERSION+'+native.1'
-STEM = 'quietshift-auto-'+BUILD
-SUMS = 'SHA256SUMS-auto-'+BUILD+'.txt'
+VERSION = '1.1.0'
+STEM = 'quietshift-auto-'+VERSION
+SUMS = 'SHA256SUMS-auto-'+VERSION+'.txt'
 PROGRAM = '自动更新演示.exe'
 HOSTS = ('a6dd6793774a0c9699d10ddf7919e9cf0c4fb71fa19de061cedbf108794a1501',
          '83babfff5a3a824ec20a2b00561fc9bf40ad1707018bd3a56f83cfebb762e758')
@@ -242,9 +240,11 @@ def prior(app):
     if not (app/'editor/bootstrap/sdk-clock.cjs').exists():
         return 5
     version = json.loads(read(app/'editor/package.json')).get('version')
-    if version == '1.0.0' and sha(read(app/'editor/quietshift.auto.json')) == (
-            'ccc1f7fbc04447d617c73aacaecabbfa879d788799ab1c51f48035d6b01e53d9'):
-        return 'stable'
+    if version == '1.0.0':
+        return {
+            'ccc1f7fbc04447d617c73aacaecabbfa879d788799ab1c51f48035d6b01e53d9': 'stable',
+            'a04db9e5238ec2751480465e305c7cb941f08ac6d6d10552a0446159515bba96': 'native',
+        }.get(sha(read(app/'editor/quietshift.auto.json')))
     for n in (6, 7):
         if version == f'1.0.0-rc.{n}':
             return n
@@ -253,10 +253,14 @@ def prior(app):
 
 def verify_prior(out, app, number):
     # Identify installers only by exact archived bytes, never just a version flag.
-    label = '1.0.0' if number == 'stable' else f'1.0.0-rc.{number}'
+    label = {'stable': '1.0.0', 'native': '1.0.0+native.1'}.get(number, f'1.0.0-rc.{number}')
     stem = 'quietshift-auto-'+label
     # Pin prior kits independently of the current installation code.
     hashes = {
+        'kit': '87b4b1ba2f63aebbadee38207c95a17e6a1d4e5186c2570e541f467f2cf24ee4',
+        'source': 'f83cb738c6ce69b92349d7b6029c825ee0bb5a4dff306e60a3c1a40e85172ee4',
+        'win-x64': '3eea687a6a017f0bffac43c2a213cf45b7eb87c3d92d617f1981646cc6194835',
+    } if number == 'native' else {
         'kit': '0ab380951f3696455b65e89821299a6757906adbcd6d96a030eb21a43db7beb2',
         'source': '3c7f46ebef721352eefa5918084c4d26f59b37eea811d3614bd26f95117ef02e',
         'win-x64': '82545bb84a771ab98f6e41c90e26250ba0ef859aa20f5d4c643219cf37c6b601',

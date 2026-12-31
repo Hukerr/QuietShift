@@ -22,7 +22,7 @@
 
 在应用根准备 `quietshift.components.json`，保留旧配置、身份和签名密钥。选择一种交付方式。
 
-- **单个 EXE 可直接兼容旧端**。当前源码支持 [便携模式](../auto/native/portable.md)。保持原来的 `entry` 和只含入口的 `files`。增加 `"portable": { "legacy": true, "sameImage": ["worker", "service"] }`，把示例 ID 换成实际同映像的组件 ID。没有其他角色时可省略 `sameImage`。每个发布标签同时签发原协议 `latest.qsu` 与新协议 `components.qsu`。
+- **单个 EXE 可直接兼容旧端**。从 1.1.0 起支持[便携模式](../auto/native/portable.md)。保持原来的 `entry` 和只含入口的 `files`。增加 `"portable": { "legacy": true, "sameImage": ["worker", "service"] }`，把示例 ID 换成实际同映像的组件 ID。没有其他角色时可省略 `sameImage`。每个发布标签同时签发原协议 `latest.qsu` 与新协议 `components.qsu`。
 - **旧程序与完整安装包分开**。保留 [legacyBridge](../auto/native/components.md) 和迁移安装包。指定的桥接版本发布独立的旧协议宿主，后续版本仅推进新清单。这种方案允许两份清单的内容和版本不同。
 - 其他原生集合继续发布 `components.qsu`。普通单宿主仍用 `latest.qsu`。同一更新源不随意切换策略，不移除仍在使用的旧资源。
 
