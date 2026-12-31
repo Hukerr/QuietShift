@@ -333,9 +333,15 @@ test('Windows publisher pin verifies real Authenticode and rejects a different s
   {skip:process.platform!=='win32'},async ()=>{
     const {execute,system32}=require(lib+'/diagnostics/issue.cjs');
     const ps=system32('WindowsPowerShell/v1.0/powershell.exe');
+    // Read the embedded certificate without building a second trust chain on a cold runner.
+    // The installer below still has to pass Windows Authenticode validation.
     const pin=await execute(ps,['-NoProfile','-NonInteractive','-Command',
-      '$s=Get-AuthenticodeSignature -LiteralPath ([Console]::In.ReadToEnd());'+
-      '[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($s.SignerCertificate.RawData)).Replace("-","").ToLowerInvariant()'],process.execPath);
+      '$ErrorActionPreference="Stop";'+
+      '$file=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd()));'+
+      '$cert=[Security.Cryptography.X509Certificates.X509Certificate]::CreateFromSignedFile($file);'+
+      '[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($cert.GetRawCertData())).Replace("-","").ToLowerInvariant()'],
+    Buffer.from(process.execPath).toString('base64'));
+    a.match(pin,/^[0-9a-f]{64}$/);
     const setup={file:process.execPath,sha256:sha(fs.readFileSync(process.execPath))};
     const {windowsInstaller}=require(lib);
     const never=()=>a.fail();
